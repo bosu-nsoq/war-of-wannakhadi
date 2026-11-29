@@ -82,7 +82,8 @@
       #center-turn-display { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); font-size: 22px; font-weight: bold; padding: 10px 32px; border-bottom: 4px solid #ffca28; z-index: 300; background: rgba(255,255,255,0.96); white-space: nowrap; }
       
       /* --- ปุ่มตั้งค่าลอยและเคลื่อนย้ายได้ (ใช้ได้ทั้ง Desktop & มือถือ) --- */
-      #settings-menu { position: fixed; top: 18px; left: 266px; z-index: 6000; pointer-events: auto; display: flex; align-items: center; gap: 8px; user-select: none; -webkit-user-select: none; }
+      #settings-menu { position: fixed; top: 18px; left: 266px; z-index: 6000; pointer-events: auto; display: flex; align-items: center; gap: 8px; user-select: none; -webkit-user-select: none; opacity: 0.38; transition: opacity 0.3s ease; }
+      #settings-menu:hover, #settings-menu:focus-within, #settings-menu.is-active, #settings-menu:has(.dragging) { opacity: 1; }
       .gear-btn { font-size: 20px; width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, 0.96); border: 2.5px solid #0288d1; color: #0288d1; cursor: grab; box-shadow: 0 6px 18px rgba(0,0,0,0.28); transition: transform 0.2s, background 0.2s; display: flex; justify-content: center; align-items: center; padding: 0; touch-action: none; }
       .gear-btn:hover { background: #0288d1; color: white; transform: scale(1.06); }
       .gear-btn.dragging { cursor: grabbing; transform: scale(1.1); box-shadow: 0 10px 26px rgba(2,136,209,0.45); }
@@ -282,6 +283,13 @@
       .dice-box .btn { border-radius: 16px; }
       .dice-box #quiz-choices .btn { text-align: left; padding: 12px 16px; line-height: 1.4; background: linear-gradient(180deg, #f3fbff 0%, #e1f5fe 100%) !important; border: 2px solid #29b6f6 !important; color: #01579b !important; box-shadow: 0 3px 0 rgba(2, 136, 209, 0.2); }
       .dice-box #item-confirm-desc, .dice-box #skill-confirm-desc { background: #f3f6ff !important; border: 1.5px solid #c5cae9; border-radius: 14px !important; padding: 12px 14px !important; line-height: 1.55 !important; }
+      #shop-modal .dice-box { overflow-x: hidden !important; touch-action: pan-y; }
+      .shop-flex, .shop-list-area, .shop-detail-area { min-width: 0; max-width: 100%; overflow-x: hidden; box-sizing: border-box; }
+      .shop-list-area { touch-action: pan-y; overscroll-behavior: contain; }
+      .shop-bag-box { background: #fff8e1; border: 1.5px solid #ffd54f; border-radius: 14px; padding: 9px 10px; margin-bottom: 10px; text-align: left; overflow-x: hidden; box-sizing: border-box; }
+      .shop-bag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+      .shop-sell-chip { display: inline-flex; align-items: center; gap: 5px; background: #fff; border: 1.5px solid #ffb300; border-radius: 12px; padding: 4px 8px; font-size: 12.5px; font-weight: bold; color: #4e342e; cursor: pointer; font-family: 'Mali', sans-serif; transition: 0.15s; max-width: 100%; box-sizing: border-box; }
+      .shop-sell-chip:active { transform: scale(0.95); }
       .dice-number { font-size: 140px; color: #00c853; width: 140px; line-height: 140px; border-radius: 35px; margin: 0 auto; text-shadow: 2px 5px 10px rgba(0,0,0,0.18);}
       /* Epic 3D Dice Stage */
       .dice-stage-box { background: radial-gradient(circle at 50% 42%, #371b78 0%, #1c1242 62%, #0e0924 100%) !important; border: 3px solid #ffd54f !important; box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 36px rgba(255, 213, 79, 0.35) !important; color: #fff; overflow: hidden !important; }
@@ -334,9 +342,10 @@
       /* Cute Loading Popup (Clean & No text description) */
       #loading-modal { z-index: 10500 !important; background: rgba(18, 22, 46, 0.52); }
       .loading-cute-card { width: 150px; padding: 22px 16px 18px; border-radius: 28px; background: #ffffff; border: 2.5px solid #ffe082; box-shadow: 0 14px 36px rgba(18, 22, 46, 0.26); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; animation: modalPopIn 0.18s ease-out; box-sizing: border-box; }
-      .loading-orbit { position: relative; width: 78px; height: 78px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #fff9e6; }
+      .loading-orbit { position: relative; width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #fff9e6; }
       .loading-ring { position: absolute; inset: 0; border-radius: 50%; border: 3.5px solid #ffecb3; border-top-color: #ff9800; border-right-color: #ec407a; animation: spinRing 1.05s linear infinite; pointer-events: none; }
-      .loading-mascot { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; animation: cuteBounce 1.4s ease-in-out infinite; z-index: 2; }
+      .loading-mascot { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: #ffffff; border: 2px solid rgba(255, 213, 79, 0.85); box-shadow: 0 3px 10px rgba(0,0,0,0.14); display: flex; align-items: center; justify-content: center; animation: cuteBounce 1.4s ease-in-out infinite; z-index: 2; }
+      .loading-mascot img { width: 100%; height: 100%; object-fit: contain; display: block; }
       .loading-dots { display: flex; gap: 8px; align-items: center; justify-content: center; }
       .loading-dots span { width: 9px; height: 9px; border-radius: 50%; background: #ff9800; animation: dotHop 1.05s infinite ease-in-out; }
       .loading-dots span:nth-child(2) { background: #ec407a; animation-delay: 0.16s; }
@@ -544,40 +553,70 @@
       /* ========================================================= */
       #splash-screen {
         position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-        background-color: #1a1a2e;
+        background-color: #14122b;
         background-image: url('https://i.postimg.cc/tTFLndvv/Gemini_Generated_Image_gi9fhngi9fhngi9f.png');
         background-size: cover; background-position: center;
         z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center;
-        cursor: pointer;
+        cursor: pointer; overflow: hidden;
       }
       #splash-screen::before {
-        content: ''; position: absolute; top:0; left:0; width:100%; height:100%;
-        background: rgba(0,0,0,0.6); z-index: -1;
+        content: ''; position: absolute; inset: 0;
+        background: radial-gradient(circle at 50% 42%, rgba(94, 53, 177, 0.35) 0%, rgba(16, 14, 38, 0.78) 65%, rgba(8, 8, 22, 0.92) 100%);
+        z-index: 0;
       }
+      .splash-rays {
+        position: absolute; width: 150vmax; height: 150vmax; top: 44%; left: 50%;
+        transform: translate(-50%, -50%);
+        background: repeating-conic-gradient(from 0deg, rgba(255, 213, 79, 0.12) 0deg 8deg, transparent 8deg 24deg);
+        mask-image: radial-gradient(circle, rgba(0,0,0,0.95) 0%, transparent 62%);
+        -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,0.95) 0%, transparent 62%);
+        animation: splashRaysSpin 24s linear infinite; pointer-events: none; z-index: 1;
+      }
+      .splash-halo {
+        position: absolute; width: 340px; height: 340px; top: 44%; left: 50%;
+        transform: translate(-50%, -50%); border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 213, 79, 0.42) 0%, rgba(255, 167, 38, 0.16) 45%, transparent 72%);
+        box-shadow: 0 0 60px rgba(255, 202, 40, 0.35);
+        animation: splashHaloPulse 2.8s ease-in-out infinite; pointer-events: none; z-index: 1;
+      }
+      .splash-sparks { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+      .splash-sparks span { position: absolute; color: #ffe082; font-size: 20px; opacity: 0; text-shadow: 0 0 12px #ffca28; animation: splashStarFloat 3.6s ease-in-out infinite; }
+      .splash-sparks span:nth-child(1) { top: 20%; left: 16%; animation-delay: 0s; font-size: 24px; }
+      .splash-sparks span:nth-child(2) { top: 26%; right: 18%; animation-delay: 0.7s; font-size: 18px; }
+      .splash-sparks span:nth-child(3) { top: 62%; left: 14%; animation-delay: 1.4s; font-size: 22px; }
+      .splash-sparks span:nth-child(4) { top: 66%; right: 15%; animation-delay: 2.1s; font-size: 26px; }
+      .splash-sparks span:nth-child(5) { top: 15%; left: 50%; animation-delay: 0.4s; font-size: 16px; }
+      .splash-sparks span:nth-child(6) { top: 76%; left: 48%; animation-delay: 1.8s; font-size: 18px; }
 
       .splash-title-img {
-        max-width: 85%;
-        max-height: 40vh;
-        object-fit: contain;
-        animation: splashPulseGlow 1.5s infinite alternate;
-        filter: drop-shadow(0 0 15px rgba(255, 202, 40, 0.5));
+        position: relative; z-index: 3;
+        max-width: 86%; max-height: 42vh; object-fit: contain;
+        animation: splashPulseGlow 2.2s ease-in-out infinite alternate;
+        filter: drop-shadow(0 0 22px rgba(255, 202, 40, 0.75)) drop-shadow(0 10px 24px rgba(0, 0, 0, 0.65));
       }
 
       .splash-subtitle {
-        font-family: 'Mali', sans-serif;
-        font-size: 24px; color: #fff; margin-top: 30px;
-        animation: splashBlink 1s infinite alternate;
-        text-shadow: 0 0 10px rgba(0,0,0,0.8);
+        position: relative; z-index: 3;
+        font-family: 'Mali', sans-serif; font-size: 21px; font-weight: bold;
+        color: #fffdf5; margin-top: 26px; padding: 11px 28px; border-radius: 50px;
+        background: linear-gradient(135deg, rgba(255, 213, 79, 0.25), rgba(255, 143, 0, 0.32));
+        border: 2px solid rgba(255, 224, 130, 0.85);
+        box-shadow: 0 0 24px rgba(255, 202, 40, 0.45), inset 0 1px 0 rgba(255,255,255,0.45);
+        animation: splashBlink 1.4s ease-in-out infinite alternate;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.85);
       }
 
+      @keyframes splashRaysSpin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+      @keyframes splashHaloPulse { 0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.75; } 50% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; } }
+      @keyframes splashStarFloat { 0%, 100% { transform: translateY(10px) scale(0.5); opacity: 0; } 50% { transform: translateY(-16px) scale(1.2); opacity: 0.95; } }
       @keyframes splashPulseGlow {
-        from { transform: scale(1); }
-        to { transform: scale(1.06); }
+        from { transform: scale(1) translateY(0); }
+        to { transform: scale(1.06) translateY(-6px); }
       }
 
       @keyframes splashBlink {
-        from { opacity: 1; }
-        to { opacity: 0.3; }
+        from { opacity: 1; transform: scale(1); }
+        to { opacity: 0.55; transform: scale(0.97); }
       }
 
       /* ========================================================= */
@@ -593,8 +632,11 @@
   <body>
 
     <div id="splash-screen" onclick="enterInitScreen()">
+      <div class="splash-rays"></div>
+      <div class="splash-halo"></div>
+      <div class="splash-sparks"><span>✦</span><span>✨</span><span>⭐</span><span>✦</span><span>✧</span><span>✨</span></div>
       <img class="splash-title-img" src="https://i.postimg.cc/PqJ18T2g/mhas-k-wrrn-khd.png" alt="โลโก้มหาศึกวรรณคดี">
-      <div class="splash-subtitle">แตะหน้าจอเพื่อเล่น</div>
+      <div class="splash-subtitle">✨ แตะหน้าจอเพื่อเล่น ✨</div>
     </div>
 
     <div id="settings-menu">
@@ -637,10 +679,10 @@
         <img src="https://i.postimg.cc/PqJ18T2g/mhas-k-wrrn-khd.png" alt="โลโก้มหาศึกวรรณคดี" style="max-width: 90%; height: 180px; object-fit: contain; filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.15));">
       </div>
       
-      <div id="status-board">⏳ กำลังเตรียมกระดานหิมพานต์...</div>
+      <div id="status-board" style="display:none;"></div>
       <button class="btn btn-create" onclick="goToCharSelect('create')">⚔️ เริ่มเกม</button>
       <button class="btn btn-join" onclick="openJoinRoomModal()">🛡️ เข้าร่วมห้อง</button>
-      <button class="btn" style="background: linear-gradient(135deg, #ce93d8, #ab47bc); color: white;" onclick="goToCharSelect('solo')">🤖 เล่นคนเดียวกับบอท (ออฟไลน์)</button>
+      <button class="btn" style="background: linear-gradient(135deg, #ce93d8, #ab47bc); color: white;" onclick="goToCharSelect('solo')">🤖 โหมดออฟไลน์</button>
       <button class="btn btn-join" style="background:#81c784; color:white; margin-top:4px;" onclick="openRules()">📜 อ่านกติกาการเล่น</button>
     </div>
 
@@ -662,23 +704,25 @@
           
           <h3 style="color:#e53935;">🎯 การเล่นและการชนะ</h3>
           <ul style="margin-top:0;">
-            <li><b>การเดินหมาก:</b> ผลัดกันทอยลูกเต๋าเพื่อเดินบนกระดาน แวะสะสมพลังเวทย์ (✨) ตอบคำถามปริศนาชิงรางวัล ซื้อไอเท็มที่แท่นอธิษฐาน</li>
-            <li><b>ระบบชีวิตและเกราะ:</b> ผู้เล่นมีชีวิต (❤️) จำกัด หากชีวิตเหลือ 0 จะตายและกลับไปเริ่มใหม่ที่จุดเริ่มต้น (พลังหายหมด)! หากมีเกราะ (🛡️) จะช่วยกันดาเมจได้ 1 ครั้ง</li>
-            <li><b>วิธีชนะ:</b> สะสมพลังเวทย์ให้ถึง <b>10,000 ✨</b> เป็นคนแรก หรือ เอาชนะคู่แข่งจนเป็น <b>ผู้รอดชีวิตคนสุดท้าย</b> บนกระดาน!</li>
+            <li><b>การทอยเต๋า &amp; เดินหมาก:</b> ผลัดกันทอยลูกเต๋า (ทอยได้ <b>6</b> รับโบนัส <b>+100 ✨</b>, ทอยลูกเดียวได้ <b>1</b> หัก <b>-50 ✨</b>) เดินผ่าน <b>ช่อง 1 (จุดเริ่มต้น)</b> รับ <b>+500 ✨</b> และหาก <b>ตกช่อง 1</b> จะเปิดร้านค้าซื้อ/ขายไอเท็ม</li>
+            <li><b>ช่องคำถาม &amp; เหตุการณ์:</b> ช่อง <b>9, 17, 25</b> เป็นช่องตอบคำถาม (ถูก <b>+500 ✨</b>, ผิด/หมดเวลา 15 วิ <b>-200 ✨</b>) ส่วนช่องทั่วไปมีโอกาสสุ่มเจอเหตุการณ์ (35%) หรือพบฤๅษี/ยักษ์ดักทำร้ายระหว่างทาง (15%)</li>
+            <li><b>ชีวิต เกราะ &amp; AFK:</b> มีชีวิต (❤️) 3 ดวง (บางตัวละครมี 4 ดวง) หากมีโล่ (🛡️) จะกันความเสียหาย 1 ครั้ง ถ้า <b>ชีวิตเหลือ 0 จะตกรอบทันที</b> (ไม่เดินในตาของตัวเองเกิน <b>30 วินาที</b> โดนเตือน AFK 1/2 ครบ 2 ครั้งตกรอบเช่นกัน)</li>
+            <li><b>วิธีชนะ:</b> สะสมพลังเวทย์ให้ถึง <b>10,000 ✨</b> เป็นคนแรก หรือเป็น <b>ผู้รอดชีวิตคนสุดท้าย</b> บนกระดาน!</li>
           </ul>
 
-          <h3 style="color:#f57f17;">⚔️ การต่อสู้ (PVP & สู้บอส)</h3>
+          <h3 style="color:#f57f17;">⚔️ การต่อสู้ (PvP &amp; สู้บอส) &amp; จันทรุปราคา</h3>
           <ul style="margin-top:0;">
-            <li><b>สู้ผู้เล่น (PVP):</b> เมื่อตกช่องเดียวกัน จะเกิดการประลอง! วัดผลจาก "พลังเวทย์" ใครน้อยกว่า <b>เสีย 1 ชีวิต</b> (ถ้ามีสกิลหลบหลีก/สะท้อน/อมตะ จะเกิดผลตามนั้น)</li>
-            <li><b>สู้บอส (PVE):</b> เมื่อตกช่องบอส ต้องทอยเต๋า 1 ลูกนำแต้มไปคูณเพิ่มพลังเวทย์ เพื่อสู้กับบอส ชนะได้รางวัลมหาศาลและบอสจะเก่งขึ้นเรื่อยๆ!</li>
+            <li><b>สู้ผู้เล่น (PvP):</b> เมื่อเดินตกช่องเดียวกับคู่แข่ง (ยกเว้นช่อง 1) จะวัด <b>พลังเวทย์</b> ใครน้อยกว่า <b>เสีย 1 ❤️</b> และผู้ชนะชิงพลัง <b>10%</b> (100–350 ✨; หากเป็นผู้นำค่าหัว 👑 ≥3,000✨ ชิง <b>15%</b> สูงสุด 600 ✨)</li>
+            <li><b>สู้บอส (PvE):</b> เมื่อตกช่องบอส ทอยเต๋า 1 ลูกคูณ <b>×100</b> (หรือ <b>×200</b> สำหรับสกิลนักฆ่าบอส) บวกเข้าพลังเวทย์สู้กับบอส+ลูกเต๋า ชนะได้ <b>+100 ✨ + สุ่มไอเท็ม 1 ชิ้น</b> และบอสจะฟื้นตัวพลังเพิ่ม <b>×2</b>!</li>
+            <li><b>จันทรุปราคา:</b> ทุกๆ <b>5 รอบ</b> บอสทั้งกระดานเก่งขึ้น <b>+200 ✨</b> และผู้ที่มีพลังมากกว่า <b>1,000 ✨</b> จะถูกเก็บภาษีเวทย์ <b>10%</b></li>
           </ul>
 
-          <h3 style="color:#4caf50;">🎒 ประเภทไอเท็มเวทมนตร์</h3>
+          <h3 style="color:#4caf50;">🎒 กระเป๋า ร้านค้า และประเภทไอเท็ม</h3>
           <ul style="margin-top:0;">
-            <li><b>ฟื้นฟูและป้องกัน:</b> เพิ่มเลือด, ฮีลเต็มหลอด, กางโล่ป้องกันการโจมตี, หรือรับสถานะอมตะ</li>
-            <li><b>บัฟพลัง:</b> เพิ่มพลังเวทย์โดยตรง, พลัง x2 หรือ x3, และล็อกแต้มลูกเต๋า</li>
-            <li><b>ก่อกวนศัตรู:</b> ลดพลังเป้าหมาย, ขโมยหรือทำลายไอเท็ม, ทำให้ติดใบ้ (ห้ามใช้ไอเท็ม), หรือสาปหยุดเดิน</li>
-            <li><b>เคลื่อนย้าย:</b> วาร์ปสุ่ม, ระบุช่อง, สลับตำแหน่ง, หรือวาร์ปทุกคน</li>
+            <li><b>การถือ &amp; ขาย/ทิ้งไอเท็ม:</b> พกได้สูงสุด <b>3 ชิ้น</b> (หรือ 4 ชิ้นด้วยสกิลกระเป๋าใหญ่) กดไอเท็มในกระเป๋าเพื่อใช้งานหรือ <b>ทิ้งไอเท็ม</b> ได้ และที่ <b>ร้านค้า (ช่อง 1)</b> สามารถซื้อไอเท็มหรือ <b>ขายไอเท็มคืนในราคา 50%</b></li>
+            <li><b>ฟื้นฟูและป้องกัน:</b> เพิ่มเลือด, ฮีลเต็มหลอด, ชุบชีวิตอัตโนมัติเมื่อตาย, กางโล่, สะท้อน, หลบหนี หรือรับสถานะอมตะ 1 เทิร์น</li>
+            <li><b>บัฟและเคลื่อนย้าย:</b> เพิ่มพลังเวทย์, พลัง ×2 / ×3, ล็อกแต้มเต๋า, ทอยเต๋าคู่, เดินเพิ่ม, วาร์ป หรือสลับตำแหน่ง</li>
+            <li><b>ก่อกวนเป้าหมาย:</b> ยิงลดชีวิต, ดูดเลือด, ลดพลัง, หารครึ่งพลัง, ขโมย/ทำลายไอเท็ม, ติดใบ้ หรือสาปหยุดเดิน</li>
           </ul>
 
           <h3 style="color:#9c27b0;">🌟 สกิลตัวละคร (Passive & Active)</h3>
@@ -762,9 +806,9 @@
 
     <div id="dice-modal" class="modal-bg"><div class="dice-box dice-stage-box"><div class="dice-bg-rays"></div><h2 style="margin-top:0; position:relative; z-index:2;">🎲 กำลังเสี่ยงทายแต้ม...</h2><div class="dice-arena-wrap"><div class="dice-land-ring" id="dice-land-ring"></div><div class="dice-cube-scene" id="diceDisplay1"></div><div class="dice-cube-scene" id="diceDisplay2" style="display:none;"></div></div><div id="dice-bonus-display" style="position:relative; z-index:2; color:#ffd54f; font-weight:bold; margin-top:12px; font-size:20px; min-height:28px;"></div></div></div>
     <div id="quiz-modal" class="modal-bg"><div class="dice-box glass" style="width: 450px;"><h2 style="color: #0288d1; margin-top:0;">📜 ตอบคำถามชิงพลัง</h2><div id="quiz-timer" style="font-size:14px; font-weight:bold; color:#e53935; background:#ffebee; display:inline-block; padding:4px 12px; border-radius:12px; margin-bottom:10px;">⏱️ เหลือเวลา 15 วินาที</div><p id="quiz-q" style="font-size: 19px; font-weight: bold; margin-bottom: 18px;">คำถามจะแสดงที่นี่?</p><div id="quiz-choices" style="display:flex; flex-direction:column; gap:10px;"></div></div></div>
-    <div id="shop-modal" class="modal-bg"><div class="dice-box glass" style="width: 550px; max-height: 80vh; overflow-y: auto;"><h2 style="color: #8e24aa; margin-top:0;">⛩️ ร้านค้าเวทมนตร์</h2><p>พลังของคุณ: <span id="shop-power-display" style="color:#0288d1; font-weight:bold; font-size:20px;">0</span> ✨</p><div id="shop-items-container"></div><button class="btn btn-join" style="background: #e0e0e0; color:#333; margin-top:15px; width:100%;" onclick="closeShop()">❌ ออกจากร้านค้า</button></div></div>
+    <div id="shop-modal" class="modal-bg"><div class="dice-box glass" style="width: 550px; max-height: 82vh; overflow-y: auto; overflow-x: hidden;"><h2 style="color: #8e24aa; margin-top:0;">⛩️ ร้านค้าเวทมนตร์</h2><p style="margin:6px 0 10px;">พลังของคุณ: <span id="shop-power-display" style="color:#0288d1; font-weight:bold; font-size:20px;">0</span> ✨</p><div id="shop-bag-container" class="shop-bag-box"></div><div id="shop-items-container"></div><button class="btn btn-join" style="background: #e0e0e0; color:#333; margin-top:15px; width:100%;" onclick="closeShop()">❌ ออกจากร้านค้า</button></div></div>
     
-    <div id="item-confirm-modal" class="modal-bg"><div class="dice-box glass"><h2 style="color:#4caf50; margin-top:0;">🪄 ข้อมูลไอเท็ม</h2><div style="font-size: 50px; margin: 10px 0;" id="item-confirm-icon">📦</div><h3 id="item-confirm-name" style="margin:0; color:#333; font-size: 22px;">ชื่อ</h3><div id="item-confirm-desc" style="color:#1a237e; font-size:14px; margin: 15px 0; padding: 10px; background: #e8eaf6; border-radius: 8px; font-weight: bold; line-height:1.5;">คำอธิบาย</div><div style="display:flex; gap:10px; margin-top:20px;"><button id="btn-confirm-use" class="btn btn-create" style="background: #4caf50; color:white; flex:1;" onclick="confirmUseItem()">ใช้งาน</button><button id="btn-cancel-use" class="btn btn-join" style="background: #e0e0e0; color:#333; flex:1;" onclick="cancelUseItem()">ยกเลิก</button></div></div></div>
+    <div id="item-confirm-modal" class="modal-bg"><div class="dice-box glass"><h2 style="color:#4caf50; margin-top:0;">🪄 ข้อมูลไอเท็ม</h2><div style="font-size: 50px; margin: 10px 0;" id="item-confirm-icon">📦</div><h3 id="item-confirm-name" style="margin:0; color:#333; font-size: 22px;">ชื่อ</h3><div id="item-confirm-desc" style="color:#1a237e; font-size:14px; margin: 15px 0; padding: 10px; background: #e8eaf6; border-radius: 8px; font-weight: bold; line-height:1.5;">คำอธิบาย</div><div style="display:flex; gap:8px; margin-top:20px; flex-wrap:wrap;"><button id="btn-confirm-use" class="btn btn-create" style="background: #4caf50; color:white; flex:1;" onclick="confirmUseItem()">ใช้งาน</button><button id="btn-drop-item" class="btn" style="background: #ff7043; color:white; flex:1; display:none;" onclick="dropBagItem()">🗑️ ทิ้งไอเท็ม</button><button id="btn-cancel-use" class="btn btn-join" style="background: #e0e0e0; color:#333; flex:1;" onclick="cancelUseItem()">ยกเลิก</button></div></div></div>
     
     <div id="skill-confirm-modal" class="modal-bg"><div class="dice-box glass"><h2 style="color:#d500f9; margin-top:0;">⚡ สกิลพิเศษ</h2><div style="font-size: 50px; margin: 10px 0;" id="skill-confirm-icon">✨</div><h3 id="skill-confirm-name" style="margin:0; color:#333; font-size: 22px;">ชื่อ</h3><div id="skill-confirm-desc" style="color:#1a237e; font-size:14px; margin: 15px 0; padding: 10px; background: #e8eaf6; border-radius: 8px; font-weight: bold; line-height:1.5;">คำอธิบาย</div><div style="display:flex; gap:10px; margin-top:20px;"><button id="btn-confirm-skill" class="btn btn-create" style="background: #d500f9; color:white; flex:1;" onclick="confirmUseSkill()">ใช้งาน</button><button id="btn-cancel-skill" class="btn btn-join" style="background: #e0e0e0; color:#333; flex:1;" onclick="cancelUseSkill()">ยกเลิก</button></div></div></div>
     
@@ -847,21 +891,14 @@
         <div class="loading-orbit">
           <div class="loading-ring"></div>
           <div class="loading-mascot" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="50" height="50" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="32" cy="34" r="21" fill="#ffd54f" stroke="#ffa000" stroke-width="2.5"/>
-              <path d="M22 16 L26 8 L32 13 L38 8 L42 16 Z" fill="#ffb300" stroke="#f57c00" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M21 32 Q25 27 29 32" fill="none" stroke="#5d4037" stroke-width="2.6" stroke-linecap="round"/>
-              <path d="M35 32 Q39 27 43 32" fill="none" stroke="#5d4037" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="20" cy="38" r="3.2" fill="#ff8a80" opacity="0.75"/>
-              <circle cx="44" cy="38" r="3.2" fill="#ff8a80" opacity="0.75"/>
-              <path d="M28 39 Q32 43 36 39" fill="none" stroke="#5d4037" stroke-width="2.4" stroke-linecap="round"/>
-            </svg>
+            <img id="loading-char-img" src="https://cdn-icons-png.flaticon.com/512/1004/1004313.png" alt="ตัวละคร" onerror="this.src='https://cdn-icons-png.flaticon.com/512/1004/1004313.png';">
           </div>
         </div>
         <div class="loading-dots"><span></span><span></span><span></span></div>
       </div>
     </div>
 
+    <script src="./offline-config.js"></script>
     <script>
       // =========================================================================
       // GAS Web App API Bridge (สำหรับการรันบน GitHub Pages เชื่อมต่อ Google Sheets)
@@ -931,8 +968,28 @@
       }
 
       let loadingPopupCount = 0;
+      function updateLoadingCharacterSprite() {
+        const imgEl = document.getElementById('loading-char-img');
+        if (!imgEl) return;
+        let pool = (loadedCharacters && loadedCharacters.length > 0) ? loadedCharacters : [];
+        if (pool.length === 0) {
+          try {
+            const cached = JSON.parse(localStorage.getItem('wow_cached_config') || 'null');
+            if (cached && cached.characters && cached.characters.length > 0) pool = cached.characters;
+          } catch (e) {}
+        }
+        if (pool.length === 0 && window.OFFLINE_GAME_CONFIG && Array.isArray(window.OFFLINE_GAME_CONFIG.characters)) {
+          pool = window.OFFLINE_GAME_CONFIG.characters;
+        }
+        const withImg = pool.filter(c => c && c.img);
+        if (withImg.length > 0) {
+          const picked = withImg[Math.floor(Math.random() * withImg.length)];
+          imgEl.src = picked.img;
+        }
+      }
       function showLoadingPopup() {
         loadingPopupCount++;
+        updateLoadingCharacterSprite();
         document.body.classList.add('loading-active');
         const el = document.getElementById('loading-modal');
         if (el) el.style.display = 'flex';
@@ -1157,11 +1214,33 @@
           menu.classList.toggle('open-up', rect.top > window.innerHeight * 0.58);
       }
 
+      let settingsFadeTimer = null;
+      function pokeSettingsMenu(keepVisible = false) {
+          const menu = document.getElementById('settings-menu');
+          if (!menu) return;
+          menu.classList.add('is-active');
+          clearTimeout(settingsFadeTimer);
+          if (!keepVisible) {
+              settingsFadeTimer = setTimeout(() => {
+                  const panel = document.getElementById('settings-panel');
+                  if (!panel || panel.style.display !== 'flex') {
+                      menu.classList.remove('is-active');
+                  }
+              }, 2200);
+          }
+      }
+
       function toggleSettings() {
           const panel = document.getElementById('settings-panel');
+          const menu = document.getElementById('settings-menu');
           if (!panel) return;
           const willOpen = panel.style.display !== 'flex';
-          if (willOpen) updateSettingsPanelDirection();
+          if (willOpen) {
+              updateSettingsPanelDirection();
+              pokeSettingsMenu(true);
+          } else if (menu) {
+              pokeSettingsMenu(false);
+          }
           panel.style.display = willOpen ? 'flex' : 'none';
       }
 
@@ -1201,6 +1280,7 @@
               originX = rect.left;
               originY = rect.top;
               btn.classList.add('dragging');
+              pokeSettingsMenu(true);
               if (btn.setPointerCapture) btn.setPointerCapture(e.pointerId);
           });
 
@@ -1225,6 +1305,7 @@
               if (moved) {
                   const rect = menu.getBoundingClientRect();
                   try { localStorage.setItem('wow_settings_pos', JSON.stringify({ x: rect.left, y: rect.top })); } catch (err) {}
+                  pokeSettingsMenu(false);
               } else {
                   toggleSettings();
               }
@@ -1243,6 +1324,7 @@
           const panel = document.getElementById('settings-panel');
           if (panel && panel.style.display === 'flex' && menu && !menu.contains(e.target)) {
               panel.style.display = 'none';
+              pokeSettingsMenu(false);
           }
       });
 
@@ -1730,13 +1812,17 @@
           document.getElementById('roomCodeInput').value = roomParam.trim();
         }
         const statusBoard = document.getElementById('status-board');
+        if (window.OFFLINE_GAME_CONFIG && window.OFFLINE_GAME_CONFIG.characters && window.OFFLINE_GAME_CONFIG.characters.length > 0) {
+          applyLoadedGameConfig(window.OFFLINE_GAME_CONFIG);
+        }
         isConfigLoading = true;
         google.script.run.withSuccessHandler(res => { 
           isConfigLoading = false;
           hideLoadingPopup(true);
-          if(res && res.error) { statusBoard.innerHTML = "❌ โหลดข้อมูลพัง: " + res.error; statusBoard.style.color = "#c62828"; } 
-          else if(res) {
-            statusBoard.innerHTML = "✅ กระดานหิมพานต์พร้อมแล้ว!"; statusBoard.style.color = "#2e7d32";
+          if(res && res.error) {
+            if (statusBoard) { statusBoard.style.display = 'block'; statusBoard.innerHTML = "❌ โหลดข้อมูลพัง: " + res.error; statusBoard.style.color = "#c62828"; }
+          } else if(res) {
+            if (statusBoard) statusBoard.style.display = 'none';
             try { localStorage.setItem('wow_cached_config', JSON.stringify(res)); } catch(e) {}
             applyLoadedGameConfig(res);
           }
@@ -1745,37 +1831,13 @@
           hideLoadingPopup(true);
           let cached = null;
           try { cached = JSON.parse(localStorage.getItem('wow_cached_config') || 'null'); } catch(e) {}
-          if (cached && cached.characters && cached.characters.length > 0) {
-            applyLoadedGameConfig(cached);
-            statusBoard.innerHTML = "📴 โหมดออฟไลน์พร้อมเล่นกับบอทแล้ว!";
-            statusBoard.style.color = "#6a1b9a";
-          } else {
-            applyLoadedGameConfig({
-              board: {
-                5: { power: 300, damage: 0, msg: 'พบสมบัติกลางป่าหิมพานต์', isChest: true },
-                13: { power: 0, damage: 0, msg: 'แท่นอธิษฐานแลกของวิเศษ', isShop: true },
-                21: { power: 0, damage: 0, msg: 'เหตุการณ์โลกลี้ลับ', isEvent: true },
-                29: { power: 0, damage: 0, msg: 'ยักษ์ทศกัณฐ์เฝ้าด่าน', bossName: 'ทศกัณฐ์', bossPower: 1200, bossImg: 'https://cdn-icons-png.flaticon.com/512/3204/3204642.png' }
-              },
-              items: {
-                heal_1: { name: 'สมุนไพรวิเศษ', icon: '🌿', type: 'heal', val: 1, price: 250 },
-                shield_1: { name: 'เกราะเพชร', icon: '🛡️', type: 'shield', val: 1, price: 300 },
-                power_1: { name: 'มนตราเพิ่มพลัง', icon: '✨', type: 'power_up', val: 500, price: 300 },
-                atk_1: { name: 'ศรพรหมาสตร์', icon: '🏹', type: 'attack', val: 1, price: 450 }
-              },
-              events: {
-                bless: { name: 'เทพประทานพร', type: 'power_all', val: 400 },
-                shield: { name: 'โล่เทวา', type: 'divine_shield', val: 1 }
-              },
-              characters: [
-                { name: 'หนุมาน', img: 'https://cdn-icons-png.flaticon.com/512/1004/1004313.png', basePower: 300, skillType: 'revive_once', skillVal: 1, skill_name: 'หาวเป็นดาวเป็นเดือน', effect_type: 'crit_execute', activeSkillVal: 1, activeCost: 350, activeCooldown: 3 },
-                { name: 'ขุนแผน', img: 'https://cdn-icons-png.flaticon.com/512/4140/4140048.png', basePower: 250, skillType: 'roll_bonus', skillVal: 1, skill_name: 'ควบม้าสีหมอก', effect_type: 'move_boost', activeSkillVal: 3, activeCost: 200, activeCooldown: 2 },
-                { name: 'พระอภัยมณี', img: 'https://cdn-icons-png.flaticon.com/512/4140/4140037.png', basePower: 250, skillType: 'quiz_master', skillVal: 1, skill_name: 'ปี่พระอภัย', effect_type: 'stun', activeSkillVal: 1, activeCost: 300, activeCooldown: 3 },
-                { name: 'นางวันทอง', img: 'https://cdn-icons-png.flaticon.com/512/4140/4140047.png', basePower: 250, skillType: 'discount_shop', skillVal: 1, skill_name: 'มนต์สวรรค์', effect_type: 'cleanse_heal', activeSkillVal: 1, activeCost: 250, activeCooldown: 2 }
-              ]
-            });
-            statusBoard.innerHTML = "📴 ติดต่อเซิร์ฟเวอร์ไม่ได้ (ใช้โหมดออฟไลน์เล่นกับบอทได้เลย!)";
-            statusBoard.style.color = "#e65100";
+          const offlineSrc = (cached && cached.characters && cached.characters.length > 0) ? cached : window.OFFLINE_GAME_CONFIG;
+          if (offlineSrc && offlineSrc.characters && offlineSrc.characters.length > 0) {
+            applyLoadedGameConfig(offlineSrc);
+            if (statusBoard) statusBoard.style.display = 'none';
+          } else if (statusBoard) {
+            statusBoard.style.display = 'block';
+            statusBoard.innerHTML = "🚨 ติดต่อเซิร์ฟเวอร์ไม่ได้"; statusBoard.style.color = "#c62828";
           }
         }).getGameConfig();
       };
@@ -2030,7 +2092,7 @@
             bossNerfs: {},
             logs: []
           };
-          addGameLog(`🚩 <b>${payloadChar.name}</b> เปิดโหมดเล่นคนเดียวกับบอท!`);
+          addGameLog(`🚩 <b>${payloadChar.name}</b> เข้าสู่โหมดออฟไลน์!`);
           addLocalBotPlayer();
           document.getElementById('char-detail-modal').style.display = 'none';
           resetBtn();
@@ -2326,7 +2388,7 @@
         }
 
         const displayTurnName = turnP.isBot ? `🤖 ${String(turnP.name || '').replace(/^(?:🤖\s*)+/g, '').trim()}` : turnP.name;
-        document.getElementById('center-turn-display').innerText = `รอบ ${gameData.round || 1} • ตาของ: ${displayTurnName}`;
+        document.getElementById('center-turn-display').innerText = `ตาของ: ${displayTurnName}`;
 
         if (activeTurnId !== gameData.turn && !isMyTurnProcessing) {
           activeTurnId = gameData.turn;
@@ -2825,6 +2887,7 @@
       };
 
       let pendingUseItem = null;
+      let pendingDropItem = null;
       function promptUseItem(itemId, index, context, combatTargetId = null, canActuallyUse = false) {
         let item = itemsConfig[itemId]; if(!item) return;
         let me = gameData.players[myPlayerId];
@@ -2836,6 +2899,17 @@
         document.getElementById('item-confirm-name').innerText = item.name; 
         document.getElementById('item-confirm-desc').innerHTML = desc; 
         document.getElementById('item-confirm-icon').innerText = item.icon; 
+
+        const dropBtn = document.getElementById('btn-drop-item');
+        if (dropBtn) {
+          if (canActuallyUse && context === 'board') {
+            dropBtn.style.display = 'block';
+            pendingDropItem = { id: itemId, idx: index };
+          } else {
+            dropBtn.style.display = 'none';
+            pendingDropItem = null;
+          }
+        }
         
         if(canActuallyUse && item.type !== 'revive') {
             document.getElementById('btn-confirm-use').style.display = 'block';
@@ -2848,10 +2922,11 @@
         }
         document.getElementById('item-confirm-modal').style.display = 'flex';
       }
-      function cancelUseItem() { document.getElementById('item-confirm-modal').style.display = 'none'; pendingUseItem = null; }
+      function cancelUseItem() { document.getElementById('item-confirm-modal').style.display = 'none'; pendingUseItem = null; pendingDropItem = null; }
       
       function confirmUseItem() { 
           document.getElementById('item-confirm-modal').style.display = 'none'; 
+          pendingDropItem = null;
           if(pendingUseItem) { 
               if(pendingUseItem.ctx === 'board') { 
                   useItem(pendingUseItem.id, pendingUseItem.idx); 
@@ -2860,6 +2935,34 @@
               } 
               pendingUseItem = null; 
           } 
+      }
+
+      function dropBagItem() {
+        document.getElementById('item-confirm-modal').style.display = 'none';
+        const info = pendingDropItem;
+        pendingDropItem = null;
+        pendingUseItem = null;
+        if (!info || isMyTurnProcessing || !gameData || gameData.turn !== myPlayerId) return;
+        const me = gameData.players[myPlayerId];
+        if (!me || !me.items || me.lives <= 0) return;
+        let actualIdx = (me.items[info.idx] === info.id) ? info.idx : me.items.indexOf(info.id);
+        if (actualIdx === -1) return;
+        const removedKey = me.items.splice(actualIdx, 1)[0];
+        const itm = itemsConfig[removedKey];
+        const itemLabel = itm ? itm.name : 'ไอเท็ม';
+        addGameLog(`🗑️ <b>${me.name}</b> ทิ้งไอเท็ม ${itemLabel}`);
+        showToast(`🗑️ ทิ้ง ${itemLabel} ออกจากกระเป๋าแล้ว!`);
+        prevDataStr = JSON.stringify(gameData);
+        if (isLocalSoloMode) {
+          gameData.v = (gameData.v || 0) + 1;
+          lastStateVersion = gameData.v;
+          updateUI();
+        } else {
+          updateUI();
+          google.script.run.withSuccessHandler(res => {
+            if (res && res.v) lastStateVersion = res.v;
+          }).updateGameState(myRoomCode, JSON.stringify(gameData));
+        }
       }
 
       function openTargetSelector(me, itemType = '') { 
@@ -3057,11 +3160,8 @@
               showToast(`เดินหน้า ${stepsToMove} ช่อง!`);
               for (let s = 0; s < stepsToMove; s++) {
                 me.pos++;
-                if (me.pos > totalCells) {
-                  me.pos = 1;
-                  me.power += 500;
-                  showFloatingAnim('+500✨', '#ffea00', me.pos);
-                }
+                if (me.skillType === 'power_step') me.power += (me.skillVal || 10);
+                if (me.pos > totalCells) handlePassStartCell(me, true);
                 await animateStep(me.id, me.pos);
               }
             }
@@ -3300,24 +3400,47 @@
       function openShop(me) { 
         return new Promise(resolve => { 
             try {
-                const shop = document.getElementById('shop-modal'); document.getElementById('shop-power-display').innerText = me.power; 
-                const container = document.getElementById('shop-items-container'); 
-                let shopHtml = `<div class="shop-flex" style="display:flex; gap:10px; text-align:left;"><div class="shop-list-area" style="flex:1; max-height: 250px; overflow-y: auto;" id="shop-list"></div><div class="shop-detail-area" style="flex:1; border-left: 2px dashed #ccc; padding-left:10px; display:flex; flex-direction:column; justify-content:space-between;" id="shop-detail"><div style="color:#888; text-align:center; margin-top:50px; font-size:14px;">👈 เลือกไอเท็มเพื่อดูรายละเอียด</div></div></div>`; container.innerHTML = shopHtml;
+                const shop = document.getElementById('shop-modal');
+                const bagBox = document.getElementById('shop-bag-container');
+                const container = document.getElementById('shop-items-container');
+                const maxCap = me.skillType === 'extra_item_slot' ? 4 : 3;
+
+                const renderShopBag = () => {
+                  document.getElementById('shop-power-display').innerText = me.power;
+                  if (!bagBox) return;
+                  if (!me.items || me.items.length === 0) {
+                    bagBox.innerHTML = `<div style="font-size:13px; font-weight:bold; color:#e65100;">🎒 กระเป๋าของคุณ (0/${maxCap})</div><div style="font-size:12.5px; color:#888; margin-top:4px;">ยังไม่มีไอเท็มในกระเป๋า</div>`;
+                    return;
+                  }
+                  let bagHtml = `<div style="font-size:13px; font-weight:bold; color:#e65100;">🎒 ไอเท็มที่ถืออยู่ (${me.items.length}/${maxCap}) — แตะเพื่อขายครึ่งราคา:</div><div class="shop-bag-list">`;
+                  me.items.forEach((k, idx) => {
+                    const itm = itemsConfig[k];
+                    const sellPrice = Math.floor(((itm && itm.price) || 200) / 2);
+                    const label = itm ? `${itm.icon} ${itm.name}` : '📦 ไอเท็ม';
+                    bagHtml += `<button type="button" class="shop-sell-chip" onclick="sellShopItem(${idx})"><span>${label}</span><span style="color:#2e7d32;">💰 +${sellPrice}✨</span></button>`;
+                  });
+                  bagHtml += '</div>';
+                  bagBox.innerHTML = bagHtml;
+                };
+
+                let shopHtml = `<div class="shop-flex" style="display:flex; gap:10px; text-align:left;"><div class="shop-list-area" style="flex:1; max-height: 240px; overflow-y: auto;" id="shop-list"></div><div class="shop-detail-area" style="flex:1; border-left: 2px dashed #ccc; padding-left:10px; display:flex; flex-direction:column; justify-content:space-between;" id="shop-detail"><div style="color:#888; text-align:center; margin-top:42px; font-size:14px;">👈 เลือกไอเท็มเพื่อดูรายละเอียด</div></div></div>`;
+                container.innerHTML = shopHtml;
                 const listDiv = document.getElementById('shop-list'); let keys = Object.keys(itemsConfig); 
                 if(keys.length === 0) listDiv.innerHTML = '<p>ไม่มีไอเท็ม</p>'; else keys.forEach(k => { 
                     let i = itemsConfig[k]; 
                     let price = i.price || 200; 
                     if(me.skillType === 'discount_shop') price = Math.floor(price * 0.8);
-                    listDiv.innerHTML += `<div class="shop-item-btn" style="font-size:14px;" onclick="previewShopItem('${k}', ${price})"><span>${i.icon} ${i.name}</span> <span style="color:#ff8f00;">${price}✨</span></div>`; 
+                    listDiv.innerHTML += `<div class="shop-item-btn" style="font-size:14px;" onclick="previewShopItem('${k}', ${price})"><span style="min-width:0; overflow:hidden; text-overflow:ellipsis;">${i.icon} ${i.name}</span> <span style="color:#ff8f00; flex-shrink:0;">${price}✨</span></div>`; 
                 }); 
                 
+                renderShopBag();
+
                 window.previewShopItem = function(k, price) {
                     let i = itemsConfig[k]; let desc = getItemDescInfo(i); let detailDiv = document.getElementById('shop-detail');
                     detailDiv.innerHTML = `<div><div style="font-size:40px; text-align:center;">${i.icon}</div><h3 style="margin:5px 0; text-align:center; color:#333; font-size:16px;">${i.name}</h3><p style="font-size:12px; color:#1a237e; background:#e8eaf6; padding:5px; border-radius:5px;">${desc}</p><p style="text-align:center; font-weight:bold; color:#ff8f00;">ราคา: ${price} ✨</p></div><button class="btn btn-create" style="background:#4caf50; color:white; padding:10px; font-size:16px;" onclick="buyItem('${k}', ${price})">✅ ยืนยันซื้อ</button>`;
                 };
                 shop.style.display = 'flex'; 
                 window.buyItem = function(k, price) { 
-                    let maxCap = me.skillType === 'extra_item_slot' ? 4 : 3; 
                     if(me.power>=price) { 
                         if(me.items.length<maxCap) { 
                             me.power-=price; 
@@ -3326,10 +3449,23 @@
                                 let r2 = getRandomItemKey();
                                 if(r2) me.items.push(r2);
                             }
-                            showToast(`ซื้อสำเร็จ!`); playSound('coin'); document.getElementById('shop-power-display').innerText = me.power; document.getElementById('shop-detail').innerHTML = `<div style="color:#4caf50; text-align:center; margin-top:50px; font-weight:bold;">✨ ซื้อสำเร็จ!</div>`; 
+                            showToast(`ซื้อสำเร็จ!`); playSound('coin'); renderShopBag(); updateUI(); document.getElementById('shop-detail').innerHTML = `<div style="color:#4caf50; text-align:center; margin-top:42px; font-weight:bold;">✨ ซื้อสำเร็จ!</div>`; 
                         } else showToast("กระเป๋าเต็ม!"); 
                     } else showToast("พลังไม่พอ!"); 
-                }; 
+                };
+                window.sellShopItem = function(idx) {
+                    if (!me.items || idx < 0 || idx >= me.items.length) return;
+                    const soldKey = me.items.splice(idx, 1)[0];
+                    const itm = itemsConfig[soldKey];
+                    const sellPrice = Math.floor(((itm && itm.price) || 200) / 2);
+                    me.power += sellPrice;
+                    playSound('coin');
+                    showFloatingAnim(`+${sellPrice}✨`, '#00e676', me.pos);
+                    addGameLog(`💰 <b>${me.name}</b> ขาย ${itm ? itm.name : 'ไอเท็ม'} ได้ +${sellPrice}✨`);
+                    showToast(`💰 ขาย ${itm ? itm.name : 'ไอเท็ม'} ได้ +${sellPrice} ✨`);
+                    renderShopBag();
+                    updateUI();
+                };
                 window.closeShop = function() { shop.style.display = 'none'; resolve(); }; 
             } catch(e) { resolve(); }
         }); 
@@ -3497,7 +3633,14 @@
                               if (me.skillType === 'vampire_strike') { me.lives = Math.min(me.maxLives, me.lives+1); showFloatingAnim('+❤️', '#ff1744', me.pos); }
                               if (me.skillType === 'item_stealer' && op.items.length > 0) {
                                   const maxCap = me.skillType === 'extra_item_slot' ? 4 : 3;
-                                  if (me.items.length < maxCap) { me.items.push(op.items.pop()); showToast("ขโมยไอเท็มมาได้ 1 ชิ้น!"); }
+                                  if (me.items.length < maxCap) {
+                                    me.items.push(op.items.pop());
+                                    if (me.skillType === 'bonus_chest' && me.items.length < maxCap) {
+                                      const extraKey = getRandomItemKey();
+                                      if (extraKey) me.items.push(extraKey);
+                                    }
+                                    showToast("ขโมยไอเท็มมาได้ 1 ชิ้น!");
+                                  }
                               }
                               if (op.skillType === 'combat_bonus') { let val = op.skillVal || 0; op.power += val; showFloatingAnim(`+${val}✨`, '#00e676', op.pos); }
                           }
@@ -3728,27 +3871,30 @@
           if(me.lives > 0) { await handlePvP(me); }
       }
 
+      function handlePassStartCell(p, withFlash = false) {
+        if (!p) return;
+        p.pos = 1;
+        const loopBonus = p.skillType === 'loop_power' ? (p.skillVal || 0) : 0;
+        p.power += 500 + loopBonus;
+        if (p.skillType === 'loop_item') grantRandomItemToPlayer(p);
+        if (p.skillType === 'passive_heal') p.lives = Math.min(p.maxLives, p.lives + 1);
+        if (p.skillType === 'start_shield') { p.shield = true; showFloatingAnim('🛡️', '#4fc3f7', p.pos); }
+        if (withFlash) {
+          document.getElementById('flash-overlay').classList.add('flash-anim');
+          setTimeout(() => document.getElementById('flash-overlay').classList.remove('flash-anim'), 600);
+          playSound('levelup');
+        }
+        spawnBoardEffect(p.pos, '#ffd54f');
+        showFloatingAnim(`+${500 + loopBonus}✨`, '#ffea00', p.pos);
+      }
+
       async function processMyMove(steps) {
         let me = gameData.players[myPlayerId];
         try {
             for(let i=0; i<steps; i++){
               me.pos++; 
-              if(me.skillType === 'power_step') { me.power += (me.skillVal||100); }
-              
-              if(me.pos > totalCells) { 
-                me.pos = 1; 
-                let loopBonus = 0;
-                if (me.skillType === 'loop_power') {
-                    loopBonus = (me.skillVal || 0);
-                }
-                me.power += 500 + loopBonus; 
-                
-                if (me.skillType === 'loop_item') { grantRandomItemToPlayer(me); }
-                if (me.skillType === 'passive_heal') me.lives = Math.min(me.maxLives, me.lives+1);
-                if (me.skillType === 'start_shield') { me.shield = true; showFloatingAnim('🛡️', '#4fc3f7', me.pos); }
-
-                document.getElementById('flash-overlay').classList.add('flash-anim'); setTimeout(() => document.getElementById('flash-overlay').classList.remove('flash-anim'), 600); playSound('levelup'); spawnBoardEffect(me.pos, '#ffd54f'); showFloatingAnim(`+${500 + loopBonus}✨`, '#ffea00', me.pos); 
-              }
+              if(me.skillType === 'power_step') { me.power += (me.skillVal || 10); }
+              if(me.pos > totalCells) { handlePassStartCell(me, true); }
               await animateStep(me.id, me.pos);
             }
             await triggerCellEffect(me);
@@ -4041,13 +4187,20 @@
           const mv = itm.val || 1;
           for (let s = 0; s < mv; s++) {
             bot.pos++;
-            if (bot.pos > totalCells) { bot.pos = 1; bot.power += 500; showFloatingAnim('+500✨', '#ffea00', bot.pos); }
+            if (bot.skillType === 'power_step') bot.power += (bot.skillVal || 10);
+            if (bot.pos > totalCells) handlePassStartCell(bot, false);
             await animateStep(bot.id, bot.pos);
           }
         } else if (itm.type === 'steal_item' && targetOp && targetOp.items && targetOp.items.length > 0) {
           const stolen = targetOp.items.splice(Math.floor(Math.random() * targetOp.items.length), 1)[0];
           const maxCap = bot.skillType === 'extra_item_slot' ? 4 : 3;
-          if (bot.items.length < maxCap) bot.items.push(stolen);
+          if (bot.items.length < maxCap) {
+            bot.items.push(stolen);
+            if (bot.skillType === 'bonus_chest' && bot.items.length < maxCap) {
+              const r2 = getRandomItemKey();
+              if (r2) bot.items.push(r2);
+            }
+          }
           showFloatingAnim('🎒-', '#e53935', targetOp.pos);
         } else if (itm.type === 'skip_turn' && targetOp) {
           targetOp.skipTurns = (targetOp.skipTurns || 0) + 1;
@@ -4116,13 +4269,7 @@
               bot.pos++;
               if (bot.skillType === 'power_step') bot.power += (bot.skillVal || 10);
               if (bot.pos > totalCells) {
-                bot.pos = 1;
-                const loopB = bot.skillType === 'loop_power' ? (bot.skillVal || 0) : 0;
-                bot.power += 500 + loopB;
-                if (bot.skillType === 'loop_item') grantRandomItemToPlayer(bot);
-                if (bot.skillType === 'passive_heal') bot.lives = Math.min(bot.maxLives, bot.lives + 1);
-                if (bot.skillType === 'start_shield') bot.shield = true;
-                showFloatingAnim(`+${500 + loopB}✨`, '#ffea00', bot.pos);
+                handlePassStartCell(bot, false);
               }
               await animateStep(bot.id, bot.pos);
             }
@@ -4201,27 +4348,54 @@
 
               // Bot PvP auto resolution
               if (bot.lives > 0 && bot.pos !== 1) {
-                const enemies = gameData.players.filter(p => p.id !== bot.id && p.pos === bot.pos && p.lives > 0 && !(p.status && p.status.includes('invisible')));
-                for (let op of enemies) {
-                  if (bot.lives <= 0) break;
-                  if (bot.evade) { bot.evade = false; break; }
-                  if (bot.skillType === 'combat_power') bot.power += (bot.skillVal || 100);
-                  if (op.skillType === 'combat_power') op.power += (op.skillVal || 100);
-                  await playPvPCutscene(bot.icon, op.icon, bot.skinFilter, op.skinFilter);
-                  const opDisp = op.isBot ? formatBotDisplayName(op.name) : op.name;
-                  if (bot.power > op.power) {
-                    const st = Math.min(op.power, Math.min(350, Math.max(100, Math.floor(op.power * 0.10))));
-                    if (applyClientDamage(op, 1, bot)) {
-                      op.power = Math.max(0, op.power - st);
-                      bot.power += st;
-                      addGameLog(`⚔️ <b>${botDisp}</b> ชนะ PvP เหนือ <b>${opDisp}</b>!`);
-                    }
-                  } else if (bot.power < op.power) {
-                    const st = Math.min(bot.power, Math.min(350, Math.max(100, Math.floor(bot.power * 0.10))));
-                    if (applyClientDamage(bot, 1, op)) {
-                      bot.power = Math.max(0, bot.power - st);
-                      op.power += st;
-                      addGameLog(`💥 <b>${botDisp}</b> แพ้ PvP ให้ <b>${opDisp}</b>!`);
+                bot.status = bot.status || [];
+                if (bot.status.includes('peace')) {
+                  bot.status = bot.status.filter(s => s !== 'peace');
+                } else {
+                  const enemies = gameData.players.filter(p => p.id !== bot.id && p.pos === bot.pos && p.lives > 0 && !(p.status && p.status.includes('invisible')));
+                  for (let op of enemies) {
+                    if (bot.lives <= 0) break;
+                    if (bot.evade) { bot.evade = false; break; }
+                    if (bot.skillType === 'combat_power') bot.power += (bot.skillVal || 100);
+                    if (op.skillType === 'combat_power') op.power += (op.skillVal || 100);
+                    await playPvPCutscene(bot.icon, op.icon, bot.skinFilter, op.skinFilter);
+                    const opDisp = op.isBot ? formatBotDisplayName(op.name) : op.name;
+                    if (bot.power > op.power) {
+                      const bountyId = getBountyLeaderId();
+                      const ratio = (op.id === bountyId) ? 0.15 : 0.10;
+                      const maxSteal = (op.id === bountyId) ? 600 : 350;
+                      const st = Math.min(op.power, Math.min(maxSteal, Math.max(100, Math.floor(op.power * ratio))));
+                      if (applyClientDamage(op, 1, bot)) {
+                        op.power = Math.max(0, op.power - st);
+                        bot.power += st;
+                        addGameLog(`⚔️ <b>${botDisp}</b> ชนะ PvP เหนือ <b>${opDisp}</b>!`);
+                        if (bot.skillType === 'vampire_strike') { bot.lives = Math.min(bot.maxLives, bot.lives + 1); showFloatingAnim('+❤️', '#ff1744', bot.pos); }
+                        if (bot.skillType === 'item_stealer' && op.items && op.items.length > 0) {
+                          const maxCap = bot.skillType === 'extra_item_slot' ? 4 : 3;
+                          if (bot.items.length < maxCap) bot.items.push(op.items.pop());
+                        }
+                        if (op.skillType === 'combat_bonus') { const val = op.skillVal || 200; op.power += val; showFloatingAnim(`+${val}✨`, '#00e676', op.pos); }
+                        if (op.skillType === 'counter_attack' && Math.random() < 0.5) applyClientDamage(bot, 1, op);
+                        if (op.skillType === 'reflect_chance' && (Math.random() * 100) < (op.skillVal || 0)) applyClientDamage(bot, 1, op);
+                      }
+                    } else if (bot.power < op.power) {
+                      const bountyId = getBountyLeaderId();
+                      const ratio = (bot.id === bountyId) ? 0.15 : 0.10;
+                      const maxSteal = (bot.id === bountyId) ? 600 : 350;
+                      const st = Math.min(bot.power, Math.min(maxSteal, Math.max(100, Math.floor(bot.power * ratio))));
+                      if (applyClientDamage(bot, 1, op)) {
+                        bot.power = Math.max(0, bot.power - st);
+                        op.power += st;
+                        addGameLog(`💥 <b>${botDisp}</b> แพ้ PvP ให้ <b>${opDisp}</b>!`);
+                        if (op.skillType === 'vampire_strike') { op.lives = Math.min(op.maxLives, op.lives + 1); showFloatingAnim('+❤️', '#ff1744', op.pos); }
+                        if (op.skillType === 'item_stealer' && bot.items && bot.items.length > 0) {
+                          const maxCap = op.skillType === 'extra_item_slot' ? 4 : 3;
+                          if (op.items.length < maxCap) op.items.push(bot.items.pop());
+                        }
+                        if (bot.skillType === 'combat_bonus') { const val = bot.skillVal || 200; bot.power += val; showFloatingAnim(`+${val}✨`, '#00e676', bot.pos); }
+                        if (bot.skillType === 'counter_attack' && Math.random() < 0.5) applyClientDamage(op, 1, bot);
+                        if (bot.skillType === 'reflect_chance' && (Math.random() * 100) < (bot.skillVal || 0)) applyClientDamage(op, 1, bot);
+                      }
                     }
                   }
                 }

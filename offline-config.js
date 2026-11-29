@@ -1,0 +1,2235 @@
+window.OFFLINE_GAME_CONFIG = {
+  "board": {
+    "1": {
+      "msg": "จุดเริ่มต้น จุดอธิษฐาน",
+      "power": 500,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": true,
+      "isEvent": false,
+      "bossPower": 0,
+      "bossName": "มอนสเตอร์ปริศนา",
+      "bossImg": "https://cdn-icons-png.flaticon.com/512/3204/3204642.png",
+      "isChest": false
+    },
+    "2": {
+      "msg": "",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 0,
+      "bossName": "มอนสเตอร์ปริศนา",
+      "bossImg": "https://cdn-icons-png.flaticon.com/512/3204/3204642.png",
+      "isChest": false
+    },
+    "3": {
+      "msg": "สมุนยักษ์",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 100,
+      "bossName": "ยักษ์ตะบอง",
+      "bossImg": "https://i.postimg.cc/ZqZdk6PG/สม_นย_กษ_กระบอง.png",
+      "isChest": false
+    },
+    "4": {
+      "msg": "",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": true,
+      "bossPower": 0,
+      "bossName": "มอนสเตอร์ปริศนา",
+      "bossImg": "https://cdn-icons-png.flaticon.com/512/3204/3204642.png",
+      "isChest": false
+    },
+    "5": {
+      "msg": "สมุนยักษ์",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 200,
+      "bossName": "ยักษ์ฟ้า",
+      "bossImg": "https://i.postimg.cc/LsR1djBd/สม_นย_กษ_ฟ_า.png",
+      "isChest": false
+    },
+    "6": {
+      "msg": "",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 0,
+      "bossName": "มอนสเตอร์ปริศนา",
+      "bossImg": "https://cdn-icons-png.flaticon.com/512/3204/3204642.png",
+      "isChest": false
+    },
+    "7": {
+      "msg": "สมุนยักษ์",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 200,
+      "bossName": "ยักษ์ธนู",
+      "bossImg": "https://i.postimg.cc/3w7vM2C5/สม_นย_กษ_ธน.png",
+      "isChest": false
+    },
+    "8": {
+      "msg": "",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 0,
+      "bossName": "มอนสเตอร์ปริศนา",
+      "bossImg": "https://cdn-icons-png.flaticon.com/512/3204/3204642.png",
+      "isChest": true
+    },
+    "9": {
+      "msg": "",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 0,
+      "bossName": "มอนสเตอร์ปริศนา",
+      "bossImg": "https://cdn-icons-png.flaticon.com/512/3204/3204642.png",
+      "isChest": false
+    },
+    "10": {
+      "msg": "",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 0,
+      "bossName": "มอนสเตอร์ปริศนา",
+      "bossImg": "https://cdn-icons-png.flaticon.com/512/3204/3204642.png",
+      "isChest": false
+    },
+    "11": {
+      "msg": "จ้าวเวหาป่าหิมพานต์",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 300,
+      "bossName": "ครุฑ",
+      "bossImg": "https://i.postimg.cc/rm4ZnjKh/คร_ฑ.png",
+      "isChest": false
+    },
+    "12": {
+      "msg": "",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": true,
+      "bossPower": 0,
+      "bossName": "มอนสเตอร์ปริศนา",
+      "bossImg": "https://cdn-icons-png.flaticon.com/512/3204/3204642.png",
+      "isChest": false
+    },
+    "13": {
+      "msg": "จ้าวบาดาลป่าหิมพานต์",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 300,
+      "bossName": "นาค",
+      "bossImg": "https://i.postimg.cc/NMXCJD5J/นาค.png",
+      "isChest": false
+    },
+    "14": {
+      "msg": "",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 0,
+      "bossName": "มอนสเตอร์ปริศนา",
+      "bossImg": "https://cdn-icons-png.flaticon.com/512/3204/3204642.png",
+      "isChest": false
+    },
+    "15": {
+      "msg": "สัตว์ป่าหิมพานต์",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 400,
+      "bossName": "หงส์",
+      "bossImg": "https://i.postimg.cc/cCN9V33q/หงส.png",
+      "isChest": false
+    },
+    "16": {
+      "msg": "",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 0,
+      "bossName": "มอนสเตอร์ปริศนา",
+      "bossImg": "https://cdn-icons-png.flaticon.com/512/3204/3204642.png",
+      "isChest": false
+    },
+    "17": {
+      "msg": "",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 0,
+      "bossName": "มอนสเตอร์ปริศนา",
+      "bossImg": "https://cdn-icons-png.flaticon.com/512/3204/3204642.png",
+      "isChest": false
+    },
+    "18": {
+      "msg": "",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 0,
+      "bossName": "มอนสเตอร์ปริศนา",
+      "bossImg": "https://cdn-icons-png.flaticon.com/512/3204/3204642.png",
+      "isChest": false
+    },
+    "19": {
+      "msg": "ยักษ์เฝ้าชลนที",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 400,
+      "bossName": "ผีเสื้อสมุทร",
+      "bossImg": "https://i.postimg.cc/vZmzJ2Vk/ผ_เส_อสม_ทร.png",
+      "isChest": false
+    },
+    "20": {
+      "msg": "",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": true,
+      "bossPower": 0,
+      "bossName": "มอนสเตอร์ปริศนา",
+      "bossImg": "https://cdn-icons-png.flaticon.com/512/3204/3204642.png",
+      "isChest": false
+    },
+    "21": {
+      "msg": "อนุชาพญายักษ์",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 500,
+      "bossName": "กุมภกรรณ",
+      "bossImg": "https://i.postimg.cc/mD9pXjtq/ก_มภกรรณ.png",
+      "isChest": false
+    },
+    "22": {
+      "msg": "",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 0,
+      "bossName": "มอนสเตอร์ปริศนา",
+      "bossImg": "https://cdn-icons-png.flaticon.com/512/3204/3204642.png",
+      "isChest": false
+    },
+    "23": {
+      "msg": "ยักษ์ล้างเท้าเทวดา",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 600,
+      "bossName": "นนทก",
+      "bossImg": "https://i.postimg.cc/3RGfS1dt/นนทก.png",
+      "isChest": false
+    },
+    "24": {
+      "msg": "",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 0,
+      "bossName": "มอนสเตอร์ปริศนา",
+      "bossImg": "https://cdn-icons-png.flaticon.com/512/3204/3204642.png",
+      "isChest": true
+    },
+    "25": {
+      "msg": "",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 0,
+      "bossName": "มอนสเตอร์ปริศนา",
+      "bossImg": "https://cdn-icons-png.flaticon.com/512/3204/3204642.png",
+      "isChest": false
+    },
+    "26": {
+      "msg": "",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 0,
+      "bossName": "มอนสเตอร์ปริศนา",
+      "bossImg": "https://cdn-icons-png.flaticon.com/512/3204/3204642.png",
+      "isChest": false
+    },
+    "27": {
+      "msg": "ยักษ์เจ้าเมืองบาดาล",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 700,
+      "bossName": "ไมยราพ",
+      "bossImg": "https://i.postimg.cc/ZqBwnHFY/ไมยราพ.png",
+      "isChest": false
+    },
+    "28": {
+      "msg": "",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": true,
+      "bossPower": 0,
+      "bossName": "มอนสเตอร์ปริศนา",
+      "bossImg": "https://cdn-icons-png.flaticon.com/512/3204/3204642.png",
+      "isChest": false
+    },
+    "29": {
+      "msg": "ยักษ์ผู้ปราบพระอินทร์",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 800,
+      "bossName": "อินทรชิต",
+      "bossImg": "https://i.postimg.cc/TYtjJj4h/อ_นทรช_ต.png",
+      "isChest": false
+    },
+    "30": {
+      "msg": "",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 0,
+      "bossName": "มอนสเตอร์ปริศนา",
+      "bossImg": "https://cdn-icons-png.flaticon.com/512/3204/3204642.png",
+      "isChest": false
+    },
+    "31": {
+      "msg": "พญายักษ์เมืองลงกา",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 900,
+      "bossName": "ทศกัณฐ์",
+      "bossImg": "https://i.postimg.cc/YqRRyBh4/ทศก_ณฐ.png",
+      "isChest": false
+    },
+    "32": {
+      "msg": "",
+      "power": 0,
+      "move": 0,
+      "skip": 0,
+      "item": "",
+      "warpTo": 0,
+      "damage": 0,
+      "isShop": false,
+      "isEvent": false,
+      "bossPower": 0,
+      "bossName": "มอนสเตอร์ปริศนา",
+      "bossImg": "https://cdn-icons-png.flaticon.com/512/3204/3204642.png",
+      "isChest": false
+    }
+  },
+  "items": {
+    "it01": {
+      "name": "ขวานเหล็ก",
+      "type": "power_up",
+      "val": 100,
+      "icon": "🪓",
+      "price": 50
+    },
+    "it02": {
+      "name": "ช้างเอราวัณ",
+      "type": "move",
+      "val": 3,
+      "icon": "🐘",
+      "price": 100
+    },
+    "it03": {
+      "name": "เวทใบ้",
+      "type": "silence",
+      "val": 0,
+      "icon": "🔇",
+      "price": 100
+    },
+    "it04": {
+      "name": "หยุดเวลา",
+      "type": "skip_turn",
+      "val": 0,
+      "icon": "⏳",
+      "price": 100
+    },
+    "it05": {
+      "name": "คันศรพิฆาต",
+      "type": "power_down_single",
+      "val": 300,
+      "icon": "🏹",
+      "price": 150
+    },
+    "it06": {
+      "name": "ประตูมิติ",
+      "type": "warp",
+      "val": 1,
+      "icon": "🌀",
+      "price": 200
+    },
+    "it07": {
+      "name": "จำบังกาย",
+      "type": "evade",
+      "val": 0,
+      "icon": "🍃",
+      "price": 200
+    },
+    "it08": {
+      "name": "เต๋าคู่",
+      "type": "double_dice",
+      "val": 0,
+      "icon": "🎲",
+      "price": 200
+    },
+    "it09": {
+      "name": "วาร์ปหมู่",
+      "type": "teleport_all",
+      "val": 0,
+      "icon": "🌌",
+      "price": 200
+    },
+    "it10": {
+      "name": "กล่องจุ่ม",
+      "type": "random_buff",
+      "val": 0,
+      "icon": "🎁",
+      "price": 200
+    },
+    "it11": {
+      "name": "ศรพลายวาต",
+      "type": "move",
+      "val": 5,
+      "icon": "💨",
+      "price": 300
+    },
+    "it12": {
+      "name": "ศรนาคบาศ",
+      "type": "power_up",
+      "val": 500,
+      "icon": "🐍",
+      "price": 300
+    },
+    "it13": {
+      "name": "กำหนดชะตา",
+      "type": "loaded_dice",
+      "val": 0,
+      "icon": "🔮",
+      "price": 400
+    },
+    "it14": {
+      "name": "ไฟบรรลัยกัลป์",
+      "type": "power_down_all",
+      "val": 500,
+      "icon": "🔥",
+      "price": 800
+    },
+    "it15": {
+      "name": "พรพระพรหม",
+      "type": "shield",
+      "val": 1,
+      "icon": "✨",
+      "price": 500
+    },
+    "it16": {
+      "name": "ศรอัคนิวาต",
+      "type": "power_up",
+      "val": 700,
+      "icon": "☄️",
+      "price": 500
+    },
+    "it17": {
+      "name": "สลับตำแหน่ง",
+      "type": "swap_pos",
+      "val": 0,
+      "icon": "🔄",
+      "price": 500
+    },
+    "it18": {
+      "name": "ตาที่สาม",
+      "type": "trigger_world_event",
+      "val": 0,
+      "icon": "👁️",
+      "price": 500
+    },
+    "it19": {
+      "name": "ขโมยของ",
+      "type": "steal_item",
+      "val": 0,
+      "icon": "🥷",
+      "price": 500
+    },
+    "it20": {
+      "name": "ทำลายของ",
+      "type": "destroy_item",
+      "val": 0,
+      "icon": "🔨",
+      "price": 500
+    },
+    "it21": {
+      "name": "กระจกสะท้อน",
+      "type": "reflect",
+      "val": 0,
+      "icon": "🪞",
+      "price": 500
+    },
+    "it22": {
+      "name": "ศรพรหมาสตร์",
+      "type": "power_up",
+      "val": 800,
+      "icon": "💥",
+      "price": 600
+    },
+    "it23": {
+      "name": "ดูดเลือด",
+      "type": "vampire",
+      "val": 0,
+      "icon": "🩸",
+      "price": 600
+    },
+    "it24": {
+      "name": "ตรีศูล",
+      "type": "power_up",
+      "val": 1000,
+      "icon": "🔱",
+      "price": 800
+    },
+    "it25": {
+      "name": "น้ำยาฟื้นฟูเต็มขั้น",
+      "type": "max_heal",
+      "val": 0,
+      "icon": "💖",
+      "price": 800
+    },
+    "it26": {
+      "name": "วิญญาณสำรอง",
+      "type": "revive",
+      "val": 0,
+      "icon": "👼",
+      "price": 900
+    },
+    "it27": {
+      "name": "น้ำอมฤต",
+      "type": "heal",
+      "val": 1,
+      "icon": "💧",
+      "price": 1000
+    },
+    "it28": {
+      "name": "ศรวิษณุปาณัม",
+      "type": "damage",
+      "val": 1,
+      "icon": "⚡",
+      "price": 1000
+    },
+    "it29": {
+      "name": "เพิ่มพลัง",
+      "type": "temp_double_power",
+      "val": 0,
+      "icon": "💪",
+      "price": 1000
+    },
+    "it30": {
+      "name": "ยาอมตะ",
+      "type": "immune_1_turn",
+      "val": 0,
+      "icon": "♾️",
+      "price": 1000
+    },
+    "it31": {
+      "name": "จู่โจม",
+      "type": "attack",
+      "val": 1,
+      "icon": "⚔️",
+      "price": 1500
+    },
+    "it32": {
+      "name": "นิ้วเพชร",
+      "type": "damage",
+      "val": 1,
+      "icon": "👆",
+      "price": 1500
+    },
+    "it33": {
+      "name": "พรพระอิศวร",
+      "type": "double_power",
+      "val": 0,
+      "icon": "🪄",
+      "price": 2000
+    }
+  },
+  "characters": [
+    {
+      "name": "ขุนแผน",
+      "img": "https://i.postimg.cc/wT22bY71/ข_นแผน.png",
+      "skillType": "combat_power",
+      "skillVal": 100,
+      "basePower": 300,
+      "skill_name": "ดาบฟ้าฟื้น",
+      "effect_type": "crit_execute",
+      "activeSkillVal": 100,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "ขุนช้าง",
+      "img": "https://i.postimg.cc/J4xxdCGG/ข_นช_าง.png",
+      "skillType": "rich_start",
+      "skillVal": 300,
+      "basePower": 200,
+      "skill_name": "มนต์มหาละลวย",
+      "effect_type": "evade",
+      "activeSkillVal": 100,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "นางวันทอง",
+      "img": "https://i.postimg.cc/GmpQWgyx/นางว_นทอง.png",
+      "skillType": "loop_item",
+      "skillVal": 0,
+      "basePower": 400,
+      "skill_name": "ควบม้าสีหมอก",
+      "effect_type": "move_boost",
+      "activeSkillVal": 0,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "พระสังข์",
+      "img": "https://i.postimg.cc/fbtvL35t/พระส_งข.png",
+      "skillType": "quiz_master",
+      "skillVal": 0,
+      "basePower": 400,
+      "skill_name": "ดาบฟ้าฟื้น",
+      "effect_type": "crit_execute",
+      "activeSkillVal": 30,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "นางรจนา",
+      "img": "https://i.postimg.cc/7ZLVFt22/นางรจนา.png",
+      "skillType": "passive_heal",
+      "skillVal": 0,
+      "basePower": 400,
+      "skill_name": "รจนาเลือกคู่",
+      "effect_type": "pull_target",
+      "activeSkillVal": 0,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "เงาะป่า",
+      "img": "https://i.postimg.cc/tCkkmGYg/เงาะป_า.png",
+      "skillType": "escape_artist",
+      "skillVal": 0,
+      "basePower": 300,
+      "skill_name": "ถอดรูปเงาะ",
+      "effect_type": "buff_stats",
+      "activeSkillVal": 2000,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "พระราม",
+      "img": "https://i.postimg.cc/x1FRnGGY/พระราม.png",
+      "skillType": "boss_slayer",
+      "skillVal": 0,
+      "basePower": 300,
+      "skill_name": "ธนูศักดิ์สิทธิ์",
+      "effect_type": "break_buff",
+      "activeSkillVal": 0,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "พระลักษณ์",
+      "img": "https://i.postimg.cc/VkHRm99b/พระล_กษณ.png",
+      "skillType": "loop_power",
+      "skillVal": 100,
+      "basePower": 400,
+      "skill_name": "เกราะเพชรเจ็ดสี",
+      "effect_type": "immune",
+      "activeSkillVal": 0,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "นางสีดา",
+      "img": "https://i.postimg.cc/JzhqfYkK/นางส_ดา.png",
+      "skillType": "start_item",
+      "skillVal": 0,
+      "basePower": 400,
+      "skill_name": "มนต์มหาละลวย",
+      "effect_type": "evade",
+      "activeSkillVal": 0,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "ทศกัณฐ์",
+      "img": "https://i.postimg.cc/YqRRyBh4/ทศก_ณฐ.png",
+      "skillType": "extra_life",
+      "skillVal": 0,
+      "basePower": 300,
+      "skill_name": "กำแพงทศกัณฐ์",
+      "effect_type": "shield_hp",
+      "activeSkillVal": 1,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "ไมยราพ",
+      "img": "https://i.postimg.cc/ZqBwnHFY/ไมยราพ.png",
+      "skillType": "vampire_strike",
+      "skillVal": 0,
+      "basePower": 300,
+      "skill_name": "ถอดดวงใจ",
+      "effect_type": "revive",
+      "activeSkillVal": 100,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "หนุมาน",
+      "img": "https://i.postimg.cc/2jF7VNdZ/หน_มาน.png",
+      "skillType": "combat_bonus",
+      "skillVal": 200,
+      "basePower": 300,
+      "skill_name": "พยุหะวานร",
+      "effect_type": "steal_money",
+      "activeSkillVal": 200,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "พาลี",
+      "img": "https://i.postimg.cc/rm5C1vBM/พาล.png",
+      "skillType": "extra_item_slot",
+      "skillVal": 0,
+      "basePower": 300,
+      "skill_name": "กระบองยักษ์",
+      "effect_type": "break_buff",
+      "activeSkillVal": 0,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "สุครีพ",
+      "img": "https://i.postimg.cc/hvrLwV4Y/ส_คร_พ.png",
+      "skillType": "start_shield",
+      "skillVal": 0,
+      "basePower": 400,
+      "skill_name": "ขวานฟ้าฟาด",
+      "effect_type": "damage_stun",
+      "activeSkillVal": 1,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "อิเหนา",
+      "img": "https://i.postimg.cc/9FLPYPnP/อ_เหนา.png",
+      "skillType": "item_stealer",
+      "skillVal": 0,
+      "basePower": 400,
+      "skill_name": "ขโมยเงา",
+      "effect_type": "steal_buff",
+      "activeSkillVal": 0,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "นางบุษบา",
+      "img": "https://i.postimg.cc/tCkkmGYh/นางบ_ษบา.png",
+      "skillType": "passive_heal",
+      "skillVal": 0,
+      "basePower": 400,
+      "skill_name": "มนต์จันทรา",
+      "effect_type": "cleanse_heal",
+      "activeSkillVal": 3,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "พระอภัยมณี",
+      "img": "https://i.postimg.cc/8CJb5FwL/พระอภ_ยมณ.png",
+      "skillType": "bonus_chest",
+      "skillVal": 0,
+      "basePower": 400,
+      "skill_name": "ข่ายแมงมุมยักษ์",
+      "effect_type": "reduce_dice",
+      "activeSkillVal": 1,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "สุดสาคร",
+      "img": "https://i.postimg.cc/GtQFNv36/ส_ดสาคร.png",
+      "skillType": "double_reward",
+      "skillVal": 0,
+      "basePower": 300,
+      "skill_name": "เจรจาพาที",
+      "effect_type": "cancel_combat",
+      "activeSkillVal": 0,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "นางเงือก",
+      "img": "https://i.postimg.cc/CL776pzq/นางเง_อก.png",
+      "skillType": "roll_bonus",
+      "skillVal": 2,
+      "basePower": 300,
+      "skill_name": "แหวกบาดาล",
+      "effect_type": "damage_water",
+      "activeSkillVal": 100,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "พระฤๅษี",
+      "img": "https://i.postimg.cc/XYD84KKp/พระฤๅษ.png",
+      "skillType": "discount_shop",
+      "skillVal": 0,
+      "basePower": 300,
+      "skill_name": "น้ำทิพย์ชโลมใจ",
+      "effect_type": "heal_aoe",
+      "activeSkillVal": 1,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "ผีเสื้อสมุทร",
+      "img": "https://i.postimg.cc/vZmzJ2Vk/ผ_เส_อสม_ทร.png",
+      "skillType": "roll_bonus",
+      "skillVal": 1,
+      "basePower": 400,
+      "skill_name": "แฝงกาย",
+      "effect_type": "invis",
+      "activeSkillVal": 0,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "ม้านิลมังกร",
+      "img": "https://i.postimg.cc/rm5C1vB5/ม_าน_ลม_งกร.png",
+      "skillType": "extra_item_slot",
+      "skillVal": 0,
+      "basePower": 400,
+      "skill_name": "หลุมน้ำวน",
+      "effect_type": "swap_pos",
+      "activeSkillVal": 0,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "พระอิศวร",
+      "img": "https://i.postimg.cc/5thSFxR1/พระอ_ศวร.png",
+      "skillType": "item_immunity",
+      "skillVal": 0,
+      "basePower": 300,
+      "skill_name": "เพลิงบรรลัยกัลป์",
+      "effect_type": "burn_area",
+      "activeSkillVal": 1,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "พระนารายณ์",
+      "img": "https://i.postimg.cc/NjP4B86V/พระนารายณ.png",
+      "skillType": "world_event_immune",
+      "skillVal": 0,
+      "basePower": 300,
+      "skill_name": "จำแลงกาย",
+      "effect_type": "reflect",
+      "activeSkillVal": 0,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "พระพรหม",
+      "img": "https://i.postimg.cc/MH8PhBQr/พระพรหม.png",
+      "skillType": "dice_master",
+      "skillVal": 0,
+      "basePower": 400,
+      "skill_name": "หยั่งรู้ฟ้าดิน",
+      "effect_type": "peek_event",
+      "activeSkillVal": 0,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "พระอินทร์",
+      "img": "https://i.postimg.cc/FzQW2SL8/พระอ_นทร.png",
+      "skillType": "revive_once",
+      "skillVal": 0,
+      "basePower": 400,
+      "skill_name": "เบิกเนตร",
+      "effect_type": "reveal_map",
+      "activeSkillVal": 0,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "นางิ (ต่างโลก)",
+      "img": "https://i.postimg.cc/26nTF5KX/นาง_(ต_างม_ต_).png",
+      "skillType": "escape_artist",
+      "skillVal": 0,
+      "basePower": 400,
+      "skill_name": "ย่นระยะทาง",
+      "effect_type": "warp_check",
+      "activeSkillVal": 0,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    },
+    {
+      "name": "ภัณฑกาฬ (ต่างโลก)",
+      "img": "https://i.postimg.cc/rwDrtG3z/ภ_ณฑกาฬ_(ต_างม_ต_).png",
+      "skillType": "power_step",
+      "skillVal": 10,
+      "basePower": 300,
+      "skill_name": "อสนีทมิฬ",
+      "effect_type": "damage_pierce",
+      "activeSkillVal": 1,
+      "activeCost": 1000,
+      "activeCooldown": 3
+    }
+  ],
+  "events": {
+    "ev1": {
+      "name": "สึนามิ",
+      "type": "move_all",
+      "val": 2
+    },
+    "ev2": {
+      "name": "เทพประทานพร",
+      "type": "power_all",
+      "val": 300
+    },
+    "ev3": {
+      "name": "เทวาพิโรธ",
+      "type": "halve_power_all",
+      "val": 0
+    },
+    "ev4": {
+      "name": "โลกาวินาศ",
+      "type": "drop_item_all",
+      "val": 0
+    },
+    "ev5": {
+      "name": "ฝนโบกขรพรรษ",
+      "type": "power_all",
+      "val": 500
+    },
+    "ev6": {
+      "name": "เพลิงนาคราช",
+      "type": "damage_all",
+      "val": 1
+    },
+    "ev7": {
+      "name": "ฝนอมฤต",
+      "type": "heal_all",
+      "val": 1
+    },
+    "ev8": {
+      "name": "แผ่นดินไหว",
+      "type": "drop_item_1",
+      "val": 0
+    },
+    "ev9": {
+      "name": "พายุพัด",
+      "type": "storm_back",
+      "val": 0
+    },
+    "ev10": {
+      "name": "สายรุ้งพาดผ่าน",
+      "type": "rainbow_blessing",
+      "val": 0
+    },
+    "ev11": {
+      "name": "เทวาพิทักษ์",
+      "type": "divine_shield",
+      "val": 0
+    },
+    "ev12": {
+      "name": "มิติปั่นป่วน",
+      "type": "dimension_rift",
+      "val": 0
+    },
+    "ev13": {
+      "name": "บ่อฟื้นฟู",
+      "type": "healing_spring",
+      "val": 0
+    },
+    "ev14": {
+      "name": "ตลาดมืดเปิด",
+      "type": "black_market",
+      "val": 0
+    },
+    "ev15": {
+      "name": "คำสาปเงียบ",
+      "type": "silent_curse",
+      "val": 0
+    }
+  },
+  "questions": [
+    {
+      "q": "ผู้แต่งเรื่องพระอภัยมณีคือใคร?",
+      "choices": [
+        "รัชกาลที่ 2",
+        "สุนทรภู่",
+        "รัชกาลที่ 6",
+        "เจ้าฟ้าธรรมธิเบศร"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "นางวันทอง ในเรื่องขุนช้างขุนแผน มีชื่อเดิมว่าอะไร?",
+      "choices": [
+        "ศรีมาลา",
+        "ลาวทอง",
+        "สายทอง",
+        "พิมพิลาไลย"
+      ],
+      "ans": 3,
+      "reward": 300
+    },
+    {
+      "q": "พระรามในเรื่องรามเกียรติ์ เป็นอวตารของเทพองค์ใด?",
+      "choices": [
+        "พระอิศวร",
+        "พระพรหม",
+        "พระนารายณ์",
+        "พระอินทร์"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "วรรณคดีเรื่องใดมีต้นกำเนิดมาจากชวา (อินโดนีเซีย)?",
+      "choices": [
+        "รามเกียรติ์",
+        "อิเหนา",
+        "สังข์ทอง",
+        "พระอภัยมณี"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "สุนทรภู่ได้รับการยกย่องจากยูเนสโกให้เป็นบุคคลสำคัญของโลกด้านใด?",
+      "choices": [
+        "วรรณกรรม",
+        "สันติภาพ",
+        "การศึกษา",
+        "วิทยาศาสตร์"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "อาวุธประจำกายของหนุมานคืออะไร?",
+      "choices": [
+        "พระขรรค์",
+        "กระบอง",
+        "ตรีศูล",
+        "จักร"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "นางเงือกในเรื่องพระอภัยมณี เป็นมารดาของใคร?",
+      "choices": [
+        "สินสมุทร",
+        "สุดสาคร",
+        "พลายงาม",
+        "ศรีสุวรรณ"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "นิราศภูเขาทองแต่งด้วยคำประพันธ์ประเภทใด?",
+      "choices": [
+        "โคลงสี่สุภาพ",
+        "กาพย์ยานี 11",
+        "กลอนนิราศ",
+        "ร่ายยาว"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "ผู้แต่ง \"ลิลิตตะเลงพ่าย\" คือใคร?",
+      "choices": [
+        "สมเด็จพระมหาสมณเจ้า กรมพระปรมานุชิตชิโนรส",
+        "กรมพระยาดำรงราชานุภาพ",
+        "รัชกาลที่ 1",
+        "สุนทรภู่"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "ขุนช้างและขุนแผนในวัยเด็ก เป็นเพื่อนเล่นกันที่เมืองใด?",
+      "choices": [
+        "อยุธยา",
+        "สุพรรณบุรี",
+        "นครปฐม",
+        "กาญจนบุรี"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "พาหนะประจำกายของพระอินทร์คือสิ่งใด?",
+      "choices": [
+        "พญาครุฑ",
+        "โคอุศุภราช",
+        "ช้างเอราวัณ",
+        "พญานาค"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "วรรคทอง \"ถึงม้วยดินสิ้นฟ้ามหาสมุทร ไม่สิ้นสุดความรักสมัครสมาน\" มาจากเรื่องใด?",
+      "choices": [
+        "อิเหนา",
+        "มัทนะพาธา",
+        "พระอภัยมณี",
+        "ขุนช้างขุนแผน"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "ใครคือตัวเอกของวรรณคดีเรื่อง \"สังข์ทอง\"?",
+      "choices": [
+        "ท้าวสามนต์",
+        "พระสังข์",
+        "หกเขย",
+        "พระอินทร์"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "นางรจนาเลือกคู่โดยใช้วิธีใด?",
+      "choices": [
+        "แข่งขันประลองยุทธ์",
+        "เสี่ยงพวงมาลัย",
+        "แข่งขันตอบคำถาม",
+        "จับไม้สั้นไม้ยาว"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "ผู้อำนวยการแปล \"สามก๊ก\" ฉบับภาษาไทยคือใคร?",
+      "choices": [
+        "เจ้าพระยาพระคลัง (หน)",
+        "กรมพระยาดำรงราชานุภาพ",
+        "รัชกาลที่ 1",
+        "รัชกาลที่ 2"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "วรรณคดีเรื่อง \"มัทนะพาธา\" เป็นพระราชนิพนธ์ในรัชกาลใด?",
+      "choices": [
+        "รัชกาลที่ 4",
+        "รัชกาลที่ 5",
+        "รัชกาลที่ 6",
+        "รัชกาลที่ 7"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "\"มัทนะพาธา\" เป็นเรื่องราวตำนานการเกิดสิ่งใด?",
+      "choices": [
+        "ดอกบัว",
+        "ดอกมะลิ",
+        "ดอกกุหลาบ",
+        "ดอกกล้วยไม้"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "สัตว์พาหนะของสุดสาครคืออะไร?",
+      "choices": [
+        "ช้างเอราวัณ",
+        "ม้านิลมังกร",
+        "พญาครุฑ",
+        "ราชสีห์"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "ทศกัณฐ์ เป็นกษัตริย์ครองเมืองใด?",
+      "choices": [
+        "อยุธยา",
+        "ขีดขิน",
+        "ลงกา",
+        "ชมพูพาน"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "มารดาของ \"สินสมุทร\" คือใคร?",
+      "choices": [
+        "นางสุวรรณมาลี",
+        "นางละเวงวัณฬา",
+        "นางผีเสื้อสมุทร",
+        "นางเงือก"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "ตัวละคร \"เงาะป่า\" ในเรื่องสังข์ทอง คือใครที่ปลอมตัวมา?",
+      "choices": [
+        "ท้าวยศวิมล",
+        "พระอินทร์",
+        "หกเขย",
+        "พระสังข์"
+      ],
+      "ans": 3,
+      "reward": 300
+    },
+    {
+      "q": "ใครคือกวีเอกในสมัยอยุธยาตอนปลาย ผู้แต่งกาพย์เห่เรือ?",
+      "choices": [
+        "เจ้าฟ้าธรรมาธิเบศร (เจ้าฟ้ากุ้ง)",
+        "ศรีปราชญ์",
+        "พระมหาราชครู",
+        "สมเด็จพระนารายณ์มหาราช"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "วรรณคดีเรื่องใดนิยมนำมาแสดงเป็น \"โขน\" มากที่สุด?",
+      "choices": [
+        "อิเหนา",
+        "สังข์ทอง",
+        "รามเกียรติ์",
+        "ขุนช้างขุนแผน"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "วรรคทอง \"เสียงลือเสียงเล่าอ้าง อันใด พี่เอย\" มาจากวรรณคดีเรื่องใด?",
+      "choices": [
+        "ลิลิตพระลอ",
+        "ลิลิตตะเลงพ่าย",
+        "โคลงกำสรวลสมุทร",
+        "ทวาทศมาส"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "\"ลิลิตพระลอ\" จัดเป็นวรรณคดีประเภทใด?",
+      "choices": [
+        "สุขนาฏกรรม",
+        "โศกนาฏกรรม",
+        "นิทานชาดก",
+        "นิราศ"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "นางสีดา เป็นพระธิดาของใครตามเนื้อเรื่องในรามเกียรติ์?",
+      "choices": [
+        "ท้าวชนก",
+        "พระราม",
+        "ทศกัณฐ์กับนางมณโฑ",
+        "พระลักษณ์"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "ลักษณะเด่นของ \"หนุมาน\" ข้อใดถูกต้อง?",
+      "choices": [
+        "มีเขี้ยวแก้ว ขนเพชร",
+        "กายสีเขียว",
+        "มี 10 หน้า 20 มือ",
+        "เป็นยักษ์"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "ใครเป็นผู้แต่ง \"กากีคำกลอน\"?",
+      "choices": [
+        "สุนทรภู่",
+        "เจ้าพระยาพระคลัง (หน)",
+        "รัชกาลที่ 2",
+        "กรมพระปรมานุชิตชิโนรส"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "นิทานเวตาลฉบับดั้งเดิมมีทั้งหมดกี่เรื่อง?",
+      "choices": [
+        "10 เรื่อง",
+        "15 เรื่อง",
+        "20 เรื่อง",
+        "25 เรื่อง"
+      ],
+      "ans": 3,
+      "reward": 300
+    },
+    {
+      "q": "ใครเป็นผู้ทรงแปล \"นิทานเวตาล\" ฉบับภาษาไทย?",
+      "choices": [
+        "กรมหมื่นพิทยาลงกรณ์ (น.ม.ส.)",
+        "รัชกาลที่ 6",
+        "หม่อมราชวงศ์คึกฤทธิ์ ปราโมช",
+        "สุนทรภู่"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "วรรณคดีเรื่องใดที่สอดแทรกคำสอนในการปฏิบัติตนของสตรี?",
+      "choices": [
+        "พระอภัยมณี",
+        "สุภาษิตสอนหญิง",
+        "ขุนช้างขุนแผน",
+        "นิราศภูเขาทอง"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "บทละครนอกเรื่อง \"ไกรทอง\" เป็นพระราชนิพนธ์ในรัชกาลใด?",
+      "choices": [
+        "รัชกาลที่ 1",
+        "รัชกาลที่ 2",
+        "รัชกาลที่ 3",
+        "รัชกาลที่ 4"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "ตัวละครยักษ์ตนใดในเรื่องรามเกียรติ์ ที่มีลักษณะเด่นคือชอบนอนหลับ?",
+      "choices": [
+        "ไมยราพ",
+        "กุมภกรรณ",
+        "อินทรชิต",
+        "พิเภก"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "อาวุธประจำกายของพระรามคือสิ่งใด?",
+      "choices": [
+        "คันศร",
+        "ดาบ",
+        "หอก",
+        "ตรีศูล"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "ใครคือบุตรชายของขุนแผนกับนางวันทอง?",
+      "choices": [
+        "พลายชุมพล",
+        "พลายเพชร",
+        "พลายงาม",
+        "พลายบัว"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "ดาบประจำตัวของขุนแผนมีชื่อเรียกว่าอะไร?",
+      "choices": [
+        "ดาบฟ้าฟื้น",
+        "ดาบสรีดกัญไชย",
+        "ดาบประกายพรึก",
+        "ดาบเจ็ดสี"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "ม้าคู่ใจของขุนแผนมีชื่อเรียกว่าอะไร?",
+      "choices": [
+        "ม้านิลมังกร",
+        "ม้าสีหมอก",
+        "ม้าอุปการ",
+        "ม้ากัณฐกะ"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "\"กุมารทอง\" ของขุนแผน เกิดจากลูกที่อยู่ในท้องของใคร?",
+      "choices": [
+        "นางวันทอง",
+        "นางลาวทอง",
+        "นางสายทอง",
+        "นางบัวคลี่"
+      ],
+      "ans": 3,
+      "reward": 300
+    },
+    {
+      "q": "อดีตชาติของนางมณโฑ เคยเกิดเป็นสัตว์ชนิดใดมาก่อน?",
+      "choices": [
+        "นกยูง",
+        "กบ",
+        "ปลา",
+        "แมว"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "ยักษ์ตนใดที่มีหน้าที่ล้างเท้าเทวดาอยู่ที่เชิงเขาไกรลาส?",
+      "choices": [
+        "นนทก",
+        "ทศกัณฐ์",
+        "กุมภกรรณ",
+        "ไมยราพ"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "นนทก กลับชาติมาเกิดเป็นตัวละครใดในเรื่องรามเกียรติ์?",
+      "choices": [
+        "พิเภก",
+        "สุครีพ",
+        "ทศกัณฐ์",
+        "พาลี"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "ผู้ที่ปราบและสังหารนนทกคือใคร?",
+      "choices": [
+        "พระอิศวร",
+        "พระอินทร์",
+        "พระพรหม",
+        "พระนารายณ์"
+      ],
+      "ans": 3,
+      "reward": 300
+    },
+    {
+      "q": "พิเภก มีความเชี่ยวชาญและทำหน้าที่ใดในกรุงลงกา?",
+      "choices": [
+        "แม่ทัพหน้า",
+        "โหราศาสตร์ (หมอดู)",
+        "แพทย์หลวง",
+        "พ่อครัว"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "ใครคือบิดาของหนุมาน?",
+      "choices": [
+        "พระพาย",
+        "พระอิศวร",
+        "พระอาทิตย์",
+        "พระอินทร์"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "สุครีพ เป็นอะไรกับพาลี?",
+      "choices": [
+        "บิดา",
+        "บุตร",
+        "พี่ชาย",
+        "น้องชาย"
+      ],
+      "ans": 3,
+      "reward": 300
+    },
+    {
+      "q": "นางกากีถูกใครลักพาตัวไปจากปราสาท?",
+      "choices": [
+        "พญานาค",
+        "พญาครุฑ",
+        "ทศกัณฐ์",
+        "คนธรรพ์"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "ไกรทอง เป็นชาวเมืองใด?",
+      "choices": [
+        "พิจิตร",
+        "นนทบุรี",
+        "ปทุมธานี",
+        "นครสวรรค์"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "ชาละวัน เป็นพญาจระเข้ที่อาศัยอยู่ในถ้ำบาดาลที่เมืองใด?",
+      "choices": [
+        "พิจิตร",
+        "พิษณุโลก",
+        "นครสวรรค์",
+        "อยุธยา"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "นางตะเภาแก้วและนางตะเภาทอง เป็นธิดาของใคร?",
+      "choices": [
+        "ท้าวสามนต์",
+        "เศรษฐีเมืองพิจิตร",
+        "ขุนช้าง",
+        "พระอภัยมณี"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "ในเรื่องพระอภัยมณี เครื่องดนตรีประจำตัวของพระอภัยมณีคืออะไร?",
+      "choices": [
+        "ขลุ่ย",
+        "ระนาด",
+        "ปี่",
+        "ซอ"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "ใครคือผู้แต่งเรื่อง \"พระอภัยมณี\" ?",
+      "choices": [
+        "สุนทรภู่",
+        "พระยาตรัง",
+        "ศรีปราชญ์",
+        "รัชกาลที่ 2"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "นางในวรรณคดีเรื่องใดที่มักถูกเปรียบเปรยว่าเป็นหญิงสองใจ ?",
+      "choices": [
+        "นางสีดา",
+        "นางวันทอง",
+        "นางมัทนา",
+        "นางละเวงวัณฬา"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "ตัวละครใดไม่ใช่ลิงในเรื่องรามเกียรติ์ ?",
+      "choices": [
+        "หนุมาน",
+        "สุครีพ",
+        "ทศกัณฐ์",
+        "องคต"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "\"ม้านิลมังกร\" เป็นสัตว์พาหนะของใคร ?",
+      "choices": [
+        "พระอภัยมณี",
+        "สินสมุทร",
+        "ศรีสุวรรณ",
+        "สุดสาคร"
+      ],
+      "ans": 3,
+      "reward": 300
+    },
+    {
+      "q": "วรรณคดีเรื่องใดเป็นพระราชนิพนธ์ในพระบาทสมเด็จพระพุทธเลิศหล้านภาลัย (รัชกาลที่ 2) ?",
+      "choices": [
+        "อิเหนา",
+        "มัทนะพาธา",
+        "โคบุตร",
+        "ลิลิตพระลอ"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "\"เสียงลือเสียงเล่าอ้าง อันใด พี่เอย\" เป็นบาทแรกของวรรณคดีเรื่องใด ?",
+      "choices": [
+        "ขุนช้างขุนแผน",
+        "ลิลิตพระลอ",
+        "ลิลิตตะเลงพ่าย",
+        "สมุทรโฆษคำฉันท์"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "ใครคือมารดาของสินสมุทร ?",
+      "choices": [
+        "นางเงือก",
+        "นางสุวรรณมาลี",
+        "นางผีเสื้อสมุทร",
+        "นางละเวงวัณฬา"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "\"กากี\" เป็นวรรณคดีที่มีตัวละครใดเป็นผู้ลักพานางเอกไป ?",
+      "choices": [
+        "พระราม",
+        "ทศกัณฐ์",
+        "คนธรรพ์",
+        "พญาครุฑ"
+      ],
+      "ans": 3,
+      "reward": 300
+    },
+    {
+      "q": "ในเรื่องขุนช้างขุนแผน ใครคือผู้มีคาถาอาคมและสร้างกุมารทอง ?",
+      "choices": [
+        "ขุนแผน",
+        "ขุนช้าง",
+        "จมื่นไวยวรนาถ",
+        "สมภารคง"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "ใครเป็นผู้แต่ง \"นิราศภูเขาทอง\" ?",
+      "choices": [
+        "รัชกาลที่ 2",
+        "สุนทรภู่",
+        "กรมพระปรมานุชิตชิโนรส",
+        "เจ้าฟ้ากุ้ง"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "ข้อใดคืออาวุธประจำกายของหนุมาน ?",
+      "choices": [
+        "กระบอง",
+        "พระขรรค์",
+        "ตรีเพชร",
+        "ศร"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "วรรณคดีเรื่องใดที่นิยมนำมาใช้แสดงโขนมากที่สุด ?",
+      "choices": [
+        "อิเหนา",
+        "สังข์ทอง",
+        "พระอภัยมณี",
+        "รามเกียรติ์"
+      ],
+      "ans": 3,
+      "reward": 300
+    },
+    {
+      "q": "นางรจนาเป็นตัวละครเอกจากวรรณคดีเรื่องใด ?",
+      "choices": [
+        "สังข์ทอง",
+        "ปลาบู่ทอง",
+        "นางสิบสอง",
+        "แก้วหน้าม้า"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "ในเรื่องรามเกียรติ์ \"พระราม\" เป็นร่างอวตารของเทพองค์ใด ?",
+      "choices": [
+        "พระอิศวร",
+        "พระนารายณ์",
+        "พระพรหม",
+        "พระอินทร์"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "ใครคือบิดาบุญธรรมของนางสีดา ?",
+      "choices": [
+        "ทศกัณฐ์",
+        "พิเภก",
+        "ท้าวชนก",
+        "ท้าวทศรถ"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "เหตุการณ์ตอนที่เป่าปี่จนนางผีเสื้อสมุทรขาดใจตาย อยู่ในวรรณคดีเรื่องใด ?",
+      "choices": [
+        "สมุทรโฆษคำฉันท์",
+        "รามเกียรติ์",
+        "อิเหนา",
+        "พระอภัยมณี"
+      ],
+      "ans": 3,
+      "reward": 300
+    },
+    {
+      "q": "นิทานคำกลอนเรื่องใดที่สุนทรภู่เริ่มแต่งขณะต้องโทษจำคุก ?",
+      "choices": [
+        "พระอภัยมณี",
+        "โคบุตร",
+        "สิงหไกรภพ",
+        "ลักษณวงศ์"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "\"อิเหนา\" เป็นเจ้าชายจากเมืองใด ?",
+      "choices": [
+        "ดาหา",
+        "กุเรปัน",
+        "กาหลัง",
+        "สิงหัดส่าหรี"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "ตัวละครใดในรามเกียรติ์ที่มีกายสีเขียว ?",
+      "choices": [
+        "หนุมาน",
+        "สุครีพ",
+        "พระราม",
+        "พาลี"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "\"สุครีพ\" เป็นน้าของลิงตัวใดในรามเกียรติ์ ?",
+      "choices": [
+        "องคต",
+        "มัจฉานุ",
+        "นิลพัท",
+        "หนุมาน"
+      ],
+      "ans": 3,
+      "reward": 300
+    },
+    {
+      "q": "บทเสภาเรื่องขุนช้างขุนแผน สะท้อนวิถีชีวิตของคนไทยในสมัยใดมากที่สุด ?",
+      "choices": [
+        "อยุธยา",
+        "สุโขทัย",
+        "ธนบุรี",
+        "รัตนโกสินทร์ตอนต้น"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "ยักษ์ตนใดในเรื่องรามเกียรติ์ที่มีสิบหน้า ยี่สิบมือ ?",
+      "choices": [
+        "กุมภกรรณ",
+        "ทศกัณฐ์",
+        "ไมยราพ",
+        "อินทรชิต"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "นางมัทนาในเรื่อง \"มัทนะพาธา\" ถูกสาปให้กลายเป็นดอกไม้อะไร ?",
+      "choices": [
+        "ดอกบัว",
+        "ดอกมะลิ",
+        "ดอกกุหลาบ",
+        "ดอกจำปา"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "ผู้แต่งบทละครพูดคำฉันท์เรื่อง \"มัทนะพาธา\" คือกษัตริย์พระองค์ใด ?",
+      "choices": [
+        "รัชกาลที่ 2",
+        "รัชกาลที่ 4",
+        "รัชกาลที่ 5",
+        "รัชกาลที่ 6"
+      ],
+      "ans": 3,
+      "reward": 300
+    },
+    {
+      "q": "\"ลิลิตตะเลงพ่าย\" แต่งขึ้นเพื่อเฉลิมพระเกียรติกษัตริย์พระองค์ใด ?",
+      "choices": [
+        "สมเด็จพระนเรศวรมหาราช",
+        "สมเด็จพระนารายณ์มหาราช",
+        "สมเด็จพระเจ้าตากสินมหาราช",
+        "พระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราช"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "ใครเป็นผู้อำนวยการแปล \"สามก๊ก\" ฉบับภาษาไทยที่ได้รับการยกย่องว่าใช้สำนวนภาษาดีเยี่ยม ?",
+      "choices": [
+        "สุนทรภู่",
+        "เจ้าพระยาพระคลัง (หน)",
+        "กรมพระปรมานุชิตชิโนรส",
+        "รัชกาลที่ 1"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "ในเรื่องสังข์ทอง พระสังข์ไปอาศัยอยู่กับใครจนเติบโตก่อนจะหนีออกมา ?",
+      "choices": [
+        "ตายาย",
+        "พระฤษี",
+        "นางพันธุรัต",
+        "นางจันท์เทวี"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "ใครคือน้องชายของทศกัณฐ์ที่ถูกเนรเทศออกจากเมืองลงกาเพราะทำนายฝันขัดใจทศกัณฐ์ ?",
+      "choices": [
+        "กุมภกรรณ",
+        "สุพรรณมัจฉา",
+        "ขร",
+        "พิเภก"
+      ],
+      "ans": 3,
+      "reward": 300
+    },
+    {
+      "q": "นางสุพรรณมัจฉา เป็นธิดาของใคร ?",
+      "choices": [
+        "ทศกัณฐ์",
+        "พญานาค",
+        "ไมยราพ",
+        "สหัสเดชะ"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "สุดสาครถูกใครหลอกผลักตกหน้าผาเพื่อชิงม้านิลมังกรและไม้เท้าวิเศษ ?",
+      "choices": [
+        "นางผีเสื้อสมุทร",
+        "ชีเปลือย",
+        "อุศเรน",
+        "พราหมณ์"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "\"รามเกียรติ์\" ของไทยได้รับอิทธิพลมาจากมหากาพย์เรื่องใดของอินเดีย ?",
+      "choices": [
+        "มหาภารตะ",
+        "ภควัทคีตา",
+        "รามายณะ",
+        "พระเวท"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "ตัวละคร \"เงาะป่า\" ชื่อ \"ซมพลา\" มาจากบทพระราชนิพนธ์ของใคร ?",
+      "choices": [
+        "รัชกาลที่ 2",
+        "รัชกาลที่ 4",
+        "รัชกาลที่ 6",
+        "รัชกาลที่ 5"
+      ],
+      "ans": 3,
+      "reward": 300
+    },
+    {
+      "q": "\"ศรีปราชญ์\" เป็นกวีเอกในสมัยกษัตริย์พระองค์ใดของกรุงศรีอยุธยา ?",
+      "choices": [
+        "สมเด็จพระนารายณ์มหาราช",
+        "สมเด็จพระบรมไตรโลกนาถ",
+        "สมเด็จพระเอกาทศรถ",
+        "สมเด็จพระเจ้าปราสาททอง"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "ใครคือผู้แต่ง \"โคลงกำสรวลสมุทร\" หรือที่เรียกกันว่ากำสรวลศรีปราชญ์ (ตามความเชื่อดั้งเดิม) ?",
+      "choices": [
+        "พระยาตรัง",
+        "ศรีปราชญ์",
+        "นรินทรธิเบศร์",
+        "เจ้าฟ้ากุ้ง"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "เมืองหลวงของทศกัณฐ์ในเรื่องรามเกียรติ์มีชื่อว่าอะไร ?",
+      "choices": [
+        "เมืองขีดขิน",
+        "กรุงอยุธยา",
+        "กรุงลงกา",
+        "เมืองชมพูพาน"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "ตามคติพราหมณ์-ฮินดูที่ปรากฏในวรรณคดี สัตว์พาหนะของพระพรหมคือสัตว์ใด ?",
+      "choices": [
+        "ครุฑ",
+        "โคอุศุภราช",
+        "ช้างเอราวัณ",
+        "หงส์"
+      ],
+      "ans": 3,
+      "reward": 300
+    },
+    {
+      "q": "นางเอกในเรื่อง \"มัทนะพาธา\" หลงรักผู้ใดจึงปฏิเสธความรักของสุเทษณ์ ?",
+      "choices": [
+        "ท้าวชัยเสน",
+        "ศุภางค์",
+        "มายาวิน",
+        "กาวิละ"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "\"ร่ายยาวมหาเวสสันดรชาดก\" (เทศน์มหาชาติ) มีทั้งหมดกี่กัณฑ์ ?",
+      "choices": [
+        "10 กัณฑ์",
+        "13 กัณฑ์",
+        "15 กัณฑ์",
+        "18 กัณฑ์"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "กัณฑ์ใดในมหาเวสสันดรชาดกที่กล่าวถึงตอนที่ชูชกไปขอกัณหาและชาลี ?",
+      "choices": [
+        "กัณฑ์มัทรี",
+        "กัณฑ์ชูชก",
+        "กัณฑ์กุมาร",
+        "กัณฑ์มหาราช"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "ใครเป็นผู้สอน \"มนต์มหาจินดามณี\" ใช้เรียกเนื้อเรียกปลาให้แก่พระสังข์ ?",
+      "choices": [
+        "พระฤษี",
+        "นางจันท์เทวี",
+        "ท้าวสามล",
+        "นางพันธุรัต"
+      ],
+      "ans": 3,
+      "reward": 300
+    },
+    {
+      "q": "\"ขุนช้าง\" มีลักษณะเด่นทางกายภาพตั้งแต่เกิดอย่างไรที่ชัดเจนที่สุด ?",
+      "choices": [
+        "หัวล้าน",
+        "ตาบอด",
+        "ขาเป๋",
+        "จมูกแหว่ง"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "วรรณคดีเรื่อง \"ไตรภูมิพระร่วง\" มีเนื้อหาสาระสำคัญเกี่ยวกับเรื่องอะไร ?",
+      "choices": [
+        "ประวัติศาสตร์ชาติไทย",
+        "นรก สวรรค์ และภพภูมิต่างๆ",
+        "การทำสงคราม",
+        "ตำราพิชัยสงคราม"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "\"ศรศิลป์ไม่กินกัน\" เป็นสำนวนที่สืบเนื่องมาจากวรรณคดีเรื่องใด ?",
+      "choices": [
+        "ขุนช้างขุนแผน",
+        "สามก๊ก",
+        "รามเกียรติ์",
+        "พระอภัยมณี"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "พระอภัยมณีใช้สิ่งใดเป็นอาวุธประจำกาย ?",
+      "choices": [
+        "พระขรรค์",
+        "ธนู",
+        "กระบอง",
+        "ปี่"
+      ],
+      "ans": 3,
+      "reward": 300
+    },
+    {
+      "q": "นางพิมพิลาไลยเปลี่ยนชื่อใหม่ว่าอะไรเพื่อแก้เคล็ดอาการเจ็บป่วย ?",
+      "choices": [
+        "วันทอง",
+        "สุวรรณมาลี",
+        "ศรีมาลา",
+        "บัวคลี่"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "\"ถึงม้วยดินสิ้นฟ้ามหาสมุทร ไม่สิ้นสุดความรักสมัครสมาน\" เป็นผลงานประพันธ์ของใคร ?",
+      "choices": [
+        "รัชกาลที่ 6",
+        "สุนทรภู่",
+        "กรมหลวงวงษาธิราชสนิท",
+        "ศรีปราชญ์"
+      ],
+      "ans": 1,
+      "reward": 300
+    },
+    {
+      "q": "วรรณคดีไทยเรื่องใดต่อไปนี้มีฉากการเดินเรือทะเลและสิ่งมีชีวิตในทะเลที่เด่นชัดที่สุด ?",
+      "choices": [
+        "ขุนช้างขุนแผน",
+        "ลิลิตพระลอ",
+        "พระอภัยมณี",
+        "มัทนะพาธา"
+      ],
+      "ans": 2,
+      "reward": 300
+    },
+    {
+      "q": "\"พระอภัยมณี\" มีน้องชายร่วมอุทรพระบิดามารดาเดียวกันชื่อว่าอะไร ?",
+      "choices": [
+        "สินสมุทร",
+        "สุดสาคร",
+        "อุศเรน",
+        "ศรีสุวรรณ"
+      ],
+      "ans": 3,
+      "reward": 300
+    },
+    {
+      "q": "ใครคือภรรยาคนแรกของพระอภัยมณี ?",
+      "choices": [
+        "นางผีเสื้อสมุทร",
+        "นางเงือก",
+        "นางสุวรรณมาลี",
+        "นางละเวงวัณฬา"
+      ],
+      "ans": 0,
+      "reward": 300
+    },
+    {
+      "q": "ทศกัณฐ์ลักพาตัวนางสีดาไปซ่อนไว้ที่ใดในกรุงลงกา ?",
+      "choices": [
+        "ปราสาทมรกต",
+        "สวนขวัญ",
+        "ถ้ำนิลกาล",
+        "เขาไกรลาส"
+      ],
+      "ans": 1,
+      "reward": 300
+    }
+  ],
+  "error": ""
+};

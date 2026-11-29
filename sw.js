@@ -1,7 +1,8 @@
-const CACHE_NAME = 'war-of-wannakhadi-v20';
+const CACHE_NAME = 'war-of-wannakhadi-v21';
 const STATIC_ASSETS = [
   './',
   './index.html',
+  './offline-config.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
