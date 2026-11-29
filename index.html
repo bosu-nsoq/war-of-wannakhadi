@@ -299,18 +299,18 @@
       .dice-land-ring { position: absolute; width: 140px; height: 140px; border-radius: 50%; border: 4px solid #ffd54f; opacity: 0; pointer-events: none; z-index: 1; }
       .dice-land-ring.pop { animation: diceLandWave 0.65s ease-out forwards; }
       @keyframes diceLandWave { 0% { transform: scale(0.45); opacity: 0.95; } 100% { transform: scale(1.75); opacity: 0; } }
-      .dice-cube-scene { width: 86px; height: 86px; perspective: 500px; }
-      .dice-cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.2, 1.25, 0.35, 1); }
-      .dice-cube.tumbling { transition: transform 0.08s linear; }
-      .d-face { position: absolute; width: 86px; height: 86px; border-radius: 16px; background: linear-gradient(145deg, #ffffff 0%, #fff6d6 100%); border: 2.5px solid #ffb300; box-shadow: inset 0 0 14px rgba(255, 179, 0, 0.28); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 11px; box-sizing: border-box; gap: 4px; backface-visibility: hidden; }
-      .d-pip { width: 15px; height: 15px; border-radius: 50%; background: #2c2c3a; align-self: center; justify-self: center; box-shadow: inset 0 2px 2px rgba(0,0,0,0.4); }
+      .dice-cube-scene { width: 90px; height: 90px; perspective: 560px; }
+      .dice-cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.78s cubic-bezier(0.22, 1.15, 0.35, 1); }
+      .dice-cube.tumbling { transition: transform 0.1s linear; }
+      .d-face { position: absolute; width: 90px; height: 90px; border-radius: 7px; background: linear-gradient(145deg, #ffffff 0%, #ffefc2 100%); border: 2px solid #f59e0b; box-shadow: inset 0 0 18px rgba(245, 158, 11, 0.34), inset 0 2px 3px rgba(255,255,255,0.9); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 12px; box-sizing: border-box; gap: 4px; backface-visibility: hidden; }
+      .d-pip { width: 15px; height: 15px; border-radius: 50%; background: #2c2c3a; align-self: center; justify-self: center; box-shadow: inset 0 2px 2px rgba(0,0,0,0.45); }
       .d-face.f1 .d-pip { background: #e53935; width: 22px; height: 22px; }
-      .d-face.f1 { transform: rotateY(0deg) translateZ(43px); }
-      .d-face.f2 { transform: rotateY(90deg) translateZ(43px); }
-      .d-face.f3 { transform: rotateX(90deg) translateZ(43px); }
-      .d-face.f4 { transform: rotateX(-90deg) translateZ(43px); }
-      .d-face.f5 { transform: rotateY(-90deg) translateZ(43px); }
-      .d-face.f6 { transform: rotateY(180deg) translateZ(43px); }
+      .d-face.f1 { transform: rotateY(0deg) translateZ(45px); }
+      .d-face.f2 { transform: rotateY(90deg) translateZ(45px); }
+      .d-face.f3 { transform: rotateX(90deg) translateZ(45px); }
+      .d-face.f4 { transform: rotateX(-90deg) translateZ(45px); }
+      .d-face.f5 { transform: rotateY(-90deg) translateZ(45px); }
+      .d-face.f6 { transform: rotateY(180deg) translateZ(45px); }
       .shop-item-btn { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #fff8e1, #ffecb3); border: 2px solid #ffca28; padding: 10px 12px; margin-bottom: 10px; border-radius: 12px; cursor: pointer; color: #4e342e; font-size: 15px; transition: 0.2s; font-weight: bold; text-align: left; }
       .shop-item-btn:hover { background: #ffe082; transform: scale(1.02); }
       .combat-fighter { display: flex; flex-direction: column; align-items: center; flex: 1; transition: transform 0.2s; background: rgba(0,0,0,0.03); padding: 10px 6px; border-radius: 16px; }
@@ -327,8 +327,8 @@
       .avatar-ring-wrap.has-countdown .countdown-ring-svg { display: block; }
       .countdown-track { fill: none; stroke: rgba(0,0,0,0.12); stroke-width: 4.5; }
       .countdown-progress { fill: none; stroke: #00e676; stroke-width: 4.5; stroke-linecap: round; transition: stroke-dashoffset 0.35s linear, stroke 0.35s ease; }
-      .countdown-sec-badge { display: none; position: absolute; bottom: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: #263238; color: #fff; font-size: 11px; font-weight: bold; line-height: 22px; text-align: center; z-index: 3; border: 1.5px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.3); box-sizing: border-box; }
-      .avatar-ring-wrap.has-countdown .countdown-sec-badge { display: block; }
+      .countdown-sec-badge { display: none !important; }
+      .avatar-ring-wrap.has-countdown .countdown-sec-badge { display: none !important; }
       .avatar-ring-wrap.urgent-countdown { animation: urgentRingPulse 0.65s ease-in-out infinite alternate; }
       .avatar-ring-wrap.urgent-countdown .countdown-progress { stroke: #ff1744 !important; stroke-width: 5.5; filter: drop-shadow(0 0 6px rgba(255, 23, 68, 0.9)); }
       .avatar-ring-wrap.urgent-countdown .countdown-sec-badge { background: #d50000; animation: urgentBadgePop 0.65s ease-in-out infinite alternate; }
@@ -362,13 +362,20 @@
       .lobby-copy-btn { padding: 9px 16px; border-radius: 22px; border: 2px solid rgba(255,255,255,0.75); background: rgba(255,255,255,0.16); color: #fff; font-family: 'Mali', sans-serif; font-size: 14px; font-weight: bold; cursor: pointer; transition: 0.2s; }
       .lobby-copy-btn:active { transform: scale(0.95); }
 
-      /* Cute Loading Popup (Clean & No text description) */
-      #loading-modal { z-index: 10500 !important; background: rgba(18, 22, 46, 0.52); }
-      .loading-cute-card { width: 150px; padding: 22px 16px 18px; border-radius: 28px; background: #ffffff; border: 2.5px solid #ffe082; box-shadow: 0 14px 36px rgba(18, 22, 46, 0.26); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; animation: modalPopIn 0.18s ease-out; box-sizing: border-box; }
-      .loading-orbit { position: relative; width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #fff9e6; }
-      .loading-ring { position: absolute; inset: 0; border-radius: 50%; border: 3.5px solid #ffecb3; border-top-color: #ff9800; border-right-color: #ec407a; animation: spinRing 1.05s linear infinite; pointer-events: none; }
-      .loading-mascot { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: #ffffff; border: 2px solid rgba(255, 213, 79, 0.85); box-shadow: 0 3px 10px rgba(0,0,0,0.14); display: flex; align-items: center; justify-content: center; animation: cuteBounce 1.4s ease-in-out infinite; z-index: 2; }
-      .loading-mascot img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      /* Cute Floating Character Loading Popup (No white card background) */
+      #loading-modal { z-index: 10500 !important; background: rgba(14, 16, 38, 0.58); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+      .loading-cute-card { width: 170px; padding: 14px; border-radius: 28px; background: transparent; border: none; box-shadow: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; animation: modalPopIn 0.2s ease-out; box-sizing: border-box; position: relative; }
+      .loading-orbit { position: relative; width: 114px; height: 114px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: radial-gradient(circle, rgba(255, 224, 130, 0.35) 0%, rgba(255, 167, 38, 0.12) 55%, transparent 74%); }
+      .loading-ring { position: absolute; inset: 4px; border-radius: 50%; border: 3.5px dashed rgba(255, 224, 130, 0.85); border-top-color: #ffd54f; border-right-color: #ff80ab; animation: spinRing 2.2s linear infinite; pointer-events: none; filter: drop-shadow(0 0 8px rgba(255, 213, 79, 0.7)); }
+      .loading-mascot { width: 88px; height: 88px; border-radius: 0; overflow: visible; background: transparent; border: none; box-shadow: none; display: flex; align-items: center; justify-content: center; animation: cuteBounce 1.4s ease-in-out infinite; z-index: 2; }
+      .loading-mascot img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 0 12px rgba(255, 235, 150, 0.85)) drop-shadow(0 6px 12px rgba(0,0,0,0.55)); }
+      .loading-spark { position: absolute; font-size: 16px; pointer-events: none; z-index: 3; animation: splashStarFloat 2s ease-in-out infinite; filter: drop-shadow(0 0 6px #ffd54f); }
+      .loading-spark.s1 { top: 2px; left: 10px; animation-delay: 0s; }
+      .loading-spark.s2 { top: 8px; right: 6px; animation-delay: 0.55s; }
+      .loading-spark.s3 { bottom: 6px; left: 8px; animation-delay: 1.1s; }
+      .loading-spark.s4 { bottom: 8px; right: 12px; animation-delay: 1.5s; }
+      .pvp-outcome-banner { position: absolute; bottom: 13%; left: 50%; transform: translateX(-50%) scale(0.85); z-index: 20; padding: 11px 22px; border-radius: 20px; background: linear-gradient(135deg, rgba(18, 20, 44, 0.94), rgba(45, 22, 62, 0.94)); border: 2.5px solid #ffd54f; color: #fffdf5; font-size: 18px; font-weight: bold; box-shadow: 0 12px 32px rgba(0,0,0,0.65), 0 0 22px rgba(255,213,79,0.5); text-align: center; max-width: 88vw; opacity: 0; transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; display: none; }
+      .pvp-outcome-banner.show { display: block; opacity: 1; transform: translateX(-50%) scale(1); }
       .loading-dots { display: flex; gap: 8px; align-items: center; justify-content: center; }
       .loading-dots span { width: 9px; height: 9px; border-radius: 50%; background: #ff9800; animation: dotHop 1.05s infinite ease-in-out; }
       .loading-dots span:nth-child(2) { background: #ec407a; animation-delay: 0.16s; }
@@ -699,7 +706,7 @@
     <div id="turn-announcer">ตาของคุณแล้ว!</div>
     <audio id="bgmAudio" loop src="https://files.catbox.moe/5rp9jw.mp3" preload="auto"></audio>
 
-    <div id="pvp-cutscene"><div class="pvp-arena-bg"></div><div class="pvp-arena-floor"></div><div class="pvp-panel-l"></div><div class="pvp-panel-r"></div><div class="pvp-speedlines"></div><div class="pvp-shockwave w1"></div><div class="pvp-shockwave w2"></div><div class="pvp-clash-star"></div><div class="pvp-slash s1"></div><div class="pvp-slash s2"></div><div class="pvp-boom-fx b1">💥</div><div class="pvp-boom-fx b2">⚡</div><div class="pvp-boom-fx b3">🔥</div><div class="pvp-boom-fx b4">⚔️</div><div class="pvp-boom-fx b5">✨</div><div class="pvp-boom-fx b6">💢</div><img id="cut-l-img" class="fighter-cut-l" src=""><div class="vs-text">VS</div><img id="cut-r-img" class="fighter-cut-r" src=""></div>
+    <div id="pvp-cutscene"><div class="pvp-arena-bg"></div><div class="pvp-arena-floor"></div><div class="pvp-panel-l"></div><div class="pvp-panel-r"></div><div class="pvp-speedlines"></div><div class="pvp-shockwave w1"></div><div class="pvp-shockwave w2"></div><div class="pvp-clash-star"></div><div class="pvp-slash s1"></div><div class="pvp-slash s2"></div><div class="pvp-boom-fx b1">💥</div><div class="pvp-boom-fx b2">⚡</div><div class="pvp-boom-fx b3">🔥</div><div class="pvp-boom-fx b4">⚔️</div><div class="pvp-boom-fx b5">✨</div><div class="pvp-boom-fx b6">💢</div><img id="cut-l-img" class="fighter-cut-l" src=""><div class="vs-text">VS</div><img id="cut-r-img" class="fighter-cut-r" src=""><div id="pvp-outcome-banner" class="pvp-outcome-banner"></div></div>
     <div id="action-cutscene"><div class="cutscene-aura" id="ac-aura"></div><div class="action-box" id="ac-box"><div class="vfx-ring r1"></div><div class="vfx-ring r2"></div><div class="vfx-wave"></div><div class="vfx-slash"></div><span class="cut-spark sp1">✦</span><span class="cut-spark sp2">✨</span><span class="cut-spark sp3">✧</span><span class="cut-spark sp4">⭐</span><span class="cut-spark sp5">✨</span><span class="cut-spark sp6">✦</span><h1 id="ac-title"></h1><div id="ac-icon" class="ac-icon-anim">✨</div><p id="ac-desc"></p></div></div>
     <div id="flash-overlay"></div><div id="toast">แจ้งเตือน</div>
 
@@ -802,6 +809,10 @@
         <div class="dice-box glass" style="width: 380px;">
             <h2 id="modal-char-name" style="margin-top:0; color:#0288d1;">ชื่อตัวละคร</h2>
             <img id="modal-char-img" src="" style="width: 100px; height: 100px; border-radius: 50%; border: 3px solid #ccc; margin-bottom: 6px; background: white; object-fit: contain;">
+            <div>
+              <button type="button" id="toggle-char-bio-btn" class="btn" style="background:#e8eaf6; color:#283593; border:1.5px solid #9fa8da; padding:7px 14px; font-size:13.5px; margin:2px auto 6px; width:auto; border-radius:14px;" onclick="toggleCharBio()">📖 ประวัติตัวละคร</button>
+            </div>
+            <div id="modal-char-bio-box" style="display:none; background:#fff8e1; border:1.5px solid #ffd54f; border-radius:12px; padding:10px 12px; font-size:13px; color:#4e342e; line-height:1.55; text-align:left; margin:4px 0 8px;"></div>
             <div style="font-size:12px; font-weight:bold; color:#555; margin-top:2px;">🎨 สกินสีชุดตัวละคร:</div>
             <div class="skin-picker" id="skin-picker"></div>
             <p id="modal-char-basepower" style="color:#00897b; font-weight:bold; margin:5px 0; font-size:16px; background: #e0f2f1; padding: 5px; border-radius: 8px;"></p>
@@ -931,6 +942,10 @@
       <div class="loading-cute-card">
         <div class="loading-orbit">
           <div class="loading-ring"></div>
+          <span class="loading-spark s1">✨</span>
+          <span class="loading-spark s2">🌸</span>
+          <span class="loading-spark s3">⭐</span>
+          <span class="loading-spark s4">✦</span>
           <div class="loading-mascot" aria-hidden="true">
             <img id="loading-char-img" src="https://cdn-icons-png.flaticon.com/512/1004/1004313.png" alt="ตัวละคร" onerror="this.src='https://cdn-icons-png.flaticon.com/512/1004/1004313.png';">
           </div>
@@ -1668,13 +1683,23 @@
         loader.src = imgUrl;
       }
 
-      function playPvPCutscene(imgLeft, imgRight, filterLeft = '', filterRight = '') { 
+      function playPvPCutscene(imgLeft, imgRight, filterLeft = '', filterRight = '', outcomeText = '') { 
           return new Promise(res => { 
               const cut = document.getElementById('pvp-cutscene');
               const lEl = document.getElementById('cut-l-img');
               const rEl = document.getElementById('cut-r-img');
+              const outEl = document.getElementById('pvp-outcome-banner');
               applyClothSkinToElement(lEl, imgLeft, filterLeft);
               applyClothSkinToElement(rEl, imgRight, filterRight);
+              if (outEl) {
+                if (outcomeText) {
+                  outEl.innerHTML = outcomeText;
+                  outEl.style.display = 'block';
+                } else {
+                  outEl.innerHTML = '';
+                  outEl.style.display = 'none';
+                }
+              }
               cut.classList.remove('pvp-active');
               cut.style.display = 'flex';
               void cut.offsetWidth;
@@ -1682,7 +1707,13 @@
               playSound('hit');
               setTimeout(() => { triggerShake(); playSound('jump'); }, 350);
               setTimeout(() => { triggerShake(); playSound('hit'); }, 620);
-              setTimeout(() => { cut.style.display = 'none'; cut.classList.remove('pvp-active'); res(); }, 1350); 
+              const holdMs = outcomeText ? 1850 : 1350;
+              setTimeout(() => {
+                cut.style.display = 'none';
+                cut.classList.remove('pvp-active');
+                if (outEl) outEl.style.display = 'none';
+                res();
+              }, holdMs); 
           }); 
       }
       
@@ -1881,34 +1912,34 @@
       let isLocalSoloMode = false;
 
       const CLIENT_CHAR_BALANCE = {
-        'ขุนแผน': { activeCost: 950, activeCooldown: 4 },
-        'ขุนช้าง': { activeSkillVal: 0, activeCost: 300, activeCooldown: 3 },
-        'นางวันทอง': { activeSkillVal: 4, activeCost: 250, activeCooldown: 2 },
-        'พระสังข์': { activeSkillVal: 2, activeCost: 950, activeCooldown: 4 },
-        'นางรจนา': { activeCost: 400, activeCooldown: 3 },
-        'เงาะป่า': { activeSkillVal: 1100, activeCost: 600, activeCooldown: 3 },
-        'พระราม': { activeCost: 350, activeCooldown: 2 },
-        'พระลักษณ์': { activeCost: 600, activeCooldown: 3 },
-        'นางสีดา': { activeCost: 300, activeCooldown: 3 },
-        'ทศกัณฐ์': { activeCost: 450, activeCooldown: 3 },
-        'ไมยราพ': { activeSkillVal: 1, activeCost: 700, activeCooldown: 4 },
-        'หนุมาน': { activeSkillVal: 600, activeCost: 300, activeCooldown: 3 },
-        'พาลี': { activeCost: 350, activeCooldown: 2 },
-        'สุครีพ': { activeSkillVal: 1, activeCost: 900, activeCooldown: 4 },
-        'อิเหนา': { activeCost: 450, activeCooldown: 3 },
-        'นางบุษบา': { activeSkillVal: 2, activeCost: 600, activeCooldown: 3 },
-        'พระอภัยมณี': { activeSkillVal: 1, activeCost: 250, activeCooldown: 2 },
-        'สุดสาคร': { activeCost: 300, activeCooldown: 3 },
-        'นางเงือก': { activeSkillVal: 1, activeCost: 650, activeCooldown: 3 },
-        'พระฤๅษี': { activeSkillVal: 1, activeCost: 450, activeCooldown: 3 },
-        'ผีเสื้อสมุทร': { activeCost: 350, activeCooldown: 3 },
-        'ม้านิลมังกร': { activeCost: 400, activeCooldown: 3 },
-        'พระอิศวร': { activeSkillVal: 1, activeCost: 550, activeCooldown: 3 },
-        'พระนารายณ์': { activeCost: 500, activeCooldown: 3 },
-        'พระพรหม': { activeSkillVal: 800, activeCost: 500, activeCooldown: 3 },
-        'พระอินทร์': { activeSkillVal: 850, activeCost: 500, activeCooldown: 3 },
-        'นางิ (ต่างโลก)': { activeCost: 300, activeCooldown: 3 },
-        'ภัณฑกาฬ (ต่างโลก)': { activeSkillVal: 1, activeCost: 850, activeCooldown: 3 }
+        'ขุนแผน': { basePower: 300, skillVal: 100, skill_name: 'ดาบฟ้าฟื้น', effect_type: 'crit_execute', activeSkillVal: 100, activeCost: 950, activeCooldown: 4, bio: 'ยอดขุนพลแห่งกรุงศรีอยุธยา ผู้เปี่ยมด้วยวิชาอาคมและดาบฟ้าฟื้น คู่ใจม้าสีหมอก เก่งกาจทั้งการศึกและการประลองพลังเวทย์' },
+        'ขุนช้าง': { basePower: 250, skillVal: 350, skill_name: 'มนต์มหาละลวย', effect_type: 'evade', activeSkillVal: 0, activeCost: 300, activeCooldown: 3, bio: 'เศรษฐีผู้มั่งคั่งแห่งเมืองสุพรรณบุรี มีทรัพย์สมบัติมหาศาลและกลอุบายเอาตัวรอดได้ทุกสถานการณ์' },
+        'นางวันทอง': { basePower: 300, skillVal: 0, skill_name: 'ควบม้าสีหมอก', effect_type: 'move_boost', activeSkillVal: 4, activeCost: 250, activeCooldown: 2, bio: 'สตรีงามผู้กุมหัวใจสองขุนศึกแห่งเสภาขุนช้างขุนแผน คล่องแคล่วในการเคลื่อนที่และสะสมของวิเศษ' },
+        'พระสังข์': { basePower: 250, skillVal: 0, skill_name: 'สังข์ทองพิฆาต', effect_type: 'crit_execute', activeSkillVal: 2, activeCost: 950, activeCooldown: 4, bio: 'เจ้าชายในหอยสังข์ผู้เชี่ยวชาญมนต์จินดามณี มีปัญญาเป็นเลิศและเปี่ยมด้วยพลังซ่อนเร้นใต้รูปเงาะ' },
+        'นางรจนา': { basePower: 300, skillVal: 0, skill_name: 'เสี่ยงพวงมาลัย', effect_type: 'pull_target', activeSkillVal: 0, activeCost: 400, activeCooldown: 3, bio: 'ธิดาองค์สุดท้องแห่งท้าวสามล ผู้มองเห็นทองแท้ภายในรูปเงาะป่า เชี่ยวชาญการเชื่อมสายใยดึงคู่ต่อสู้' },
+        'เงาะป่า': { basePower: 300, skillVal: 0, skill_name: 'ถอดรูปเงาะทอง', effect_type: 'buff_stats', activeSkillVal: 1050, activeCost: 600, activeCooldown: 3, bio: 'ร่างจำแลงของพระสังข์ที่ซ่อนกายาเนื้อทองไว้ เมื่อถึงคราวคับขันจะถอดรูปเปล่งออร่าพลังมหาศาล' },
+        'พระราม': { basePower: 300, skillVal: 0, skill_name: 'ศรพรหมาสตร์สยบมาร', effect_type: 'break_buff', activeSkillVal: 0, activeCost: 350, activeCooldown: 2, bio: 'อวตารแห่งพระนารายณ์ ผู้นำทัพธรรมแห่งกรุงอโยธยา ทรงพลังทำลายม่านอาคมและปราบปรามจอมอสูรได้เด็ดขาด' },
+        'พระลักษณ์': { basePower: 300, skillVal: 150, skill_name: 'เกราะเพชรเจ็ดสี', effect_type: 'immune', activeSkillVal: 0, activeCost: 600, activeCooldown: 3, bio: 'พระอนุชาคู่พระทัยของพระราม มีจิตใจมั่นคงภักดี รอบรู้คาถาป้องกันภัยอันตราย' },
+        'นางสีดา': { basePower: 300, skillVal: 0, skill_name: 'ลุยไฟพิสูจน์รัก', effect_type: 'evade', activeSkillVal: 0, activeCost: 300, activeCooldown: 3, bio: 'อัครมเหสีผู้บริสุทธิ์แห่งพระราม เปี่ยมด้วยความศรัทธาอันแรงกล้า สามารถแคล้วคลาดจากภยันตรายทั้งปวง' },
+        'ทศกัณฐ์': { basePower: 250, skillVal: 1, skill_name: 'กำแพงกรุงลงกา', effect_type: 'shield_hp', activeSkillVal: 1, activeCost: 450, activeCooldown: 3, bio: 'เจ้ากรุงลงกาผู้มีสิบพักตร์ยี่สิบกร แข็งแกร่งด้วยพลังชีวิตอันมหาศาลและปราการคุ้มกันภัย' },
+        'ไมยราพ': { basePower: 300, skillVal: 0, skill_name: 'ถอดดวงใจไว้ตรีกูฏ', effect_type: 'revive', activeSkillVal: 1, activeCost: 700, activeCooldown: 4, bio: 'พญายักษ์เจ้าแห่งเมืองบาดาล ผู้เรืองเวทย์วิชาสะกดทัพและถอดดวงใจไว้เป็นอมตะ' },
+        'หนุมาน': { basePower: 300, skillVal: 200, skill_name: 'พยุหะวานรชาญสมร', effect_type: 'steal_money', activeSkillVal: 600, activeCost: 300, activeCooldown: 3, bio: 'ทหารเอกวานรเผือกบุตรพระพาย ฉลาดหลักแหลม คล่องแคล่ว และเก็บเกี่ยวพลังได้ทุกศึก' },
+        'พาลี': { basePower: 300, skillVal: 0, skill_name: 'พรพระอิศวรทอนกำลัง', effect_type: 'break_buff', activeSkillVal: 0, activeCost: 350, activeCooldown: 2, bio: 'กษัตริย์วานรแห่งขีดขินผู้ได้รับพรลดทอนกำลังศัตรูลงกึ่งหนึ่ง เชี่ยวชาญการสลายบัฟคู่แข่ง' },
+        'สุครีพ': { basePower: 300, skillVal: 0, skill_name: 'ขวานฟ้าถล่มลงกา', effect_type: 'damage_stun', activeSkillVal: 1, activeCost: 900, activeCooldown: 4, bio: 'ขุนพลวานรสีชาดผู้ซื่อสัตย์แห่งกองทัพพระราม มีเกราะกำบังและหมัดสายฟ้าอันดุดัน' },
+        'อิเหนา': { basePower: 300, skillVal: 0, skill_name: 'กริชระเด่นมนตรี', effect_type: 'steal_buff', activeSkillVal: 0, activeCost: 450, activeCooldown: 3, bio: 'ระเด่นมนตรีแห่งกุเรปัน ผู้สง่างามและเจนจัดในการช่วงชิงความได้เปรียบจากศัตรู' },
+        'นางบุษบา': { basePower: 300, skillVal: 0, skill_name: 'มนต์จันทราบริสุทธิ์', effect_type: 'cleanse_heal', activeSkillVal: 2, activeCost: 600, activeCooldown: 3, bio: 'เจ้าหญิงผู้เลอโฉมแห่งดาหา มีเมตตาบริสุทธิ์ช่วยชะล้างคำสาปและฟื้นฟูพลังชีวิตได้อย่างงดงาม' },
+        'พระอภัยมณี': { basePower: 250, skillVal: 0, skill_name: 'เป่าปี่สะกดนิทรา', effect_type: 'reduce_dice', activeSkillVal: 1, activeCost: 250, activeCooldown: 2, bio: 'เจ้าชายผู้หลงใหลเสียงดนตรี มีเพลงปี่วิเศษที่ขับกล่อมสะกดใจศัตรูให้อ่อนแรงลง' },
+        'สุดสาคร': { basePower: 300, skillVal: 0, skill_name: 'ไม้เท้ากายสิทธิ์เจรจา', effect_type: 'cancel_combat', activeSkillVal: 0, activeCost: 300, activeCooldown: 3, bio: 'โอรสแห่งพระอภัยมณี ผู้เติบโตด้วยวิชาจากพระฤๅษี ฉลาดรู้ทันเล่ห์กลและรอดพ้นการปะทะได้' },
+        'นางเงือก': { basePower: 300, skillVal: 2, skill_name: 'คลื่นสมุทรบาดาล', effect_type: 'damage_water', activeSkillVal: 1, activeCost: 650, activeCooldown: 3, bio: 'ราชินีแห่งท้องทะเลอันกว้างใหญ่ เคลื่อนไหวในกระแสน้ำได้รวดเร็วและเรียกคลื่นซัดศัตรู' },
+        'พระฤๅษี': { basePower: 300, skillVal: 0, skill_name: 'น้ำทิพย์เกาะแก้วพิสดาร', effect_type: 'heal_aoe', activeSkillVal: 1, activeCost: 450, activeCooldown: 3, bio: 'มหาฤๅษีผู้ทรงศีลแห่งเกาะแก้วพิสดาร เปี่ยมด้วยเมตตาและศาสตร์แห่งการปรุงยาโอสถวิเศษ' },
+        'ผีเสื้อสมุทร': { basePower: 350, skillVal: 1, skill_name: 'ม่านหมอกอสูรทะเล', effect_type: 'invis', activeSkillVal: 0, activeCost: 350, activeCooldown: 3, bio: 'ยักษีผู้พิทักษ์ท้องสมุทร สามารถซ่อนกายาในเกลียวคลื่นและกู่ก้องพลังอาคมแห่งห้วงน้ำ' },
+        'ม้านิลมังกร': { basePower: 300, skillVal: 0, skill_name: 'เขี้ยวเพชรสลับมิติ', effect_type: 'swap_pos', activeSkillVal: 0, activeCost: 400, activeCooldown: 3, bio: 'สัตว์วิเศษคู่กายสุดสาคร เกล็ดนิลฟันเพชร กินแต่หินผา วิ่งทะยานข้ามมิติสลับที่ได้ดังใจนึก' },
+        'พระอิศวร': { basePower: 250, skillVal: 0, skill_name: 'เนตรอัคคีบรรลัยกัลป์', effect_type: 'burn_area', activeSkillVal: 1, activeCost: 550, activeCooldown: 3, bio: 'มหาเทพผู้สร้างและทำลาย แวดล้อมด้วยเปลวเพลิงอมตะ ไม่มีมนต์ดำหรือไอเท็มใดกล้ำกรายได้' },
+        'พระนารายณ์': { basePower: 300, skillVal: 0, skill_name: 'จักรนารายณ์สะท้อนเวทย์', effect_type: 'reflect', activeSkillVal: 0, activeCost: 500, activeCooldown: 3, bio: 'มหาเทพผู้พิทักษ์จักรวาล มีสังข์ จักร คทา ตรีศูล ป้องกันภัยพิบัติโลกและสะท้อนการโจมตี' },
+        'พระพรหม': { basePower: 250, skillVal: 0, skill_name: 'พรหมลิขิตสี่พักตร์', effect_type: 'peek_event', activeSkillVal: 800, activeCost: 500, activeCooldown: 3, bio: 'มหาเทพผู้กำหนดชะตากรรม ทอดพระเนตรรอบทิศ ทอยลูกเต๋าได้ครั้งละ 2 ลูกเสมอ' },
+        'พระอินทร์': { basePower: 250, skillVal: 0, skill_name: 'เนตรทิพย์วชิราวุธ', effect_type: 'reveal_map', activeSkillVal: 850, activeCost: 500, activeCooldown: 3, bio: 'จอมเทพแห่งสวรรค์ชั้นดาวดึงส์ ผู้กุมสายฟ้าวชิราวุธและมีพรแห่งการฟื้นคืนชีพหนึ่งครั้ง' },
+        'นางิ (ต่างโลก)': { basePower: 300, skillVal: 0, skill_name: 'ก้าวพริบตาข้ามมิติ', effect_type: 'warp_check', activeSkillVal: 0, activeCost: 300, activeCooldown: 3, bio: 'นักเดินทางต่างมิติผู้มีความว่องไวเหนือมนุษย์ ถนัดการย่นระยะทางและหลบหลีกภัยอันตราย' },
+        'ภัณฑกาฬ (ต่างโลก)': { basePower: 300, skillVal: 10, skill_name: 'อสนีทมิฬทะลวงเกราะ', effect_type: 'damage_pierce', activeSkillVal: 1, activeCost: 850, activeCooldown: 3, bio: 'นักรบผู้กุมสายฟ้าทมิฬ สะสมพลังเวทย์ทุกก้าวเดินและโจมตีเจาะเกราะได้โดยตรง' }
       };
       const CLIENT_ITEM_BALANCE = {
         it01: { val: 150, price: 180 },
@@ -1945,24 +1976,29 @@
 
       let activeTurnId = -1;
       function announceTurn(turnId) {
-          const ann = document.getElementById('turn-announcer');
-          const rollBtn = document.getElementById('rollBtn');
-          if(turnId === myPlayerId) { 
-              ann.innerHTML = "🎲 ตาของคุณแล้ว!<br><span style='font-size:24px; color:#69f0ae;'>ทอยเต๋าได้เลย</span>"; 
-              ann.style.borderColor = "#69f0ae"; 
-              if(gameData && gameData.players[turnId] && gameData.players[turnId].lives > 0 && !isMyTurnProcessing) {
-                  rollBtn.style.display = 'inline-block';
+          return new Promise(resolve => {
+              const ann = document.getElementById('turn-announcer');
+              const rollBtn = document.getElementById('rollBtn');
+              const tp = gameData && gameData.players ? gameData.players[turnId] : null;
+              if (!tp || !ann) return resolve();
+              if(turnId === myPlayerId) { 
+                  ann.innerHTML = "🎲 ตาของคุณแล้ว!<br><span style='font-size:24px; color:#69f0ae;'>ทอยเต๋าได้เลย</span>"; 
+                  ann.style.borderColor = "#69f0ae"; 
+              } else { 
+                  let pName = tp.isBot ? `🤖 ${String(tp.name || '').replace(/^(?:🤖\s*)+/g, '').trim()}` : tp.name;
+                  ann.innerHTML = `⏳ ตาของ<br><span style='color:#ffca28;'>${pName}</span>`; 
+                  ann.style.borderColor = "#ffca28"; 
+                  if (rollBtn) rollBtn.style.display = 'none';
               }
-          } else { 
-              let pName = gameData.players[turnId].name; 
-              ann.innerHTML = `⏳ ตาของ<br><span style='color:#ffca28;'>${pName}</span>`; 
-              ann.style.borderColor = "#ffca28"; 
-              rollBtn.style.display = 'none';
-          }
-          ann.classList.add('announce-anim'); playSound('levelup'); 
-          setTimeout(() => { 
               ann.classList.remove('announce-anim');
-          }, 1100);
+              void ann.offsetWidth;
+              ann.classList.add('announce-anim');
+              playSound('levelup'); 
+              setTimeout(() => { 
+                  ann.classList.remove('announce-anim');
+                  resolve();
+              }, 1200);
+          });
       }
 
       window.onload = function() {
@@ -2071,6 +2107,11 @@
               'event_healer': `เมื่อเกิดเหตุการณ์โลก ฮีลพลังชีวิต +${val || 1} ดวงทันที`,
               'last_stand': 'เมื่อใกล้ตายจะฮึดสู้ ฟื้นคืน 1 ดวงพร้อมเพิ่มพลังเวทย์ 1 ครั้ง',
               'shop_investor': `รับโบนัสพลัง +${val || 500}✨ ทุกครั้งที่เข้าร้านค้า`,
+              'critical_pvp': `เข้าสู่โหมด PvP รับพลังโจมตีพุ่งพล่านเพิ่ม +${val || 250}✨ ชั่วคราว`,
+              'regen_turn': `เริ่มต้นเทิร์นของตัวเอง ฟื้นฟูพลังชีวิตอัตโนมัติ +${val || 1} ดวง หากยังไม่เต็ม`,
+              'tax_exempt': 'ได้รับการยกเว้นภาษีเวทย์ในรอบจันทรุปราคาตลอดทั้งเกม',
+              'chest_gold': `เปิดหีบสมบัติรับโบนัสพลังเวทย์เพิ่มพิเศษ +${val || 300}✨`,
+              'skill_discount': `ลดค่าร่าย Active Skill ลง ${val || 30}% ทุกครั้งที่กดใช้งาน`,
           };
           return map[skillCode] || "ไม่มีสกิลติดตัว (Passive)";
       }
@@ -2108,9 +2149,23 @@
               'summon_tank': 'อัญเชิญตัวแทนมารับการโจมตีลดพลังชีวิตแทนตนเอง 1 ครั้ง',
               'cancel_combat': 'เจรจาพาที ยกเลิกการต่อสู้ (PvE/PvP) ในเทิร์นนี้',
               'peek_event': `หยั่งรู้ฟ้าดิน กางโล่ป้องกัน + เพิ่มพลังเวทย์ +${val > 0 ? val : 400}✨`,
-              'reveal_map': `เบิกเนตรสวรรค์ ได้รับสถานะหลบหลีก + เพิ่มพลังเวทย์ +${val > 0 ? val : 500}✨`
+              'reveal_map': `เบิกเนตรสวรรค์ ได้รับสถานะหลบหลีก + เพิ่มพลังเวทย์ +${val > 0 ? val : 500}✨`,
+              'heal_self': `ฟื้นฟูพลังชีวิตให้ตนเอง +${v} ดวง และเสริมพลัง +200✨`,
+              'steal_life': 'ดูดกลืนพลังชีวิตจากเป้าหมาย 1 ดวง มาฟื้นให้ตนเอง (+200✨ หากเต็ม)',
+              'power_burst_aoe': `ปลดปล่อยคลื่นพลังศักดิ์สิทธิ์ เพิ่มพลังเวทย์ +${val > 0 ? val : 500}✨ และลดพลังคู่แข่งรอบตัว`,
+              'dash_double': 'ทอยลูกเต๋า 2 ลูกในตาถัดไป พร้อมรับพลังเวทย์ +200✨',
+              'curse_silence': 'สาปเป้าหมายให้ติดสถานะใบ้ 2 เทิร์น และหยุดเดิน 1 เทิร์น'
           };
           return map[typeCode.toLowerCase()] || 'อัญเชิญพลังเวทมนตร์วิเศษ';
+      }
+
+      function toggleCharBio() {
+          const box = document.getElementById('modal-char-bio-box');
+          const btn = document.getElementById('toggle-char-bio-btn');
+          if (!box) return;
+          const isOpen = box.style.display === 'block';
+          box.style.display = isOpen ? 'none' : 'block';
+          if (btn) btn.innerText = isOpen ? '📖 ประวัติตัวละคร' : '📖 ซ่อนประวัติตัวละคร';
       }
 
       function selectChar(element, idx) { 
@@ -2126,6 +2181,15 @@
             ).join('');
             selectSkin('default');
           }
+
+          const bioBox = document.getElementById('modal-char-bio-box');
+          const bioBtn = document.getElementById('toggle-char-bio-btn');
+          if (bioBox) {
+            const bioText = selectedCharObj.bio || (CLIENT_CHAR_BALANCE[selectedCharObj.name] && CLIENT_CHAR_BALANCE[selectedCharObj.name].bio) || `วีรบุรุษและตัวละครเอกจากวรรณคดีไทย ผู้กุมพลังเวทมนตร์ประจำกายในศึกชิงอำนาจแห่งวรรณคดี (${selectedCharObj.name})`;
+            bioBox.innerHTML = `<b>📖 ประวัติ: ${selectedCharObj.name}</b><br>${bioText}`;
+            bioBox.style.display = 'none';
+          }
+          if (bioBtn) bioBtn.innerText = '📖 ประวัติตัวละคร';
           
           let passDesc = getSkillDescription(selectedCharObj);
           document.getElementById('modal-char-skill').innerHTML = `🌟 <b>Passive Skill (สกิลติดตัว)</b><br>${passDesc}`;
@@ -2589,7 +2653,7 @@
         }).updateGameState(myRoomCode, JSON.stringify(gameData));
       }
 
-      function dispatchCurrentTurn() {
+      async function dispatchCurrentTurn() {
         if (!gameData) return;
         if (gameData.status === 'Finished' || (gameData.status === 'Playing' && checkWinCondition())) {
           if (gameData.status === 'Finished') showVictoryScreen(gameData.winner);
@@ -2621,8 +2685,11 @@
 
         if (activeTurnId !== gameData.turn && !isMyTurnProcessing) {
           activeTurnId = gameData.turn;
-          if (turnP.isBot) showToast(`ตาของ ${displayTurnName}`);
-          else announceTurn(gameData.turn);
+          document.getElementById('rollBtn').disabled = true;
+          document.getElementById('rollBtn').style.display = 'none';
+          clearTimeout(afkTimerId);
+          await announceTurn(gameData.turn);
+          if (!gameData || gameData.status !== 'Playing') return;
         }
 
         if (turnP.isBot && turnP.lives > 0 && isBotController() && !isMyTurnProcessing) {
@@ -2722,6 +2789,7 @@
                     const re = gameData.lastRollEvent;
                     isMyTurnProcessing = true;
                     await playAnimatedDiceStage(re.r1, re.r2 || 0, re.bonus || 0, re.penalty || 0, `🎲 ${re.name} ทอยได้ ${re.total} แต้ม!`, true, null);
+                    await delay(220);
                     isMyTurnProcessing = false;
                 }
             }
@@ -2733,6 +2801,7 @@
                     isMyTurnProcessing = true;
                     if (gameData.broadcast.fxType === 'surrender') showToast(gameData.broadcast.title);
                     await playBroadcastCutscene(gameData.broadcast);
+                    await delay(220);
                     isMyTurnProcessing = false;
                 }
             }
@@ -2744,13 +2813,15 @@
                     const ce = gameData.lastCombatEvent;
                     isMyTurnProcessing = true;
                     if (ce.summary) showToast(ce.summary);
-                    await playPvPCutscene(ce.leftIcon, ce.rightIcon, ce.leftSkin || '', ce.rightSkin || '');
+                    await playPvPCutscene(ce.leftIcon, ce.rightIcon, ce.leftSkin || '', ce.rightSkin || '', ce.summary || '');
+                    await delay(220);
                     isMyTurnProcessing = false;
                 }
             }
 
             if (gameData.lastDeath && gameData.lastDeath.id !== lastSeenDeathId) {
                 showDeathPopup(gameData.lastDeath);
+                await delay(220);
             }
 
             if (prevDataStr && gameData.status === 'Playing') {
@@ -3021,12 +3092,22 @@
         });
       }
 
+      function getEffectiveSkillCost(p) {
+          let cost = (p && p.activeCost) ? p.activeCost : 0;
+          if (p && p.skillType === 'skill_discount' && cost > 0) {
+              const pct = p.skillVal || 30;
+              cost = Math.floor(cost * Math.max(0.2, 1 - pct / 100));
+          }
+          return cost;
+      }
+
       window.promptActiveSkill = function() {
           if (isMyTurnProcessing || !gameData || gameData.turn !== myPlayerId) return;
           let me = gameData.players[myPlayerId];
           if(!me || !me.skill_name || me.skill_name === '-' || me.skill_name === 'none' || me.skill_name === '' || me.lives <= 0) return;
           if(me.currentCooldown > 0) { showToast(`⏳ สกิลยังติดคูลดาวน์อีก ${me.currentCooldown} ตา`); return; }
-          if(me.power < (me.activeCost || 0)) { showToast(`⚡ ต้องใช้พลัง ${me.activeCost || 0}✨ เพื่อใช้สกิล ${me.skill_name}`); return; }
+          const effCost = getEffectiveSkillCost(me);
+          if(me.power < effCost) { showToast(`⚡ ต้องใช้พลัง ${effCost}✨ เพื่อใช้สกิล ${me.skill_name}`); return; }
 
           isMyTurnProcessing = true;
           clearTimeout(pollingTimer);
@@ -3035,7 +3116,7 @@
           let effCode = me.effect_type || (me.skill_name === 'ควบม้าสีหมอก' ? 'move_boost' : '');
           let effectDesc = getActiveSkillDesc(effCode, me.activeSkillVal || 0);
           document.getElementById('skill-confirm-name').innerText = me.skill_name;
-          document.getElementById('skill-confirm-desc').innerHTML = `รายละเอียด: <span style="color:#2e7d32;">${effectDesc}</span><br>ค่าร่าย: ${me.activeCost || 0} ✨ | คูลดาวน์: ${me.activeCooldown || 0} ตา<br><br>คุณต้องการจ่ายพลังเวทย์เพื่อใช้สกิลนี้หรือไม่?`;
+          document.getElementById('skill-confirm-desc').innerHTML = `รายละเอียด: <span style="color:#2e7d32;">${effectDesc}</span><br>ค่าร่าย: ${effCost} ✨ | คูลดาวน์: ${me.activeCooldown || 0} ตา<br><br>คุณต้องการจ่ายพลังเวทย์เพื่อใช้สกิลนี้หรือไม่?`;
           document.getElementById('skill-confirm-modal').style.display = 'flex';
       };
 
@@ -3062,7 +3143,8 @@
               'stun', 'damage_pierce', 'damage_stun', 'crit_execute', 'burn_area', 
               'steal_money', 'break_buff', 'damage_water', 'pull_target', 'reduce_dice', 
               'steal_buff', 'swap_pos', 'poison_blind', 'discard_item', 'damage', 'attack', 
-              'ลดชีวิต', 'power_down_single', 'half_op_power', 'vampire', 'silence', 'skip_turn'
+              'ลดชีวิต', 'power_down_single', 'half_op_power', 'vampire', 'silence', 'skip_turn',
+              'steal_life', 'curse_silence'
           ];
 
           if (targetedSkills.includes(effectType)) {
@@ -3096,7 +3178,7 @@
           showToast(`⚡ กำลังใช้สกิล ${me.skill_name}...`);
 
           if (isLocalSoloMode) {
-              me.power = Math.max(0, me.power - (me.activeCost || 0));
+              me.power = Math.max(0, me.power - getEffectiveSkillCost(me));
               me.currentCooldown = me.activeCooldown || 0;
               await executeClientActiveSkill(effectType, me, targetObj);
               gameData.broadcast = bcast;
@@ -3517,9 +3599,9 @@
           bonusDisplay.innerHTML = penalty > 0 ? `<span style="color:#ff8a80;">🕸️ โดนลดระยะเดิน -${penalty}</span>` : (bonus > 0 ? `⚡ โบนัส +${bonus}` : "");
 
           let rollCount = 0;
-          const maxTicks = quickMode ? 7 : 11;
-          const stepMs = quickMode ? 55 : 70;
-          const holdMs = quickMode ? 650 : 1050;
+          const maxTicks = quickMode ? 10 : 14;
+          const stepMs = quickMode ? 75 : 95;
+          const holdMs = quickMode ? 900 : 1250;
 
           let intv = setInterval(() => {
             if (cube1) cube1.style.transform = `rotateX(${rollCount * 115 + 35}deg) rotateY(${rollCount * 145 + 25}deg) rotateZ(${rollCount * 40}deg)`;
@@ -3532,12 +3614,12 @@
               if (cube1) {
                 cube1.classList.remove('tumbling');
                 const [rx, ry] = faceRotations[baseRoll1] || [0, 0];
-                cube1.style.transform = `rotateX(${rx + 360}deg) rotateY(${ry + 360}deg)`;
+                cube1.style.transform = `rotateX(${rx - 20 + 360}deg) rotateY(${ry + 24 + 360}deg)`;
               }
               if (cube2 && baseRoll2 > 0) {
                 cube2.classList.remove('tumbling');
                 const [rx2, ry2] = faceRotations[baseRoll2] || [0, 0];
-                cube2.style.transform = `rotateX(${rx2 + 360}deg) rotateY(${ry2 - 360}deg)`;
+                cube2.style.transform = `rotateX(${rx2 - 20 + 360}deg) rotateY(${ry2 + 24 - 360}deg)`;
               }
               if (landRing) { landRing.classList.remove('pop'); void landRing.offsetWidth; landRing.classList.add('pop'); }
               playSound('coin');
@@ -3576,7 +3658,11 @@
           me.status = me.status.filter(s => s !== 'reduce_dice');
         }
         
-        if(me.skillType === 'dice_master') { me.doubleDice = true; showFloatingAnim('🎲x2', '#ffea00', me.pos); }
+        if(me.skillType === 'dice_master' || me.status.includes('double_dice')) {
+            me.doubleDice = true;
+            me.status = me.status.filter(s => s !== 'double_dice');
+            showFloatingAnim('🎲x2', '#ffea00', me.pos);
+        }
         
         me.afkCount = 0;
 
@@ -3806,17 +3892,17 @@
               for(let op of enemies) {
                 if (me.lives <= 0) break; 
                 
-                if (me.skillType === 'combat_power') {
-                    let val = me.skillVal || 0;
+                if (me.skillType === 'combat_power' || me.skillType === 'critical_pvp') {
+                    let val = me.skillVal || (me.skillType === 'critical_pvp' ? 250 : 0);
                     me.power += val;
                     showFloatingAnim(`+${val}✨`, '#00e676', me.pos);
                 }
-                if (op.skillType === 'combat_power') {
-                    let val = op.skillVal || 0;
+                if (op.skillType === 'combat_power' || op.skillType === 'critical_pvp') {
+                    let val = op.skillVal || (op.skillType === 'critical_pvp' ? 250 : 0);
                     op.power += val;
                     showFloatingAnim(`+${val}✨`, '#00e676', op.pos);
                 }
-                if (me.skillType === 'combat_power' || op.skillType === 'combat_power') {
+                if (['combat_power', 'critical_pvp'].includes(me.skillType) || ['combat_power', 'critical_pvp'].includes(op.skillType)) {
                     await delay(600);
                 }
 
@@ -3889,7 +3975,10 @@
                     if (fightResult.action === 'flee') {
                         showToast("🏃♂️ หลบหนีการต่อสู้สำเร็จ!");
                     } else if (fightResult.action === 'fight') {
-                      const ce = { id: Date.now(), pId: myPlayerId, leftIcon: me.icon, rightIcon: op.icon, leftSkin: me.skinFilter || '', rightSkin: op.skinFilter || '', summary: `⚔️ ${me.name} ปะทะ ${op.name}!` };
+                      let pvpOutcome = `⚖️ ${me.name} เสมอกับ ${op.name}`;
+                      if (fightResult.mTot > fightResult.oTot) pvpOutcome = `🏆 ${me.name} ชนะ ${op.name}! (${fightResult.mTot} vs ${fightResult.oTot})`;
+                      else if (fightResult.mTot < fightResult.oTot) pvpOutcome = `🏆 ${op.name} ชนะ ${me.name}! (${fightResult.oTot} vs ${fightResult.mTot})`;
+                      const ce = { id: Date.now(), pId: myPlayerId, leftIcon: me.icon, rightIcon: op.icon, leftSkin: me.skinFilter || '', rightSkin: op.skinFilter || '', summary: pvpOutcome };
                       gameData.lastCombatEvent = ce;
                       lastSeenCombatId = ce.id;
                       triggerShake(); await delay(200);
@@ -4040,7 +4129,7 @@
                     let rText = document.getElementById('boss-result-text');
                     rText.innerHTML = `<div style="font-size:18px; color:#555; margin-bottom:5px;">(คุณ: ${myTotal} vs บอส: ${bossTotal})</div>`;
                     if(myTotal >= bossTotal) { rText.innerHTML += `<span style="color:#4caf50;">🎉 ชนะ!</span>`; } else { rText.innerHTML += `💀 แพ้!`; }
-                    const bCe = { id: Date.now(), pId: myPlayerId, leftIcon: me.icon, rightIcon: bossConfig.bossImg, leftSkin: me.skinFilter || '', rightSkin: '', summary: `👹 ${me.name} สู้บอส ${bossConfig.bossName} (${myTotal >= bossTotal ? 'ชนะ!' : 'แพ้!'})` };
+                    const bCe = { id: Date.now(), pId: myPlayerId, leftIcon: me.icon, rightIcon: bossConfig.bossImg, leftSkin: me.skinFilter || '', rightSkin: '', summary: myTotal >= bossTotal ? `🎉 ${me.name} ชนะบอส ${bossConfig.bossName}!` : `💀 ${me.name} แพ้บอส ${bossConfig.bossName}` };
                     gameData.lastCombatEvent = bCe;
                     lastSeenCombatId = bCe.id;
                     rText.style.display = 'block'; await delay(1200); modal.style.display = 'none'; triggerShake(); 
@@ -4130,6 +4219,11 @@
               if(evt.isChest) { 
                   let bcast = { id: Date.now(), pId: myPlayerId, title: `🎁 ${me.name} เปิดหีบสมบัติ!`, desc: `ได้รับไอเท็มเวทมนตร์ลึกลับ`, img: '🎁' }; gameData.broadcast = bcast; lastBroadcastId = bcast.id; await playBroadcastCutscene(bcast);
                   if (grantRandomItemToPlayer(me)) playSound('coin');
+                  if (me.skillType === 'chest_gold') {
+                    const cgVal = me.skillVal || 300;
+                    me.power += cgVal;
+                    showFloatingAnim(`+${cgVal}✨`, '#ffd54f', me.pos);
+                  }
                   await delay(450); 
               }
               if(evt.isEvent) { await triggerWorldEvent(); }
@@ -4202,7 +4296,7 @@
           if (gameData.round % 5 === 0) {
             gameData.bloodMoonBonus = (gameData.bloodMoonBonus || 0) + 200;
             gameData.players.forEach(p => {
-              if (p.lives > 0 && p.power > 1000 && p.skillType !== 'world_event_immune') {
+              if (p.lives > 0 && p.power > 1000 && p.skillType !== 'world_event_immune' && p.skillType !== 'tax_exempt') {
                 const tax = Math.floor(p.power * 0.1);
                 p.power = Math.max(0, p.power - tax);
                 showFloatingAnim(`-${tax}✨`, '#e53935', p.pos);
@@ -4213,6 +4307,12 @@
           }
         }
         gameData.turn = nextTurn;
+        const nextP = gameData.players[nextTurn];
+        if (nextP && nextP.lives > 0 && nextP.skillType === 'regen_turn' && nextP.lives < nextP.maxLives) {
+          const healAmt = nextP.skillVal || 1;
+          nextP.lives = Math.min(nextP.maxLives, nextP.lives + healAmt);
+          showFloatingAnim(`+${healAmt}❤️`, '#69f0ae', nextP.pos);
+        }
       }
 
       function formatBotDisplayName(name) {
@@ -4328,6 +4428,38 @@
             [pool[i], pool[j]] = [pool[j], pool[i]];
           }
           pool.forEach((it, i) => { gameData.players[i % gameData.players.length].items.push(it); });
+        } else if (eff === 'heal_self') {
+          caster.lives = Math.min(caster.maxLives, caster.lives + skillVal);
+          caster.power += 200;
+          showFloatingAnim(`+${skillVal}❤️ +200✨`, '#69f0ae', caster.pos);
+        } else if (eff === 'steal_life' && target) {
+          if (applyClientDamage(target, 1, caster)) {
+            if (caster.lives < caster.maxLives) {
+              caster.lives = Math.min(caster.maxLives, caster.lives + 1);
+              showFloatingAnim('+❤️', '#ff1744', caster.pos);
+            } else {
+              caster.power += 200;
+              showFloatingAnim('+200✨', '#ffd54f', caster.pos);
+            }
+          }
+        } else if (eff === 'power_burst_aoe') {
+          const val = caster.activeSkillVal > 0 ? caster.activeSkillVal : 500;
+          caster.power += val;
+          showFloatingAnim(`+${val}✨`, '#00e676', caster.pos);
+          gameData.players.forEach(p => {
+            if (p.id !== caster.id && p.lives > 0 && !p.immune && p.skillType !== 'item_immunity') {
+              p.power = Math.max(0, p.power - 250);
+              showFloatingAnim('-250✨', '#e53935', p.pos);
+            }
+          });
+        } else if (eff === 'dash_double') {
+          if (!caster.status.includes('double_dice')) caster.status.push('double_dice');
+          caster.power += 200;
+          showFloatingAnim('🎲x2 +200✨', '#ffea00', caster.pos);
+        } else if (eff === 'curse_silence' && target && !target.immune && target.skillType !== 'item_immunity') {
+          target.silenced = (target.silenced || 0) + 2;
+          target.skipTurns = (target.skipTurns || 0) + 1;
+          showFloatingAnim('🤐🛑', '#ab47bc', target.pos);
         }
 
         if (target && target.lives <= 0) resetPlayer(target);
@@ -4337,7 +4469,8 @@
       async function useBotActiveSkill(bot) {
         if (!bot || bot.lives <= 0 || bot.silenced > 0) return false;
         if (!bot.skill_name || bot.skill_name === '-' || bot.skill_name === 'none' || bot.skill_name === '') return false;
-        if ((bot.currentCooldown || 0) > 0 || bot.power < (bot.activeCost || 0)) return false;
+        const botSkillCost = getEffectiveSkillCost(bot);
+        if ((bot.currentCooldown || 0) > 0 || bot.power < botSkillCost) return false;
 
         const eff = String(bot.effect_type || (bot.skill_name === 'ควบม้าสีหมอก' ? 'move_boost' : '')).toLowerCase();
         if (!eff) return false;
@@ -4347,7 +4480,7 @@
           .filter(p => p.id !== bot.id && p.lives > 0 && !(p.status && p.status.includes('invisible')))
           .sort((a, b) => b.power - a.power);
         const vulnEnemies = enemies.filter(p => !p.immune && p.skillType !== 'item_immunity');
-        const targetedEffects = ['stun', 'damage_pierce', 'damage_stun', 'crit_execute', 'burn_area', 'steal_money', 'break_buff', 'damage_water', 'pull_target', 'reduce_dice', 'steal_buff', 'swap_pos', 'poison_blind', 'discard_item', 'damage', 'attack', 'ลดชีวิต', 'power_down_single', 'half_op_power', 'vampire', 'silence', 'skip_turn'];
+        const targetedEffects = ['stun', 'damage_pierce', 'damage_stun', 'crit_execute', 'burn_area', 'steal_money', 'break_buff', 'damage_water', 'pull_target', 'reduce_dice', 'steal_buff', 'swap_pos', 'poison_blind', 'discard_item', 'damage', 'attack', 'ลดชีวิต', 'power_down_single', 'half_op_power', 'vampire', 'silence', 'skip_turn', 'steal_life', 'curse_silence'];
 
         let target = null;
         if (targetedEffects.includes(eff)) {
@@ -4359,13 +4492,13 @@
             target = vulnEnemies.find(p => p.power > 0) || null;
           } else if (eff === 'pull_target' || eff === 'swap_pos') {
             target = vulnEnemies.find(p => p.pos !== bot.pos) || null;
-          } else if (eff === 'damage_pierce' || eff === 'crit_execute') {
+          } else if (eff === 'damage_pierce' || eff === 'crit_execute' || eff === 'steal_life') {
             target = vulnEnemies[0] || enemies[0] || null;
           } else {
             target = vulnEnemies[0] || null;
           }
           if (!target) return false;
-        } else if (['cleanse_heal', 'heal_aoe'].includes(eff)) {
+        } else if (['cleanse_heal', 'heal_aoe', 'heal_self'].includes(eff)) {
           const isDebuffed = bot.status.includes('burn') || bot.status.includes('poison');
           if (bot.lives >= bot.maxLives && !(eff === 'cleanse_heal' && isDebuffed)) return false;
         } else if (eff === 'shield_hp' && bot.shield) {
@@ -4380,13 +4513,15 @@
           return false;
         } else if (eff === 'summon_tank' && bot.status.includes('tank')) {
           return false;
+        } else if (eff === 'dash_double' && bot.status.includes('double_dice')) {
+          return false;
         } else if (eff === 'shuffle_item' && !enemies.some(p => (p.items ? p.items.length : 0) > (bot.items ? bot.items.length : 0))) {
           return false;
         }
 
         if (Math.random() > 0.78) return false;
 
-        bot.power = Math.max(0, bot.power - (bot.activeCost || 0));
+        bot.power = Math.max(0, bot.power - botSkillCost);
         bot.currentCooldown = bot.activeCooldown || 0;
         const botDisp = formatBotDisplayName(bot.name);
         const targetLabel = target ? ` ใส่ ${target.isBot ? formatBotDisplayName(target.name) : target.name}` : '';
@@ -4534,8 +4669,9 @@
               }
 
               const r1 = Math.floor(Math.random() * 6) + 1;
-              const r2 = (bot.skillType === 'dice_master' || bot.doubleDice) ? Math.floor(Math.random() * 6) + 1 : 0;
+              const r2 = (bot.skillType === 'dice_master' || bot.doubleDice || bot.status.includes('double_dice')) ? Math.floor(Math.random() * 6) + 1 : 0;
               bot.doubleDice = false;
+              bot.status = bot.status.filter(s => s !== 'double_dice');
 
               const steps = Math.max(1, r1 + r2 + bonus - penalty);
               stopTurnCountdown();
@@ -4611,10 +4747,11 @@
                     const mRoll = Math.floor(Math.random() * 6) + 1;
                     const diceMult = (bot.skillType === 'boss_slayer') ? 200 : 100;
                     const botWonBoss = (bot.power + mRoll * diceMult >= bp + bRoll * 100);
-                    const botBossCe = { id: Date.now(), pId: bot.id, leftIcon: bot.icon, rightIcon: evt.bossImg, leftSkin: bot.skinFilter || '', rightSkin: '', summary: `👹 ${botDisp} สู้บอส ${evt.bossName} (${botWonBoss ? 'ชนะ!' : 'แพ้!'})` };
+                    const botBossOutcome = botWonBoss ? `🎉 ${botDisp} ชนะบอส ${evt.bossName}!` : `💀 ${botDisp} แพ้บอส ${evt.bossName}`;
+                    const botBossCe = { id: Date.now(), pId: bot.id, leftIcon: bot.icon, rightIcon: evt.bossImg, leftSkin: bot.skinFilter || '', rightSkin: '', summary: botBossOutcome };
                     gameData.lastCombatEvent = botBossCe;
                     lastSeenCombatId = botBossCe.id;
-                    await playPvPCutscene(bot.icon, evt.bossImg, bot.skinFilter, '');
+                    await playPvPCutscene(bot.icon, evt.bossImg, bot.skinFilter, '', botBossOutcome);
                     if (botWonBoss) {
                       bot.power += 100;
                       bot.bossKills = (bot.bossKills || 0) + 1;
@@ -4643,13 +4780,16 @@
                   for (let op of enemies) {
                     if (bot.lives <= 0) break;
                     if (bot.evade) { bot.evade = false; break; }
-                    if (bot.skillType === 'combat_power') bot.power += (bot.skillVal || 100);
-                    if (op.skillType === 'combat_power') op.power += (op.skillVal || 100);
-                    await playPvPCutscene(bot.icon, op.icon, bot.skinFilter, op.skinFilter);
+                    if (bot.skillType === 'combat_power' || bot.skillType === 'critical_pvp') bot.power += (bot.skillVal || (bot.skillType === 'critical_pvp' ? 250 : 100));
+                    if (op.skillType === 'combat_power' || op.skillType === 'critical_pvp') op.power += (op.skillVal || (op.skillType === 'critical_pvp' ? 250 : 100));
                     const opDisp = op.isBot ? formatBotDisplayName(op.name) : op.name;
-                    const botPvpCe = { id: Date.now(), pId: bot.id, leftIcon: bot.icon, rightIcon: op.icon, leftSkin: bot.skinFilter || '', rightSkin: op.skinFilter || '', summary: `⚔️ ${botDisp} ปะทะ ${opDisp}!` };
+                    let botPvpOutcome = `⚖️ ${botDisp} เสมอกับ ${opDisp}`;
+                    if (bot.power > op.power) botPvpOutcome = `🏆 ${botDisp} ชนะ ${opDisp}!`;
+                    else if (bot.power < op.power) botPvpOutcome = `🏆 ${opDisp} ชนะ ${botDisp}!`;
+                    const botPvpCe = { id: Date.now(), pId: bot.id, leftIcon: bot.icon, rightIcon: op.icon, leftSkin: bot.skinFilter || '', rightSkin: op.skinFilter || '', summary: botPvpOutcome };
                     gameData.lastCombatEvent = botPvpCe;
                     lastSeenCombatId = botPvpCe.id;
+                    await playPvPCutscene(bot.icon, op.icon, bot.skinFilter, op.skinFilter, botPvpOutcome);
                     if (bot.power > op.power) {
                       const bountyId = getBountyLeaderId();
                       const ratio = (op.id === bountyId) ? 0.15 : 0.10;

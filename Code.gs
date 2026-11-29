@@ -191,7 +191,8 @@ function getGameConfig(forceRefresh) {
             effect_type: effectType,
             activeSkillVal: parseInt(splitActive[2], 10) || parseInt(dataC[i][8], 10) || 0,
             activeCost: parseInt(splitActive[3], 10) || parseInt(dataC[i][9], 10) || 0,
-            activeCooldown: parseInt(splitActive[4], 10) || parseInt(dataC[i][10], 10) || 0
+            activeCooldown: parseInt(splitActive[4], 10) || parseInt(dataC[i][10], 10) || 0,
+            bio: dataC[i][11] ? dataC[i][11].toString().trim() : ''
           });
         }
       }
@@ -510,11 +511,16 @@ function useActiveSkill(roomCode, playerId, targetId) {
     let player = gameData.players[playerIndex];
     if (!player.skill_name) return { success: false, msg: 'ตัวละครนี้ไม่มี Active Skill' };
     if (player.currentCooldown > 0) return { success: false, msg: 'สกิลยังติดคูลดาวน์อีก ' + player.currentCooldown + ' เทิร์น' };
-    if (player.power < (player.activeCost || 0)) {
-      return { success: false, msg: 'พลังเวทย์ไม่พอใช้สกิล (ต้องการพลัง ' + player.activeCost + ')' };
+    let effectiveCost = player.activeCost || 0;
+    if (player.skillType === 'skill_discount') {
+      const pct = player.skillVal > 0 ? player.skillVal : 30;
+      effectiveCost = Math.floor(effectiveCost * Math.max(0.2, 1 - pct / 100));
+    }
+    if (player.power < effectiveCost) {
+      return { success: false, msg: 'พลังเวทย์ไม่พอใช้สกิล (ต้องการพลัง ' + effectiveCost + ')' };
     }
 
-    player.power -= (player.activeCost || 0);
+    player.power -= effectiveCost;
 
     let effectType = (player.effect_type || '').toLowerCase();
     if (!effectType && player.skill_name === 'ควบม้าสีหมอก') {
@@ -774,6 +780,38 @@ function executeActiveSkill(skillName, caster, target, gameState) {
       caster.evade = true;
       caster.power += (caster.activeSkillVal > 0 ? caster.activeSkillVal : 500);
       break;
+    // ---------------- สกิลเสริมใหม่สำหรับสร้างตัวละครอนาคต ----------------
+    case 'heal_self':
+      caster.lives = Math.min(caster.lives + skillVal, caster.maxLives || 3);
+      break;
+    case 'steal_life':
+      if (target && !target.immune && target.skillType !== 'item_immunity') {
+        const beforeLives = target.lives;
+        applyDamage(target, 1, caster);
+        if (target.lives < beforeLives) {
+          caster.lives = Math.min(caster.lives + 1, caster.maxLives || 3);
+        }
+      }
+      break;
+    case 'power_burst_aoe': {
+      const dmgPow = caster.activeSkillVal > 0 ? caster.activeSkillVal : 400;
+      gameState.players.forEach(p => {
+        if (p.id !== caster.id && p.lives > 0 && !p.immune && p.skillType !== 'item_immunity') {
+          p.power = Math.max(0, p.power - dmgPow);
+        }
+      });
+      break;
+    }
+    case 'dash_double':
+      caster.status.push('double_dice');
+      caster.power += (caster.activeSkillVal > 0 ? caster.activeSkillVal : 150);
+      break;
+    case 'curse_silence':
+      if (target && !target.immune && target.skillType !== 'item_immunity') {
+        target.silenced = (target.silenced || 0) + (skillVal > 0 ? skillVal : 2);
+        target.power = Math.max(0, target.power - 200);
+      }
+      break;
   }
 
   return { caster: caster, target: target, gameState: gameState };
@@ -803,40 +841,44 @@ function applyDamage(target, damage, caster) {
   }
 }
 
-// ฟังก์ชันสำหรับแอดมินกด "Run" ใน Apps Script Editor เพื่ออัปเดตค่าสมดุลลง Google Sheets (Characters & Items) โดยตรง
+// ฟังก์ชันสำหรับแอดมินกด "Run" ใน Apps Script Editor เพื่ออัปเดตสมดุล, ชื่อสกิลวรรณคดี, คอลัมน์ Bio และสร้างชีต SkillLibrary ลง Google Sheets โดยตรง
 function applyBalancedSheetConfig() {
+  return syncAllUpdatesToSheet();
+}
+
+function syncAllUpdatesToSheet() {
   const ss = getSS();
   if (!ss) throw new Error('ไม่สามารถเชื่อมต่อ Google Sheets ได้');
 
   const charBalance = {
-    'ขุนแผน': { activeCost: 950, activeCooldown: 4 },
-    'ขุนช้าง': { activeSkillVal: 0, activeCost: 300, activeCooldown: 3 },
-    'นางวันทอง': { activeSkillVal: 4, activeCost: 250, activeCooldown: 2 },
-    'พระสังข์': { activeSkillVal: 2, activeCost: 950, activeCooldown: 4 },
-    'นางรจนา': { activeCost: 400, activeCooldown: 3 },
-    'เงาะป่า': { activeSkillVal: 1100, activeCost: 600, activeCooldown: 3 },
-    'พระราม': { activeCost: 350, activeCooldown: 2 },
-    'พระลักษณ์': { activeCost: 600, activeCooldown: 3 },
-    'นางสีดา': { activeCost: 300, activeCooldown: 3 },
-    'ทศกัณฐ์': { activeCost: 450, activeCooldown: 3 },
-    'ไมยราพ': { activeSkillVal: 1, activeCost: 700, activeCooldown: 4 },
-    'หนุมาน': { activeSkillVal: 600, activeCost: 300, activeCooldown: 3 },
-    'พาลี': { activeCost: 350, activeCooldown: 2 },
-    'สุครีพ': { activeSkillVal: 1, activeCost: 900, activeCooldown: 4 },
-    'อิเหนา': { activeCost: 450, activeCooldown: 3 },
-    'นางบุษบา': { activeSkillVal: 2, activeCost: 600, activeCooldown: 3 },
-    'พระอภัยมณี': { activeSkillVal: 1, activeCost: 250, activeCooldown: 2 },
-    'สุดสาคร': { activeCost: 300, activeCooldown: 3 },
-    'นางเงือก': { activeSkillVal: 1, activeCost: 650, activeCooldown: 3 },
-    'พระฤๅษี': { activeSkillVal: 1, activeCost: 450, activeCooldown: 3 },
-    'ผีเสื้อสมุทร': { activeCost: 350, activeCooldown: 3 },
-    'ม้านิลมังกร': { activeCost: 400, activeCooldown: 3 },
-    'พระอิศวร': { activeSkillVal: 1, activeCost: 550, activeCooldown: 3 },
-    'พระนารายณ์': { activeCost: 500, activeCooldown: 3 },
-    'พระพรหม': { activeSkillVal: 800, activeCost: 500, activeCooldown: 3 },
-    'พระอินทร์': { activeSkillVal: 850, activeCost: 500, activeCooldown: 3 },
-    'นางิ (ต่างโลก)': { activeCost: 300, activeCooldown: 3 },
-    'ภัณฑกาฬ (ต่างโลก)': { activeSkillVal: 1, activeCost: 850, activeCooldown: 3 }
+    'ขุนแผน': { basePower: 300, activeCost: 950, activeCooldown: 4, bio: 'ยอดขุนพลแห่งกรุงศรีอยุธยา ผู้เปี่ยมด้วยวิชาอาคมและดาบฟ้าฟื้น คู่ใจม้าสีหมอก เก่งกาจทั้งการศึกและการประลองพลังเวทย์' },
+    'ขุนช้าง': { basePower: 250, skillVal: 350, activeSkillVal: 0, activeCost: 300, activeCooldown: 3, bio: 'เศรษฐีผู้มั่งคั่งแห่งเมืองสุพรรณบุรี มีทรัพย์สมบัติมหาศาลและกลอุบายเอาตัวรอดได้ทุกสถานการณ์' },
+    'นางวันทอง': { basePower: 300, skill_name: 'ควบม้าสีหมอก', effect_type: 'move_boost', activeSkillVal: 4, activeCost: 250, activeCooldown: 2, bio: 'สตรีงามผู้กุมหัวใจสองขุนศึกแห่งเสภาขุนช้างขุนแผน คล่องแคล่วในการเคลื่อนที่และสะสมของวิเศษ' },
+    'พระสังข์': { basePower: 250, skill_name: 'สังข์ทองพิฆาต', effect_type: 'crit_execute', activeSkillVal: 2, activeCost: 950, activeCooldown: 4, bio: 'เจ้าชายในหอยสังข์ผู้เชี่ยวชาญมนต์จินดามณี มีปัญญาเป็นเลิศและเปี่ยมด้วยพลังซ่อนเร้นใต้รูปเงาะ' },
+    'นางรจนา': { basePower: 300, skill_name: 'เสี่ยงพวงมาลัย', effect_type: 'pull_target', activeCost: 400, activeCooldown: 3, bio: 'ธิดาองค์สุดท้องแห่งท้าวสามล ผู้มองเห็นทองแท้ภายในรูปเงาะป่า เชี่ยวชาญการเชื่อมสายใยดึงคู่ต่อสู้' },
+    'เงาะป่า': { basePower: 300, skill_name: 'ถอดรูปเงาะทอง', effect_type: 'buff_stats', activeSkillVal: 1050, activeCost: 600, activeCooldown: 3, bio: 'ร่างจำแลงของพระสังข์ที่ซ่อนกายาเนื้อทองไว้ เมื่อถึงคราวคับขันจะถอดรูปเปล่งออร่าพลังมหาศาล' },
+    'พระราม': { basePower: 300, skill_name: 'ศรพรหมาสตร์สยบมาร', effect_type: 'break_buff', activeCost: 350, activeCooldown: 2, bio: 'อวตารแห่งพระนารายณ์ ผู้นำทัพธรรมแห่งกรุงอโยธยา ทรงพลังทำลายม่านอาคมและปราบปรามจอมอสูรได้เด็ดขาด' },
+    'พระลักษณ์': { basePower: 300, skillVal: 150, skill_name: 'เกราะเพชรเจ็ดสี', effect_type: 'immune', activeCost: 600, activeCooldown: 3, bio: 'พระอนุชาคู่พระทัยของพระราม มีจิตใจมั่นคงภักดี รอบรู้คาถาป้องกันภัยอันตราย' },
+    'นางสีดา': { basePower: 300, skill_name: 'ลุยไฟพิสูจน์รัก', effect_type: 'evade', activeCost: 300, activeCooldown: 3, bio: 'อัครมเหสีผู้บริสุทธิ์แห่งพระราม เปี่ยมด้วยความศรัทธาอันแรงกล้า สามารถแคล้วคลาดจากภยันตรายทั้งปวง' },
+    'ทศกัณฐ์': { basePower: 250, skillVal: 1, skill_name: 'กำแพงกรุงลงกา', effect_type: 'shield_hp', activeCost: 450, activeCooldown: 3, bio: 'เจ้ากรุงลงกาผู้มีสิบพักตร์ยี่สิบกร แข็งแกร่งด้วยพลังชีวิตอันมหาศาลและปราการคุ้มกันภัย' },
+    'ไมยราพ': { basePower: 300, skill_name: 'ถอดดวงใจไว้ตรีกูฏ', effect_type: 'revive', activeSkillVal: 1, activeCost: 700, activeCooldown: 4, bio: 'พญายักษ์เจ้าแห่งเมืองบาดาล ผู้เรืองเวทย์วิชาสะกดทัพและถอดดวงใจไว้เป็นอมตะ' },
+    'หนุมาน': { basePower: 300, skillVal: 200, skill_name: 'พยุหะวานรชาญสมร', effect_type: 'steal_money', activeSkillVal: 600, activeCost: 300, activeCooldown: 3, bio: 'ทหารเอกวานรเผือกบุตรพระพาย ฉลาดหลักแหลม คล่องแคล่ว และเก็บเกี่ยวพลังได้ทุกศึก' },
+    'พาลี': { basePower: 300, skill_name: 'พรพระอิศวรทอนกำลัง', effect_type: 'break_buff', activeCost: 350, activeCooldown: 2, bio: 'กษัตริย์วานรแห่งขีดขินผู้ได้รับพรลดทอนกำลังศัตรูลงกึ่งหนึ่ง เชี่ยวชาญการสลายบัฟคู่แข่ง' },
+    'สุครีพ': { basePower: 300, skill_name: 'ขวานฟ้าถล่มลงกา', effect_type: 'damage_stun', activeSkillVal: 1, activeCost: 900, activeCooldown: 4, bio: 'ขุนพลวานรสีชาดผู้ซื่อสัตย์แห่งกองทัพพระราม มีเกราะกำบังและหมัดสายฟ้าอันดุดัน' },
+    'อิเหนา': { basePower: 300, skill_name: 'กริชระเด่นมนตรี', effect_type: 'steal_buff', activeCost: 450, activeCooldown: 3, bio: 'ระเด่นมนตรีแห่งกุเรปัน ผู้สง่างามและเจนจัดในการช่วงชิงความได้เปรียบจากศัตรู' },
+    'นางบุษบา': { basePower: 300, skill_name: 'มนต์จันทราบริสุทธิ์', effect_type: 'cleanse_heal', activeSkillVal: 2, activeCost: 600, activeCooldown: 3, bio: 'เจ้าหญิงผู้เลอโฉมแห่งดาหา มีเมตตาบริสุทธิ์ช่วยชะล้างคำสาปและฟื้นฟูพลังชีวิตได้อย่างงดงาม' },
+    'พระอภัยมณี': { basePower: 250, skill_name: 'เป่าปี่สะกดนิทรา', effect_type: 'reduce_dice', activeSkillVal: 1, activeCost: 250, activeCooldown: 2, bio: 'เจ้าชายผู้หลงใหลเสียงดนตรี มีเพลงปี่วิเศษที่ขับกล่อมสะกดใจศัตรูให้อ่อนแรงลง' },
+    'สุดสาคร': { basePower: 300, skill_name: 'ไม้เท้ากายสิทธิ์เจรจา', effect_type: 'cancel_combat', activeCost: 300, activeCooldown: 3, bio: 'โอรสแห่งพระอภัยมณี ผู้เติบโตด้วยวิชาจากพระฤๅษี ฉลาดรู้ทันเล่ห์กลและรอดพ้นการปะทะได้' },
+    'นางเงือก': { basePower: 300, skillVal: 2, skill_name: 'คลื่นสมุทรบาดาล', effect_type: 'damage_water', activeSkillVal: 1, activeCost: 650, activeCooldown: 3, bio: 'ราชินีแห่งท้องทะเลอันกว้างใหญ่ เคลื่อนไหวในกระแสน้ำได้รวดเร็วและเรียกคลื่นซัดศัตรู' },
+    'พระฤๅษี': { basePower: 300, skill_name: 'น้ำทิพย์เกาะแก้วพิสดาร', effect_type: 'heal_aoe', activeSkillVal: 1, activeCost: 450, activeCooldown: 3, bio: 'มหาฤๅษีผู้ทรงศีลแห่งเกาะแก้วพิสดาร เปี่ยมด้วยเมตตาและศาสตร์แห่งการปรุงยาโอสถวิเศษ' },
+    'ผีเสื้อสมุทร': { basePower: 350, skillVal: 1, skill_name: 'ม่านหมอกอสูรทะเล', effect_type: 'invis', activeCost: 350, activeCooldown: 3, bio: 'ยักษีผู้พิทักษ์ท้องสมุทร สามารถซ่อนกายาในเกลียวคลื่นและกู่ก้องพลังอาคมแห่งห้วงน้ำ' },
+    'ม้านิลมังกร': { basePower: 300, skill_name: 'เขี้ยวเพชรสลับมิติ', effect_type: 'swap_pos', activeCost: 400, activeCooldown: 3, bio: 'สัตว์วิเศษคู่กายสุดสาคร เกล็ดนิลฟันเพชร กินแต่หินผา วิ่งทะยานข้ามมิติสลับที่ได้ดังใจนึก' },
+    'พระอิศวร': { basePower: 250, skill_name: 'เนตรอัคคีบรรลัยกัลป์', effect_type: 'burn_area', activeSkillVal: 1, activeCost: 550, activeCooldown: 3, bio: 'มหาเทพผู้สร้างและทำลาย แวดล้อมด้วยเปลวเพลิงอมตะ ไม่มีมนต์ดำหรือไอเท็มใดกล้ำกรายได้' },
+    'พระนารายณ์': { basePower: 300, skill_name: 'จักรนารายณ์สะท้อนเวทย์', effect_type: 'reflect', activeCost: 500, activeCooldown: 3, bio: 'มหาเทพผู้พิทักษ์จักรวาล มีสังข์ จักร คทา ตรีศูล ป้องกันภัยพิบัติโลกและสะท้อนการโจมตี' },
+    'พระพรหม': { basePower: 250, skill_name: 'พรหมลิขิตสี่พักตร์', effect_type: 'peek_event', activeSkillVal: 800, activeCost: 500, activeCooldown: 3, bio: 'มหาเทพผู้กำหนดชะตากรรม ทอดพระเนตรรอบทิศ ทอยลูกเต๋าได้ครั้งละ 2 ลูกเสมอ' },
+    'พระอินทร์': { basePower: 250, skill_name: 'เนตรทิพย์วชิราวุธ', effect_type: 'reveal_map', activeSkillVal: 850, activeCost: 500, activeCooldown: 3, bio: 'จอมเทพแห่งสวรรค์ชั้นดาวดึงส์ ผู้กุมสายฟ้าวชิราวุธและมีพรแห่งการฟื้นคืนชีพหนึ่งครั้ง' },
+    'นางิ (ต่างโลก)': { basePower: 300, skill_name: 'ก้าวพริบตาข้ามมิติ', effect_type: 'warp_check', activeCost: 300, activeCooldown: 3, bio: 'นักเดินทางต่างมิติผู้มีความว่องไวเหนือมนุษย์ ถนัดการย่นระยะทางและหลบหลีกภัยอันตราย' },
+    'ภัณฑกาฬ (ต่างโลก)': { basePower: 300, skillVal: 10, skill_name: 'อสนีทมิฬทะลวงเกราะ', effect_type: 'damage_pierce', activeSkillVal: 1, activeCost: 850, activeCooldown: 3, bio: 'นักรบผู้กุมสายฟ้าทมิฬ สะสมพลังเวทย์ทุกก้าวเดินและโจมตีเจาะเกราะได้โดยตรง' }
   };
 
   const itemBalance = {
@@ -856,19 +898,28 @@ function applyBalancedSheetConfig() {
 
   const sheetC = ss.getSheetByName('Characters') || ss.getSheetByName('Charaters') || ss.getSheetByName('ตัวละคร');
   if (sheetC) {
+    sheetC.getRange(1, 12).setValue('Bio');
     const dataC = sheetC.getDataRange().getValues();
     for (let i = 1; i < dataC.length; i++) {
       const name = dataC[i][0] ? dataC[i][0].toString().trim() : '';
       const patch = charBalance[name];
       if (!patch) continue;
+      if (patch.skillVal !== undefined) sheetC.getRange(i + 1, 4).setValue(patch.skillVal);
+      if (patch.basePower !== undefined) sheetC.getRange(i + 1, 5).setValue(patch.basePower);
+      if (patch.bio !== undefined) sheetC.getRange(i + 1, 12).setValue(patch.bio);
+
       const rawActive = dataC[i][5] ? dataC[i][5].toString() : '';
       if (rawActive.indexOf('//') !== -1) {
         const parts = rawActive.split('//');
+        const nextName = patch.skill_name || parts[0];
+        const nextEff = patch.effect_type || parts[1];
         const nextVal = patch.activeSkillVal !== undefined ? patch.activeSkillVal : (parseInt(parts[2], 10) || 0);
         const nextCost = patch.activeCost !== undefined ? patch.activeCost : (parseInt(parts[3], 10) || 0);
         const nextCd = patch.activeCooldown !== undefined ? patch.activeCooldown : (parseInt(parts[4], 10) || 0);
-        sheetC.getRange(i + 1, 6).setValue([parts[0], parts[1], nextVal, nextCost, nextCd].join('//'));
+        sheetC.getRange(i + 1, 6).setValue([nextName, nextEff, nextVal, nextCost, nextCd].join('//'));
       } else {
+        if (patch.skill_name) sheetC.getRange(i + 1, 7).setValue(patch.skill_name);
+        if (patch.effect_type) sheetC.getRange(i + 1, 8).setValue(patch.effect_type);
         if (patch.activeSkillVal !== undefined) sheetC.getRange(i + 1, 9).setValue(patch.activeSkillVal);
         if (patch.activeCost !== undefined) sheetC.getRange(i + 1, 10).setValue(patch.activeCost);
         if (patch.activeCooldown !== undefined) sheetC.getRange(i + 1, 11).setValue(patch.activeCooldown);
@@ -888,6 +939,81 @@ function applyBalancedSheetConfig() {
     }
   }
 
+  // สร้าง/อัปเดตแท็บ SkillLibrary รวบรวมสกิลทั้งหมด (รวมสกิลใหม่) สำหรับสร้างตัวละครเพิ่มในอนาคต
+  let libSheet = ss.getSheetByName('SkillLibrary');
+  if (!libSheet) libSheet = ss.insertSheet('SkillLibrary');
+  libSheet.clear();
+  const libRows = [
+    ['Category', 'Code', 'RecommendedVal', 'RecommendedCost', 'RecommendedCooldown', 'Description'],
+    ['Passive', 'item_immunity', 0, 0, 0, 'กันไอเท็มและสกิลก่อกวนจากผู้เล่นอื่นทุกชนิด'],
+    ['Passive', 'world_event_immune', 0, 0, 0, 'ไม่โดนผลกระทบแง่ลบจากเหตุการณ์โลกและจันทรุปราคา'],
+    ['Passive', 'roll_bonus', 1, 0, 0, 'บวกแต้มเดินพิเศษตอนทอยเต๋า'],
+    ['Passive', 'extra_item_slot', 0, 0, 0, 'เพิ่มช่องเก็บไอเท็มเป็น 4 ช่อง'],
+    ['Passive', 'combat_power', 100, 0, 0, 'เพิ่มพลังก่อนเข้าสู้ PvP และบอส'],
+    ['Passive', 'loop_power', 150, 0, 0, 'รับพลังเพิ่มเมื่อผ่านจุดเริ่มต้น'],
+    ['Passive', 'start_item', 0, 0, 0, 'เริ่มเกมพร้อมไอเท็มสุ่ม 1 ชิ้น'],
+    ['Passive', 'revive_once', 0, 0, 0, 'คืนชีพเต็มหลอดอัตโนมัติ 1 ครั้งเมื่อตาย'],
+    ['Passive', 'start_shield', 0, 0, 0, 'กางโล่ตอนเริ่มเกมและทุกครั้งที่ผ่านช่อง 1'],
+    ['Passive', 'loop_item', 0, 0, 0, 'ได้ไอเท็มสุ่มฟรีทุกครั้งที่ผ่านช่อง 1'],
+    ['Passive', 'combat_bonus', 200, 0, 0, 'ได้พลังชดเชยเมื่อแพ้ PvP หรือสู้บอส'],
+    ['Passive', 'extra_life', 1, 0, 0, 'เพิ่มพลังชีวิตเริ่มต้นเป็น 4 ดวง'],
+    ['Passive', 'bonus_chest', 0, 0, 0, 'แถมไอเท็มสุ่มเพิ่ม 1 ชิ้นเมื่อได้รับไอเท็ม'],
+    ['Passive', 'discount_shop', 0, 0, 0, 'ซื้อไอเท็มในร้านค้าถูกลง 20%'],
+    ['Passive', 'vampire_strike', 0, 0, 0, 'ชนะ PvP ดูดเลือดคืน +1 ดวง'],
+    ['Passive', 'counter_attack', 0, 0, 0, 'แพ้ PvP มีโอกาส 50% สวนกลับ 1 ดาเมจ'],
+    ['Passive', 'double_reward', 0, 0, 0, 'ตอบคำถามถูกได้รางวัล x2'],
+    ['Passive', 'quiz_master', 0, 0, 0, 'ตอบถูกได้ x2 พร้อมไอเท็มสุ่ม 1 ชิ้น'],
+    ['Passive', 'boss_slayer', 0, 0, 0, 'สู้บอสทอยเต๋าคูณ x200'],
+    ['Passive', 'item_stealer', 0, 0, 0, 'ชนะ PvP ขโมยไอเท็มคู่ต่อสู้ 1 ชิ้น'],
+    ['Passive', 'passive_heal', 0, 0, 0, 'ฟื้น 1 ดวงทุกครั้งที่ผ่านจุดเริ่มต้น'],
+    ['Passive', 'dice_master', 0, 0, 0, 'ทอยเต๋า 2 ลูกเสมอ'],
+    ['Passive', 'escape_artist', 0, 0, 0, 'หนีบอสได้ 100% และหลบเหตุการณ์สุ่ม 50%'],
+    ['Passive', 'rich_start', 350, 0, 0, 'รับโบนัสพลังเวทย์เพิ่มตอนเริ่มเกม'],
+    ['Passive', 'reflect_chance', 50, 0, 0, 'แพ้ต่อสู้มีโอกาสสะท้อน 1 ดาเมจตามค่า %'],
+    ['Passive', 'power_step', 10, 0, 0, 'รับพลังเวทย์เพิ่มทุกช่องที่เดิน'],
+    ['Passive', 'event_healer', 1, 0, 0, 'เมื่อเกิดเหตุการณ์โลกฟื้น 1 ดวงทันที'],
+    ['Passive', 'last_stand', 500, 0, 0, 'ฮึดสู้คืน 1 ดวงพร้อมพลังเพิ่มเมื่อใกล้ตาย 1 ครั้ง'],
+    ['Passive', 'shop_investor', 500, 0, 0, 'รับพลังเพิ่มทุกครั้งที่ตกช่องร้านค้า'],
+    ['Passive (ใหม่)', 'critical_pvp', 25, 0, 0, 'มีโอกาส % (เช่น 25%) สร้างความเสียหาย PvP เป็น 2 เท่า'],
+    ['Passive (ใหม่)', 'regen_turn', 4, 0, 0, 'ฟื้นพลังชีวิต +1 ดวงอัตโนมัติทุกๆ 4 รอบเมื่อเริ่มตา'],
+    ['Passive (ใหม่)', 'tax_exempt', 150, 0, 0, 'ยกเว้นภาษีจันทรุปราคา 10% และรับโบนัสพลังแทน'],
+    ['Passive (ใหม่)', 'chest_gold', 300, 0, 0, 'ได้รับพลังเวทย์เพิ่มเมื่อเปิดหีบสมบัติ'],
+    ['Passive (ใหม่)', 'skill_discount', 30, 0, 0, 'ลดค่าร่ายสกิลพิเศษ (Active) ลงตาม % (ค่าแนะนำ 30%)'],
+    ['Active', 'crit_execute', 2, 950, 4, 'ปลิดชีพเป้าหมายที่เหลือ 1 ดวง หรือลด 2 ดวง'],
+    ['Active', 'damage_pierce', 1, 850, 3, 'โจมตีทะลุโล่ป้องกัน'],
+    ['Active', 'damage_stun', 1, 900, 4, 'ลดเลือดและทำให้เป้าหมายหยุดเดิน 1 ตา'],
+    ['Active', 'damage_water', 1, 650, 3, 'โจมตีลดเลือด 1 ดวง'],
+    ['Active', 'burn_area', 1, 550, 3, 'ติดไฟเผาไหม้ เสีย 1 ดวงในเทิร์นถัดไป'],
+    ['Active', 'poison_blind', 1, 550, 3, 'ติดพิษ เสีย 1 ดวงในเทิร์นถัดไป'],
+    ['Active', 'stun', 1, 450, 3, 'สาปเป้าหมายหยุดเดิน 1 เทิร์น'],
+    ['Active', 'steal_money', 600, 300, 3, 'ขโมยพลังเวทย์จากเป้าหมาย'],
+    ['Active', 'buff_stats', 1050, 600, 3, 'เพิ่มพลังเวทย์ให้ตัวเองทันที'],
+    ['Active', 'move_boost', 4, 250, 2, 'เพิ่มระยะเดินพิเศษในตาถัดไป'],
+    ['Active', 'warp_check', 0, 300, 3, 'วาร์ปเดินหน้า 5 ช่องทันที'],
+    ['Active', 'pull_target', 0, 400, 3, 'ดึงเป้าหมายมาตกช่องเดียวกับเรา'],
+    ['Active', 'swap_pos', 0, 400, 3, 'สลับตำแหน่งกับเป้าหมาย'],
+    ['Active', 'reduce_dice', 1, 250, 2, 'ลดระยะเดินเป้าหมายลง 2 ช่อง'],
+    ['Active', 'break_buff', 0, 350, 2, 'ล้างโล่/อมตะ/หลบ/สะท้อนของเป้าหมาย'],
+    ['Active', 'steal_buff', 0, 450, 3, 'ขโมยโล่/อมตะ/หลบ/สะท้อนของเป้าหมาย'],
+    ['Active', 'shield_hp', 1, 450, 3, 'กางโล่ป้องกัน 1 ครั้ง'],
+    ['Active', 'evade', 0, 300, 3, 'ซ่อนตัวหลบการปะทะ 1 ครั้ง'],
+    ['Active', 'invis', 0, 350, 3, 'พรางตัว 1 เทิร์น'],
+    ['Active', 'reflect', 0, 500, 3, 'สะท้อนดาเมจกลับ 1 ครั้ง'],
+    ['Active', 'immune', 0, 600, 3, 'อมตะป้องกันไอเท็ม/สกิล 1 เทิร์น'],
+    ['Active', 'revive', 1, 700, 4, 'ตั้งสถานะคืนชีพอัตโนมัติ 1 ครั้ง'],
+    ['Active', 'heal_aoe', 1, 450, 3, 'ฮีลทุกคน +1 ดวง'],
+    ['Active', 'cleanse_heal', 2, 600, 3, 'ล้างดีบัฟและฮีลตัวเอง +2 ดวง'],
+    ['Active', 'cancel_combat', 0, 300, 3, 'ยกเลิกการต่อสู้ PvE/PvP เทิร์นนี้'],
+    ['Active', 'peek_event', 800, 500, 3, 'กางโล่พร้อมเพิ่มพลังให้ตัวเอง'],
+    ['Active', 'reveal_map', 850, 500, 3, 'หลบหลีกพร้อมเพิ่มพลังให้ตัวเอง'],
+    ['Active (ใหม่)', 'heal_self', 2, 450, 3, 'ฟื้นฟูพลังชีวิตให้ตัวเองเท่านั้น +2 ดวง'],
+    ['Active (ใหม่)', 'steal_life', 1, 750, 4, 'ดูดพลังชีวิตเป้าหมาย 1 ดวงมาเพิ่มให้ตัวเอง'],
+    ['Active (ใหม่)', 'power_burst_aoe', 400, 500, 3, 'ลดพลังเวทย์คู่แข่งทุกคนบนกระดาน 400✨'],
+    ['Active (ใหม่)', 'dash_double', 150, 350, 3, 'รับสิทธิ์ทอยเต๋า 2 ลูกในเทิร์นนี้ + พลัง 150✨'],
+    ['Active (ใหม่)', 'curse_silence', 2, 400, 3, 'ทำให้เป้าหมายติดใบ้ 2 เทิร์น และลดพลัง 200✨']
+  ];
+  libSheet.getRange(1, 1, libRows.length, 6).setValues(libRows);
+
   CacheService.getScriptCache().remove('wow_game_config');
-  return { success: true, msg: 'อัปเดตสมดุลตัวละครและไอเท็มใน Sheets เรียบร้อย!' };
+  return { success: true, msg: 'อัปเดตสมดุล ชื่อสกิล คอลัมน์ Bio และชีต SkillLibrary เรียบร้อย!' };
 }

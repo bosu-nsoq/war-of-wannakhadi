@@ -725,55 +725,60 @@ window.OFFLINE_GAME_CONFIG = {
       "effect_type": "crit_execute",
       "activeSkillVal": 100,
       "activeCost": 950,
-      "activeCooldown": 4
+      "activeCooldown": 4,
+      "bio": "ยอดขุนพลแห่งกรุงศรีอยุธยา ผู้เปี่ยมด้วยวิชาอาคมและดาบฟ้าฟื้น คู่ใจม้าสีหมอก เก่งกาจทั้งการศึกและการประลองพลังเวทย์"
     },
     {
       "name": "ขุนช้าง",
       "img": "https://i.postimg.cc/J4xxdCGG/ข_นช_าง.png",
       "skillType": "rich_start",
-      "skillVal": 300,
-      "basePower": 200,
+      "skillVal": 350,
+      "basePower": 250,
       "skill_name": "มนต์มหาละลวย",
       "effect_type": "evade",
       "activeSkillVal": 0,
       "activeCost": 300,
-      "activeCooldown": 3
+      "activeCooldown": 3,
+      "bio": "เศรษฐีผู้มั่งคั่งแห่งเมืองสุพรรณบุรี มีทรัพย์สมบัติมหาศาลและกลอุบายเอาตัวรอดได้ทุกสถานการณ์"
     },
     {
       "name": "นางวันทอง",
       "img": "https://i.postimg.cc/GmpQWgyx/นางว_นทอง.png",
       "skillType": "loop_item",
       "skillVal": 0,
-      "basePower": 400,
+      "basePower": 300,
       "skill_name": "ควบม้าสีหมอก",
       "effect_type": "move_boost",
       "activeSkillVal": 4,
       "activeCost": 250,
-      "activeCooldown": 2
+      "activeCooldown": 2,
+      "bio": "สตรีงามผู้กุมหัวใจสองขุนศึกแห่งเสภาขุนช้างขุนแผน คล่องแคล่วในการเคลื่อนที่และสะสมของวิเศษ"
     },
     {
       "name": "พระสังข์",
       "img": "https://i.postimg.cc/fbtvL35t/พระส_งข.png",
       "skillType": "quiz_master",
       "skillVal": 0,
-      "basePower": 400,
-      "skill_name": "ดาบฟ้าฟื้น",
+      "basePower": 250,
+      "skill_name": "สังข์ทองพิฆาต",
       "effect_type": "crit_execute",
       "activeSkillVal": 2,
       "activeCost": 950,
-      "activeCooldown": 4
+      "activeCooldown": 4,
+      "bio": "เจ้าชายในหอยสังข์ผู้เชี่ยวชาญมนต์จินดามณี มีปัญญาเป็นเลิศและเปี่ยมด้วยพลังซ่อนเร้นใต้รูปเงาะ"
     },
     {
       "name": "นางรจนา",
       "img": "https://i.postimg.cc/7ZLVFt22/นางรจนา.png",
       "skillType": "passive_heal",
       "skillVal": 0,
-      "basePower": 400,
-      "skill_name": "รจนาเลือกคู่",
+      "basePower": 300,
+      "skill_name": "เสี่ยงพวงมาลัย",
       "effect_type": "pull_target",
       "activeSkillVal": 0,
       "activeCost": 400,
-      "activeCooldown": 3
+      "activeCooldown": 3,
+      "bio": "ธิดาองค์สุดท้องแห่งท้าวสามล ผู้มองเห็นทองแท้ภายในรูปเงาะป่า เชี่ยวชาญการเชื่อมสายใยดึงคู่ต่อสู้"
     },
     {
       "name": "เงาะป่า",
@@ -781,11 +786,12 @@ window.OFFLINE_GAME_CONFIG = {
       "skillType": "escape_artist",
       "skillVal": 0,
       "basePower": 300,
-      "skill_name": "ถอดรูปเงาะ",
+      "skill_name": "ถอดรูปเงาะทอง",
       "effect_type": "buff_stats",
-      "activeSkillVal": 1100,
+      "activeSkillVal": 1050,
       "activeCost": 600,
-      "activeCooldown": 3
+      "activeCooldown": 3,
+      "bio": "ร่างจำแลงของพระสังข์ที่ซ่อนกายาเนื้อทองไว้ เมื่อถึงคราวคับขันจะถอดรูปเปล่งออร่าพลังมหาศาล"
     },
     {
       "name": "พระราม",
@@ -793,47 +799,51 @@ window.OFFLINE_GAME_CONFIG = {
       "skillType": "boss_slayer",
       "skillVal": 0,
       "basePower": 300,
-      "skill_name": "ธนูศักดิ์สิทธิ์",
+      "skill_name": "ศรพรหมาสตร์สยบมาร",
       "effect_type": "break_buff",
       "activeSkillVal": 0,
       "activeCost": 350,
-      "activeCooldown": 2
+      "activeCooldown": 2,
+      "bio": "อวตารแห่งพระนารายณ์ ผู้นำทัพธรรมแห่งกรุงอโยธยา ทรงพลังทำลายม่านอาคมและปราบปรามจอมอสูรได้เด็ดขาด"
     },
     {
       "name": "พระลักษณ์",
       "img": "https://i.postimg.cc/VkHRm99b/พระล_กษณ.png",
       "skillType": "loop_power",
-      "skillVal": 100,
-      "basePower": 400,
+      "skillVal": 150,
+      "basePower": 300,
       "skill_name": "เกราะเพชรเจ็ดสี",
       "effect_type": "immune",
       "activeSkillVal": 0,
       "activeCost": 600,
-      "activeCooldown": 3
+      "activeCooldown": 3,
+      "bio": "พระอนุชาคู่พระทัยของพระราม มีจิตใจมั่นคงภักดี รอบรู้คาถาป้องกันภัยอันตราย"
     },
     {
       "name": "นางสีดา",
       "img": "https://i.postimg.cc/JzhqfYkK/นางส_ดา.png",
       "skillType": "start_item",
       "skillVal": 0,
-      "basePower": 400,
-      "skill_name": "มนต์มหาละลวย",
+      "basePower": 300,
+      "skill_name": "ลุยไฟพิสูจน์รัก",
       "effect_type": "evade",
       "activeSkillVal": 0,
       "activeCost": 300,
-      "activeCooldown": 3
+      "activeCooldown": 3,
+      "bio": "อัครมเหสีผู้บริสุทธิ์แห่งพระราม เปี่ยมด้วยความศรัทธาอันแรงกล้า สามารถแคล้วคลาดจากภยันตรายทั้งปวง"
     },
     {
       "name": "ทศกัณฐ์",
       "img": "https://i.postimg.cc/YqRRyBh4/ทศก_ณฐ.png",
       "skillType": "extra_life",
-      "skillVal": 0,
-      "basePower": 300,
-      "skill_name": "กำแพงทศกัณฐ์",
+      "skillVal": 1,
+      "basePower": 250,
+      "skill_name": "กำแพงกรุงลงกา",
       "effect_type": "shield_hp",
       "activeSkillVal": 1,
       "activeCost": 450,
-      "activeCooldown": 3
+      "activeCooldown": 3,
+      "bio": "เจ้ากรุงลงกาผู้มีสิบพักตร์ยี่สิบกร แข็งแกร่งด้วยพลังชีวิตอันมหาศาลและปราการคุ้มกันภัย"
     },
     {
       "name": "ไมยราพ",
@@ -841,11 +851,12 @@ window.OFFLINE_GAME_CONFIG = {
       "skillType": "vampire_strike",
       "skillVal": 0,
       "basePower": 300,
-      "skill_name": "ถอดดวงใจ",
+      "skill_name": "ถอดดวงใจไว้ตรีกูฏ",
       "effect_type": "revive",
       "activeSkillVal": 1,
       "activeCost": 700,
-      "activeCooldown": 4
+      "activeCooldown": 4,
+      "bio": "พญายักษ์เจ้าแห่งเมืองบาดาล ผู้เรืองเวทย์วิชาสะกดทัพและถอดดวงใจไว้เป็นอมตะ"
     },
     {
       "name": "หนุมาน",
@@ -853,11 +864,12 @@ window.OFFLINE_GAME_CONFIG = {
       "skillType": "combat_bonus",
       "skillVal": 200,
       "basePower": 300,
-      "skill_name": "พยุหะวานร",
+      "skill_name": "พยุหะวานรชาญสมร",
       "effect_type": "steal_money",
       "activeSkillVal": 600,
       "activeCost": 300,
-      "activeCooldown": 3
+      "activeCooldown": 3,
+      "bio": "ทหารเอกวานรเผือกบุตรพระพาย ฉลาดหลักแหลม คล่องแคล่ว และเก็บเกี่ยวพลังได้ทุกศึก"
     },
     {
       "name": "พาลี",
@@ -865,59 +877,64 @@ window.OFFLINE_GAME_CONFIG = {
       "skillType": "extra_item_slot",
       "skillVal": 0,
       "basePower": 300,
-      "skill_name": "กระบองยักษ์",
+      "skill_name": "พรพระอิศวรทอนกำลัง",
       "effect_type": "break_buff",
       "activeSkillVal": 0,
       "activeCost": 350,
-      "activeCooldown": 2
+      "activeCooldown": 2,
+      "bio": "กษัตริย์วานรแห่งขีดขินผู้ได้รับพรลดทอนกำลังศัตรูลงกึ่งหนึ่ง เชี่ยวชาญการสลายบัฟคู่แข่ง"
     },
     {
       "name": "สุครีพ",
       "img": "https://i.postimg.cc/hvrLwV4Y/ส_คร_พ.png",
       "skillType": "start_shield",
       "skillVal": 0,
-      "basePower": 400,
-      "skill_name": "ขวานฟ้าฟาด",
+      "basePower": 300,
+      "skill_name": "ขวานฟ้าถล่มลงกา",
       "effect_type": "damage_stun",
       "activeSkillVal": 1,
       "activeCost": 900,
-      "activeCooldown": 4
+      "activeCooldown": 4,
+      "bio": "ขุนพลวานรสีชาดผู้ซื่อสัตย์แห่งกองทัพพระราม มีเกราะกำบังและหมัดสายฟ้าอันดุดัน"
     },
     {
       "name": "อิเหนา",
       "img": "https://i.postimg.cc/9FLPYPnP/อ_เหนา.png",
       "skillType": "item_stealer",
       "skillVal": 0,
-      "basePower": 400,
-      "skill_name": "ขโมยเงา",
+      "basePower": 300,
+      "skill_name": "กริชระเด่นมนตรี",
       "effect_type": "steal_buff",
       "activeSkillVal": 0,
       "activeCost": 450,
-      "activeCooldown": 3
+      "activeCooldown": 3,
+      "bio": "ระเด่นมนตรีแห่งกุเรปัน ผู้สง่างามและเจนจัดในการช่วงชิงความได้เปรียบจากศัตรู"
     },
     {
       "name": "นางบุษบา",
       "img": "https://i.postimg.cc/tCkkmGYh/นางบ_ษบา.png",
       "skillType": "passive_heal",
       "skillVal": 0,
-      "basePower": 400,
-      "skill_name": "มนต์จันทรา",
+      "basePower": 300,
+      "skill_name": "มนต์จันทราบริสุทธิ์",
       "effect_type": "cleanse_heal",
       "activeSkillVal": 2,
       "activeCost": 600,
-      "activeCooldown": 3
+      "activeCooldown": 3,
+      "bio": "เจ้าหญิงผู้เลอโฉมแห่งดาหา มีเมตตาบริสุทธิ์ช่วยชะล้างคำสาปและฟื้นฟูพลังชีวิตได้อย่างงดงาม"
     },
     {
       "name": "พระอภัยมณี",
       "img": "https://i.postimg.cc/8CJb5FwL/พระอภ_ยมณ.png",
       "skillType": "bonus_chest",
       "skillVal": 0,
-      "basePower": 400,
-      "skill_name": "ข่ายแมงมุมยักษ์",
+      "basePower": 250,
+      "skill_name": "เป่าปี่สะกดนิทรา",
       "effect_type": "reduce_dice",
       "activeSkillVal": 1,
       "activeCost": 250,
-      "activeCooldown": 2
+      "activeCooldown": 2,
+      "bio": "เจ้าชายผู้หลงใหลเสียงดนตรี มีเพลงปี่วิเศษที่ขับกล่อมสะกดใจศัตรูให้อ่อนแรงลง"
     },
     {
       "name": "สุดสาคร",
@@ -925,11 +942,12 @@ window.OFFLINE_GAME_CONFIG = {
       "skillType": "double_reward",
       "skillVal": 0,
       "basePower": 300,
-      "skill_name": "เจรจาพาที",
+      "skill_name": "ไม้เท้ากายสิทธิ์เจรจา",
       "effect_type": "cancel_combat",
       "activeSkillVal": 0,
       "activeCost": 300,
-      "activeCooldown": 3
+      "activeCooldown": 3,
+      "bio": "โอรสแห่งพระอภัยมณี ผู้เติบโตด้วยวิชาจากพระฤๅษี ฉลาดรู้ทันเล่ห์กลและรอดพ้นการปะทะได้"
     },
     {
       "name": "นางเงือก",
@@ -937,11 +955,12 @@ window.OFFLINE_GAME_CONFIG = {
       "skillType": "roll_bonus",
       "skillVal": 2,
       "basePower": 300,
-      "skill_name": "แหวกบาดาล",
+      "skill_name": "คลื่นสมุทรบาดาล",
       "effect_type": "damage_water",
       "activeSkillVal": 1,
       "activeCost": 650,
-      "activeCooldown": 3
+      "activeCooldown": 3,
+      "bio": "ราชินีแห่งท้องทะเลอันกว้างใหญ่ เคลื่อนไหวในกระแสน้ำได้รวดเร็วและเรียกคลื่นซัดศัตรู"
     },
     {
       "name": "พระฤๅษี",
@@ -949,47 +968,51 @@ window.OFFLINE_GAME_CONFIG = {
       "skillType": "discount_shop",
       "skillVal": 0,
       "basePower": 300,
-      "skill_name": "น้ำทิพย์ชโลมใจ",
+      "skill_name": "น้ำทิพย์เกาะแก้วพิสดาร",
       "effect_type": "heal_aoe",
       "activeSkillVal": 1,
       "activeCost": 450,
-      "activeCooldown": 3
+      "activeCooldown": 3,
+      "bio": "มหาฤๅษีผู้ทรงศีลแห่งเกาะแก้วพิสดาร เปี่ยมด้วยเมตตาและศาสตร์แห่งการปรุงยาโอสถวิเศษ"
     },
     {
       "name": "ผีเสื้อสมุทร",
       "img": "https://i.postimg.cc/vZmzJ2Vk/ผ_เส_อสม_ทร.png",
       "skillType": "roll_bonus",
       "skillVal": 1,
-      "basePower": 400,
-      "skill_name": "แฝงกาย",
+      "basePower": 350,
+      "skill_name": "ม่านหมอกอสูรทะเล",
       "effect_type": "invis",
       "activeSkillVal": 0,
       "activeCost": 350,
-      "activeCooldown": 3
+      "activeCooldown": 3,
+      "bio": "ยักษีผู้พิทักษ์ท้องสมุทร สามารถซ่อนกายาในเกลียวคลื่นและกู่ก้องพลังอาคมแห่งห้วงน้ำ"
     },
     {
       "name": "ม้านิลมังกร",
       "img": "https://i.postimg.cc/rm5C1vB5/ม_าน_ลม_งกร.png",
       "skillType": "extra_item_slot",
       "skillVal": 0,
-      "basePower": 400,
-      "skill_name": "หลุมน้ำวน",
+      "basePower": 300,
+      "skill_name": "เขี้ยวเพชรสลับมิติ",
       "effect_type": "swap_pos",
       "activeSkillVal": 0,
       "activeCost": 400,
-      "activeCooldown": 3
+      "activeCooldown": 3,
+      "bio": "สัตว์วิเศษคู่กายสุดสาคร เกล็ดนิลฟันเพชร กินแต่หินผา วิ่งทะยานข้ามมิติสลับที่ได้ดังใจนึก"
     },
     {
       "name": "พระอิศวร",
       "img": "https://i.postimg.cc/5thSFxR1/พระอ_ศวร.png",
       "skillType": "item_immunity",
       "skillVal": 0,
-      "basePower": 300,
-      "skill_name": "เพลิงบรรลัยกัลป์",
+      "basePower": 250,
+      "skill_name": "เนตรอัคคีบรรลัยกัลป์",
       "effect_type": "burn_area",
       "activeSkillVal": 1,
       "activeCost": 550,
-      "activeCooldown": 3
+      "activeCooldown": 3,
+      "bio": "มหาเทพผู้สร้างและทำลาย แวดล้อมด้วยเปลวเพลิงอมตะ ไม่มีมนต์ดำหรือไอเท็มใดกล้ำกรายได้"
     },
     {
       "name": "พระนารายณ์",
@@ -997,47 +1020,51 @@ window.OFFLINE_GAME_CONFIG = {
       "skillType": "world_event_immune",
       "skillVal": 0,
       "basePower": 300,
-      "skill_name": "จำแลงกาย",
+      "skill_name": "จักรนารายณ์สะท้อนเวทย์",
       "effect_type": "reflect",
       "activeSkillVal": 0,
       "activeCost": 500,
-      "activeCooldown": 3
+      "activeCooldown": 3,
+      "bio": "มหาเทพผู้พิทักษ์จักรวาล มีสังข์ จักร คทา ตรีศูล ป้องกันภัยพิบัติโลกและสะท้อนการโจมตี"
     },
     {
       "name": "พระพรหม",
       "img": "https://i.postimg.cc/MH8PhBQr/พระพรหม.png",
       "skillType": "dice_master",
       "skillVal": 0,
-      "basePower": 400,
-      "skill_name": "หยั่งรู้ฟ้าดิน",
+      "basePower": 250,
+      "skill_name": "พรหมลิขิตสี่พักตร์",
       "effect_type": "peek_event",
       "activeSkillVal": 800,
       "activeCost": 500,
-      "activeCooldown": 3
+      "activeCooldown": 3,
+      "bio": "มหาเทพผู้กำหนดชะตากรรม ทอดพระเนตรรอบทิศ ทอยลูกเต๋าได้ครั้งละ 2 ลูกเสมอ"
     },
     {
       "name": "พระอินทร์",
       "img": "https://i.postimg.cc/FzQW2SL8/พระอ_นทร.png",
       "skillType": "revive_once",
       "skillVal": 0,
-      "basePower": 400,
-      "skill_name": "เบิกเนตร",
+      "basePower": 250,
+      "skill_name": "เนตรทิพย์วชิราวุธ",
       "effect_type": "reveal_map",
       "activeSkillVal": 850,
       "activeCost": 500,
-      "activeCooldown": 3
+      "activeCooldown": 3,
+      "bio": "จอมเทพแห่งสวรรค์ชั้นดาวดึงส์ ผู้กุมสายฟ้าวชิราวุธและมีพรแห่งการฟื้นคืนชีพหนึ่งครั้ง"
     },
     {
       "name": "นางิ (ต่างโลก)",
       "img": "https://i.postimg.cc/26nTF5KX/นาง_(ต_างม_ต_).png",
       "skillType": "escape_artist",
       "skillVal": 0,
-      "basePower": 400,
-      "skill_name": "ย่นระยะทาง",
+      "basePower": 300,
+      "skill_name": "ก้าวพริบตาข้ามมิติ",
       "effect_type": "warp_check",
       "activeSkillVal": 0,
       "activeCost": 300,
-      "activeCooldown": 3
+      "activeCooldown": 3,
+      "bio": "นักเดินทางต่างมิติผู้มีความว่องไวเหนือมนุษย์ ถนัดการย่นระยะทางและหลบหลีกภัยอันตราย"
     },
     {
       "name": "ภัณฑกาฬ (ต่างโลก)",
@@ -1045,11 +1072,12 @@ window.OFFLINE_GAME_CONFIG = {
       "skillType": "power_step",
       "skillVal": 10,
       "basePower": 300,
-      "skill_name": "อสนีทมิฬ",
+      "skill_name": "อสนีทมิฬทะลวงเกราะ",
       "effect_type": "damage_pierce",
       "activeSkillVal": 1,
       "activeCost": 850,
-      "activeCooldown": 3
+      "activeCooldown": 3,
+      "bio": "นักรบผู้กุมสายฟ้าทมิฬ สะสมพลังเวทย์ทุกก้าวเดินและโจมตีเจาะเกราะได้โดยตรง"
     }
   ],
   "events": {
