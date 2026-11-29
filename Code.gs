@@ -802,3 +802,92 @@ function applyDamage(target, damage, caster) {
     target.lives = Math.max(0, target.lives - damage);
   }
 }
+
+// ฟังก์ชันสำหรับแอดมินกด "Run" ใน Apps Script Editor เพื่ออัปเดตค่าสมดุลลง Google Sheets (Characters & Items) โดยตรง
+function applyBalancedSheetConfig() {
+  const ss = getSS();
+  if (!ss) throw new Error('ไม่สามารถเชื่อมต่อ Google Sheets ได้');
+
+  const charBalance = {
+    'ขุนแผน': { activeCost: 950, activeCooldown: 4 },
+    'ขุนช้าง': { activeSkillVal: 0, activeCost: 300, activeCooldown: 3 },
+    'นางวันทอง': { activeSkillVal: 4, activeCost: 250, activeCooldown: 2 },
+    'พระสังข์': { activeSkillVal: 2, activeCost: 950, activeCooldown: 4 },
+    'นางรจนา': { activeCost: 400, activeCooldown: 3 },
+    'เงาะป่า': { activeSkillVal: 1100, activeCost: 600, activeCooldown: 3 },
+    'พระราม': { activeCost: 350, activeCooldown: 2 },
+    'พระลักษณ์': { activeCost: 600, activeCooldown: 3 },
+    'นางสีดา': { activeCost: 300, activeCooldown: 3 },
+    'ทศกัณฐ์': { activeCost: 450, activeCooldown: 3 },
+    'ไมยราพ': { activeSkillVal: 1, activeCost: 700, activeCooldown: 4 },
+    'หนุมาน': { activeSkillVal: 600, activeCost: 300, activeCooldown: 3 },
+    'พาลี': { activeCost: 350, activeCooldown: 2 },
+    'สุครีพ': { activeSkillVal: 1, activeCost: 900, activeCooldown: 4 },
+    'อิเหนา': { activeCost: 450, activeCooldown: 3 },
+    'นางบุษบา': { activeSkillVal: 2, activeCost: 600, activeCooldown: 3 },
+    'พระอภัยมณี': { activeSkillVal: 1, activeCost: 250, activeCooldown: 2 },
+    'สุดสาคร': { activeCost: 300, activeCooldown: 3 },
+    'นางเงือก': { activeSkillVal: 1, activeCost: 650, activeCooldown: 3 },
+    'พระฤๅษี': { activeSkillVal: 1, activeCost: 450, activeCooldown: 3 },
+    'ผีเสื้อสมุทร': { activeCost: 350, activeCooldown: 3 },
+    'ม้านิลมังกร': { activeCost: 400, activeCooldown: 3 },
+    'พระอิศวร': { activeSkillVal: 1, activeCost: 550, activeCooldown: 3 },
+    'พระนารายณ์': { activeCost: 500, activeCooldown: 3 },
+    'พระพรหม': { activeSkillVal: 800, activeCost: 500, activeCooldown: 3 },
+    'พระอินทร์': { activeSkillVal: 850, activeCost: 500, activeCooldown: 3 },
+    'นางิ (ต่างโลก)': { activeCost: 300, activeCooldown: 3 },
+    'ภัณฑกาฬ (ต่างโลก)': { activeSkillVal: 1, activeCost: 850, activeCooldown: 3 }
+  };
+
+  const itemBalance = {
+    it01: { val: 150, price: 180 },
+    it03: { price: 250 },
+    it04: { price: 500 },
+    it05: { val: 400, price: 300 },
+    it12: { val: 400, price: 450 },
+    it14: { val: 500, price: 700 },
+    it16: { val: 600, price: 680 },
+    it22: { val: 800, price: 900 },
+    it24: { val: 1000, price: 1150 },
+    it25: { price: 1100 },
+    it27: { price: 550 },
+    it33: { price: 2800 }
+  };
+
+  const sheetC = ss.getSheetByName('Characters') || ss.getSheetByName('Charaters') || ss.getSheetByName('ตัวละคร');
+  if (sheetC) {
+    const dataC = sheetC.getDataRange().getValues();
+    for (let i = 1; i < dataC.length; i++) {
+      const name = dataC[i][0] ? dataC[i][0].toString().trim() : '';
+      const patch = charBalance[name];
+      if (!patch) continue;
+      const rawActive = dataC[i][5] ? dataC[i][5].toString() : '';
+      if (rawActive.indexOf('//') !== -1) {
+        const parts = rawActive.split('//');
+        const nextVal = patch.activeSkillVal !== undefined ? patch.activeSkillVal : (parseInt(parts[2], 10) || 0);
+        const nextCost = patch.activeCost !== undefined ? patch.activeCost : (parseInt(parts[3], 10) || 0);
+        const nextCd = patch.activeCooldown !== undefined ? patch.activeCooldown : (parseInt(parts[4], 10) || 0);
+        sheetC.getRange(i + 1, 6).setValue([parts[0], parts[1], nextVal, nextCost, nextCd].join('//'));
+      } else {
+        if (patch.activeSkillVal !== undefined) sheetC.getRange(i + 1, 9).setValue(patch.activeSkillVal);
+        if (patch.activeCost !== undefined) sheetC.getRange(i + 1, 10).setValue(patch.activeCost);
+        if (patch.activeCooldown !== undefined) sheetC.getRange(i + 1, 11).setValue(patch.activeCooldown);
+      }
+    }
+  }
+
+  const sheetI = ss.getSheetByName('Items');
+  if (sheetI) {
+    const dataI = sheetI.getDataRange().getValues();
+    for (let i = 1; i < dataI.length; i++) {
+      const id = dataI[i][0] ? dataI[i][0].toString().trim() : '';
+      const patch = itemBalance[id];
+      if (!patch) continue;
+      if (patch.val !== undefined) sheetI.getRange(i + 1, 4).setValue(patch.val);
+      if (patch.price !== undefined) sheetI.getRange(i + 1, 6).setValue(patch.price);
+    }
+  }
+
+  CacheService.getScriptCache().remove('wow_game_config');
+  return { success: true, msg: 'อัปเดตสมดุลตัวละครและไอเท็มใน Sheets เรียบร้อย!' };
+}

@@ -317,8 +317,31 @@
       .combat-fighter img { width: 76px; height: 76px; border-radius: 50%; object-fit: contain; background: rgba(255,255,255,0.95); box-shadow: 0 5px 12px rgba(0,0,0,0.18); margin-bottom: 8px; }
       .combat-dice-slot { font-size: 50px; color: #e53935; line-height: 50px; height: 50px; margin-top: 10px; display: none;}
 
-      #toast { visibility: hidden; pointer-events: none; min-width: 240px; max-width: 88vw; background: linear-gradient(135deg, #fff8e1 0%, #ffd54f 52%, #ffb300 100%); color: #4a2c11; text-align: center; border-radius: 18px; padding: 11px 20px; position: fixed; z-index: 6500; top: 72px; left: 50%; transform: translate(-50%, -18px); font-weight: bold; font-size: 15.5px; box-shadow: 0 10px 28px rgba(0,0,0,0.34); transition: 0.32s cubic-bezier(0.22, 1, 0.36, 1); border: 2.5px solid rgba(255,255,255,0.95); box-sizing: border-box; line-height: 1.45; opacity: 0; }
+      #toast { visibility: hidden; pointer-events: none; min-width: 240px; max-width: 88vw; background: linear-gradient(135deg, #fff8e1 0%, #ffd54f 52%, #ffb300 100%); color: #4a2c11; text-align: center; border-radius: 18px; padding: 11px 20px; position: fixed; z-index: 6500; top: 84px; left: 50%; transform: translate(-50%, -18px); font-weight: bold; font-size: 15.5px; box-shadow: 0 10px 28px rgba(0,0,0,0.34); transition: 0.32s cubic-bezier(0.22, 1, 0.36, 1); border: 2.5px solid rgba(255,255,255,0.95); box-sizing: border-box; line-height: 1.45; opacity: 0; }
       #toast.show { visibility: visible; transform: translate(-50%, 0); opacity: 1; }
+
+      /* Avatar 30s Countdown Ring */
+      .avatar-ring-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin: 0 auto 2px; flex-shrink: 0; }
+      .avatar-ring-wrap img { width: 52px; height: 52px; border-radius: 50%; object-fit: contain; background: rgba(255,255,255,0.85); z-index: 1; }
+      .countdown-ring-svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none; z-index: 2; display: none; }
+      .avatar-ring-wrap.has-countdown .countdown-ring-svg { display: block; }
+      .countdown-track { fill: none; stroke: rgba(0,0,0,0.12); stroke-width: 4.5; }
+      .countdown-progress { fill: none; stroke: #00e676; stroke-width: 4.5; stroke-linecap: round; transition: stroke-dashoffset 0.35s linear, stroke 0.35s ease; }
+      .countdown-sec-badge { display: none; position: absolute; bottom: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: #263238; color: #fff; font-size: 11px; font-weight: bold; line-height: 22px; text-align: center; z-index: 3; border: 1.5px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.3); box-sizing: border-box; }
+      .avatar-ring-wrap.has-countdown .countdown-sec-badge { display: block; }
+      .avatar-ring-wrap.urgent-countdown { animation: urgentRingPulse 0.65s ease-in-out infinite alternate; }
+      .avatar-ring-wrap.urgent-countdown .countdown-progress { stroke: #ff1744 !important; stroke-width: 5.5; filter: drop-shadow(0 0 6px rgba(255, 23, 68, 0.9)); }
+      .avatar-ring-wrap.urgent-countdown .countdown-sec-badge { background: #d50000; animation: urgentBadgePop 0.65s ease-in-out infinite alternate; }
+      @keyframes urgentRingPulse { from { transform: scale(1); } to { transform: scale(1.09); } }
+      @keyframes urgentBadgePop { from { transform: scale(1); } to { transform: scale(1.18); } }
+
+      /* Death Notification Animated Popup */
+      #death-alert-modal { background: rgba(25, 6, 12, 0.72); z-index: 9800 !important; pointer-events: none; }
+      .death-alert-card { width: 340px; max-width: 88vw; padding: 24px 20px; text-align: center; border-radius: 26px; background: radial-gradient(circle at top, #3b0d16 0%, #1c0810 100%); border: 3px solid #ff5252; box-shadow: 0 20px 55px rgba(0,0,0,0.65), 0 0 36px rgba(255, 82, 82, 0.5); color: #fff; animation: deathPopupIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+      .death-avatar-wrap { position: relative; width: 92px; height: 92px; margin: 8px auto 12px; display: flex; align-items: center; justify-content: center; }
+      .death-avatar-wrap img { width: 84px; height: 84px; border-radius: 50%; object-fit: contain; background: #fff; border: 3.5px solid #ff5252; filter: grayscale(90%) contrast(1.1); box-shadow: 0 0 20px rgba(255, 23, 68, 0.7); }
+      .death-skull-badge { position: absolute; bottom: -4px; right: -4px; font-size: 28px; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.8)); animation: cuteBounce 1s ease-in-out infinite; }
+      @keyframes deathPopupIn { 0% { transform: scale(0.4) rotate(-8deg); opacity: 0; } 60% { transform: scale(1.08) rotate(2deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
       #status-board { background: #fff9c4; color: #f57f17; padding: 10px 14px; border-radius: 12px; margin-bottom: 15px; font-weight: bold; border: 1.5px dashed #f57f17; font-size: 14px; }
 
       .log-entry { margin: 4px 0; font-size: 13px; border-bottom: 1px dashed #e0e0e0; padding-bottom: 4px; text-align: left;}
@@ -389,7 +412,7 @@
         #settings-menu { top: calc(env(safe-area-inset-top, 0px) + 8px); left: 10px; right: auto; justify-content: flex-start; pointer-events: auto; }
         .gear-btn { width: 38px; height: 38px; font-size: 17px; flex-shrink: 0; }
         #settings-panel { max-width: 88vw; max-height: 75dvh; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
-        #toast { top: calc(env(safe-area-inset-top, 0px) + 52px); font-size: 14px; padding: 9px 14px; }
+        #toast { top: calc(env(safe-area-inset-top, 0px) + 122px); font-size: 14px; padding: 9px 14px; }
 
         #init-screen, #char-select-screen {
             margin-top: calc(env(safe-area-inset-top, 0px) + 68px);
@@ -450,6 +473,9 @@
         
         .corner-card.active-turn > br { display: none; }
         .corner-card img { width: 28px; height: 28px; margin-bottom: 0; }
+        .avatar-ring-wrap { width: 42px; height: 42px; margin: 0 2px 0 0; }
+        .avatar-ring-wrap img { width: 32px; height: 32px; }
+        .countdown-sec-badge { min-width: 18px; height: 18px; line-height: 18px; font-size: 9.5px; bottom: -3px; right: -3px; padding: 0 3px; }
         .item-slot { width: 26px; height: 26px; font-size: 14px; }
         
         .item-container { 
@@ -659,7 +685,10 @@
                 <button class="settings-btn" onclick="emergencyUnstuck(true)" title="รีเฟรชข้อมูล" style="background:#ffca28; color:#5d4037; border-color:#ffb300;">🔄 รีเฟรช / ข้ามตา</button>
             </div>
             <div class="settings-row">
-                <button class="settings-btn" onclick="toggleSettings(); openRules();" title="กติกาและสัญลักษณ์" style="background:#f3e5f5; color:#6a1b9a; border-color:#ce93d8; width:100%;">ℹ️ กติกา & สัญลักษณ์สถานะ</button>
+                <button class="settings-btn" onclick="toggleSettings(); openRules();" title="กติกา" style="background:#f3e5f5; color:#6a1b9a; border-color:#ce93d8; width:100%;">📜 กติกา</button>
+            </div>
+            <div class="settings-row">
+                <button id="surrenderBtn" class="settings-btn" onclick="surrenderMatch()" title="ยอมแพ้" style="background:#ffebee; color:#c62828; border-color:#ef9a9a; width:100%; display:none;">🏳️ ยอมแพ้</button>
             </div>
             <div class="settings-row">
                 <button class="settings-btn" onclick="goHomeScreen()" title="กลับไปหน้าหลัก" style="background:#e3f2fd; color:#0d47a1; border-color:#90caf9; width:100%;">🏠 กลับหน้าหลัก</button>
@@ -884,6 +913,18 @@
             <div id="victory-rankings-container" style="background:rgba(0,0,0,0.045); padding:16px; border-radius:14px; text-align:left; margin-bottom:18px;"></div>
             <button class="btn btn-create" onclick="location.reload()">🔄 กลับหน้าแรก</button>
         </div>
+    </div>
+
+    <div id="death-alert-modal" class="modal-bg">
+      <div class="death-alert-card">
+        <div style="font-size:24px; font-weight:bold; color:#ff8a80; text-shadow:0 2px 8px rgba(0,0,0,0.6);">💀 ผู้เล่นสิ้นชีพ!</div>
+        <div class="death-avatar-wrap">
+          <img id="death-alert-img" src="" alt="avatar">
+          <span class="death-skull-badge">💀</span>
+        </div>
+        <div id="death-alert-name" style="font-size:20px; font-weight:bold; color:#ffd54f; margin-bottom:4px;"></div>
+        <div id="death-alert-sub" style="font-size:14px; color:#ffcdd2;">ออกจากสมรภูมิวรรณคดีแล้ว!</div>
+      </div>
     </div>
 
     <div id="loading-modal" class="modal-bg">
@@ -1233,6 +1274,11 @@
       function toggleSettings() {
           const panel = document.getElementById('settings-panel');
           const menu = document.getElementById('settings-menu');
+          const surrBtn = document.getElementById('surrenderBtn');
+          if (surrBtn) {
+              const me = (gameData && gameData.players && myPlayerId >= 0) ? gameData.players[myPlayerId] : null;
+              surrBtn.style.display = (gameData && gameData.status === 'Playing' && me && me.lives > 0) ? 'block' : 'none';
+          }
           if (!panel) return;
           const willOpen = panel.style.display !== 'flex';
           if (willOpen) {
@@ -1242,6 +1288,68 @@
               pokeSettingsMenu(false);
           }
           panel.style.display = willOpen ? 'flex' : 'none';
+      }
+
+      let lastSeenDeathId = 0;
+      let deathPopupTimer = null;
+      function showDeathPopup(deathInfo) {
+          if (!deathInfo) return;
+          if (deathInfo.id) lastSeenDeathId = deathInfo.id;
+          const modal = document.getElementById('death-alert-modal');
+          const nameEl = document.getElementById('death-alert-name');
+          const imgEl = document.getElementById('death-alert-img');
+          const subEl = document.getElementById('death-alert-sub');
+          if (!modal || !nameEl || !imgEl) return;
+          nameEl.innerText = deathInfo.name || 'ผู้กล้า';
+          if (subEl) subEl.innerText = deathInfo.reason || 'ออกจากสมรภูมิวรรณคดีแล้ว!';
+          applyClothSkinToElement(imgEl, deathInfo.icon || 'https://cdn-icons-png.flaticon.com/512/1004/1004313.png', deathInfo.skinFilter || '');
+          modal.style.display = 'flex';
+          playSound('hurt');
+          triggerShake();
+          clearTimeout(deathPopupTimer);
+          deathPopupTimer = setTimeout(() => { modal.style.display = 'none'; }, 2100);
+      }
+
+      function surrenderMatch() {
+          if (!gameData || gameData.status !== 'Playing' || myPlayerId < 0) return;
+          const me = gameData.players[myPlayerId];
+          if (!me || me.lives <= 0) return;
+          if (!confirm('🏳️ ยืนยันการยอมแพ้ใช่หรือไม่? (จะถือว่าคุณตกรอบทันทีและแจ้งเตือนผู้เล่นทุกคน)')) return;
+
+          const panel = document.getElementById('settings-panel');
+          if (panel) panel.style.display = 'none';
+          document.querySelectorAll('.modal-bg').forEach(m => m.style.display = 'none');
+          clearTimeout(pollingTimer); clearTimeout(watchdogTimer); clearTimeout(afkTimerId);
+          stopTurnCountdown();
+
+          const wasMyTurn = (gameData.turn === myPlayerId);
+          me.lives = 0; me.pos = 1; me.power = me.basePower !== undefined ? me.basePower : 200;
+          me.items = []; me.shield = false; me.immune = false; me.reflect = false; me.tempBuff = 0;
+          me.deaths = (me.deaths || 0) + 1;
+
+          addGameLog(`🏳️ <b>${me.name}</b> ขอประกาศยอมแพ้!`);
+          showToast(`🏳️ ${me.name} ยอมแพ้แล้ว!`);
+
+          const bcast = { id: Date.now(), pId: myPlayerId, title: `🏳️ ${me.name} ยอมแพ้!`, desc: 'ประกาศถอนตัวจากการแข่งขัน', img: '🏳️', fxType: 'surrender' };
+          gameData.broadcast = bcast;
+          lastBroadcastId = bcast.id;
+          gameData.lastDeath = { id: Date.now() + 1, pId: me.id, name: me.name, icon: me.icon, skinFilter: me.skinFilter || '', reason: 'ประกาศยอมแพ้จากการประลอง' };
+          showDeathPopup(gameData.lastDeath);
+
+          if (!checkWinCondition()) {
+              if (wasMyTurn) advanceTurnAndRound();
+              prevDataStr = JSON.stringify(gameData);
+              if (isLocalSoloMode) {
+                  gameData.v = (gameData.v || 0) + 1;
+                  lastStateVersion = gameData.v;
+                  isMyTurnProcessing = false;
+                  updateUI();
+                  dispatchCurrentTurn();
+              } else {
+                  updateUI();
+                  saveStateAndContinue(false);
+              }
+          }
       }
 
       (function initDraggableSettings() {
@@ -1339,6 +1447,7 @@
             else if (type === 'hit') { osc.type = 'sawtooth'; osc.frequency.setValueAtTime(150, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(50, audioCtx.currentTime + 0.3); gain.gain.setValueAtTime(0.3, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3); osc.start(); osc.stop(audioCtx.currentTime + 0.3); } 
             else if (type === 'hurt') { osc.type = 'square'; osc.frequency.setValueAtTime(100, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.4); gain.gain.setValueAtTime(0.3, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4); osc.start(); osc.stop(audioCtx.currentTime + 0.4); } 
             else if (type === 'levelup') { osc.type = 'sine'; osc.frequency.setValueAtTime(440, audioCtx.currentTime); osc.frequency.setValueAtTime(554.37, audioCtx.currentTime + 0.1); osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.2); osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.3); gain.gain.setValueAtTime(0.2, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.6); osc.start(); osc.stop(audioCtx.currentTime + 0.6); } 
+            else if (type === 'tick') { osc.type = 'triangle'; osc.frequency.setValueAtTime(920, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(620, audioCtx.currentTime + 0.08); gain.gain.setValueAtTime(0.14, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.008, audioCtx.currentTime + 0.09); osc.start(); osc.stop(audioCtx.currentTime + 0.09); } 
         } catch(e) {} 
       }
       
@@ -1450,12 +1559,12 @@
       }
 
       function isSkinTonePixel(r, g, b, h, s, l) {
-        // คงสีผิวธรรมชาติไว้ด้วยช่วง RGB/HSV (แยกผิวคนออกจากผ้าสีแดงสดหรือสีสดอื่นๆ)
+        // คงสีผิว เงาผิว และโทนเนื้อ/น้ำตาลผมธรรมชาติไว้ เปลี่ยนสีเฉพาะเนื้อผ้าที่มีสีสดชัดเจน
         const maxC = Math.max(r, g, b);
         const minC = Math.min(r, g, b);
         const hsvSat = maxC > 0 ? (maxC - minC) / maxC : 0;
-        if (r > g && g >= b && (r - b) >= 10 && (r - g) <= 68 && hsvSat >= 0.08 && hsvSat <= 0.58) {
-          if (h >= 3 && h <= 44 && l >= 0.28 && l <= 0.92) {
+        if (r >= g && g >= b && (r - b) >= 6 && (r - g) <= 74 && hsvSat >= 0.06 && hsvSat <= 0.65) {
+          if (h >= 2 && h <= 48 && l >= 0.18 && l <= 0.94) {
             return true;
           }
         }
@@ -1523,18 +1632,19 @@
             const d = imgData.data;
 
             for (let i = 0; i < d.length; i += 4) {
-              if (d[i + 3] < 20) continue;
+              if (d[i + 3] < 160) continue; // ข้ามขอบโปร่งใสและเงาฟุ้งของภาพ
               const r = d[i], g = d[i + 1], b = d[i + 2];
+              const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+              if (chroma < 28) continue; // ข้ามสีขาว เทา ดำ และเงา
               const [h, s, l] = rgbToHsl(r, g, b);
-              if (s < 0.13 || l < 0.12 || l > 0.90) continue;
+              if (s < 0.22 || l < 0.20 || l > 0.84) continue; // ข้ามเงามืด/ผมเข้ม และส่วนสว่างขาว
               if (isSkinTonePixel(r, g, b, h, s, l)) continue;
               let newH = h, newS = s, newL = l;
               if (spec.mode === 'target') {
-                // Blend hue gently around target jewel palette so folds stay vibrant & harmonious
                 let diff = ((h - spec.targetH + 540) % 360) - 180;
                 newH = (spec.targetH + diff * 0.18 + 360) % 360;
                 newS = Math.min(0.95, Math.max(0.28, s * spec.satMul));
-                newL = Math.min(0.86, Math.max(0.14, l + spec.lBoost));
+                newL = Math.min(0.84, Math.max(0.20, l + spec.lBoost));
               } else {
                 newH = (h + spec.hueShift) % 360;
                 newS = Math.min(1, s * 1.12);
@@ -1733,7 +1843,9 @@
               showToast("⏳ คุณ AFK 2 ครั้งติดกัน! ถูกลงโทษให้ออกจากเกม (ตาย)!");
               addGameLog(`💀 <b>${me.name}</b> ยืนหลับจนตาย! (AFK)`);
               me.lives = 0; me.pos = 1; me.power = 0; me.items = []; me.shield = false; me.immune = false; me.reflect = false; me.tempBuff = 0;
-              me.afkCount = 0; 
+              me.afkCount = 0;
+              gameData.lastDeath = { id: Date.now(), pId: me.id, name: me.name, icon: me.icon, skinFilter: me.skinFilter || '', reason: 'หมดเวลา AFK ครบ 2 ครั้ง!' };
+              showDeathPopup(gameData.lastDeath);
           } else {
               showToast("⏳ หมดเวลา 30 วินาที! ข้ามตาของคุณ (AFK 1/2)");
               addGameLog(`⏳ <b>${me.name}</b> ยืนเหม่อเกิน 30 วิ! ถูกข้ามตา`);
@@ -1768,11 +1880,58 @@
       let lobbyMode = ''; let forcedDiceRoll = 0; const diceFaces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
       let isLocalSoloMode = false;
 
+      const CLIENT_CHAR_BALANCE = {
+        'ขุนแผน': { activeCost: 950, activeCooldown: 4 },
+        'ขุนช้าง': { activeSkillVal: 0, activeCost: 300, activeCooldown: 3 },
+        'นางวันทอง': { activeSkillVal: 4, activeCost: 250, activeCooldown: 2 },
+        'พระสังข์': { activeSkillVal: 2, activeCost: 950, activeCooldown: 4 },
+        'นางรจนา': { activeCost: 400, activeCooldown: 3 },
+        'เงาะป่า': { activeSkillVal: 1100, activeCost: 600, activeCooldown: 3 },
+        'พระราม': { activeCost: 350, activeCooldown: 2 },
+        'พระลักษณ์': { activeCost: 600, activeCooldown: 3 },
+        'นางสีดา': { activeCost: 300, activeCooldown: 3 },
+        'ทศกัณฐ์': { activeCost: 450, activeCooldown: 3 },
+        'ไมยราพ': { activeSkillVal: 1, activeCost: 700, activeCooldown: 4 },
+        'หนุมาน': { activeSkillVal: 600, activeCost: 300, activeCooldown: 3 },
+        'พาลี': { activeCost: 350, activeCooldown: 2 },
+        'สุครีพ': { activeSkillVal: 1, activeCost: 900, activeCooldown: 4 },
+        'อิเหนา': { activeCost: 450, activeCooldown: 3 },
+        'นางบุษบา': { activeSkillVal: 2, activeCost: 600, activeCooldown: 3 },
+        'พระอภัยมณี': { activeSkillVal: 1, activeCost: 250, activeCooldown: 2 },
+        'สุดสาคร': { activeCost: 300, activeCooldown: 3 },
+        'นางเงือก': { activeSkillVal: 1, activeCost: 650, activeCooldown: 3 },
+        'พระฤๅษี': { activeSkillVal: 1, activeCost: 450, activeCooldown: 3 },
+        'ผีเสื้อสมุทร': { activeCost: 350, activeCooldown: 3 },
+        'ม้านิลมังกร': { activeCost: 400, activeCooldown: 3 },
+        'พระอิศวร': { activeSkillVal: 1, activeCost: 550, activeCooldown: 3 },
+        'พระนารายณ์': { activeCost: 500, activeCooldown: 3 },
+        'พระพรหม': { activeSkillVal: 800, activeCost: 500, activeCooldown: 3 },
+        'พระอินทร์': { activeSkillVal: 850, activeCost: 500, activeCooldown: 3 },
+        'นางิ (ต่างโลก)': { activeCost: 300, activeCooldown: 3 },
+        'ภัณฑกาฬ (ต่างโลก)': { activeSkillVal: 1, activeCost: 850, activeCooldown: 3 }
+      };
+      const CLIENT_ITEM_BALANCE = {
+        it01: { val: 150, price: 180 },
+        it03: { price: 250 },
+        it04: { price: 500 },
+        it05: { val: 400, price: 300 },
+        it12: { val: 400, price: 450 },
+        it14: { val: 500, price: 700 },
+        it16: { val: 600, price: 680 },
+        it22: { val: 800, price: 900 },
+        it24: { val: 1000, price: 1150 },
+        it25: { price: 1100 },
+        it27: { price: 550 },
+        it33: { price: 2800 }
+      };
+
       function applyLoadedGameConfig(res) {
         cellEvents = res.board || {};
         itemsConfig = res.items || {};
         eventsConfig = res.events || {};
         loadedCharacters = res.characters || [];
+        loadedCharacters.forEach(c => { if (c && CLIENT_CHAR_BALANCE[c.name]) Object.assign(c, CLIENT_CHAR_BALANCE[c.name]); });
+        Object.keys(CLIENT_ITEM_BALANCE).forEach(k => { if (itemsConfig[k]) Object.assign(itemsConfig[k], CLIENT_ITEM_BALANCE[k]); });
         loadedQuestions = res.questions && res.questions.length > 0 ? res.questions : [{q: "วรรณคดีเรื่องใดมี 'หนุมาน' เป็นทหารเอก?", choices: ["พระอภัยมณี", "รามเกียรติ์", "ขุนช้างขุนแผน", "อิเหนา"], ans: 1, reward: 500}];
         const grid = document.getElementById('char-grid-container');
         if (!grid) return;
@@ -2127,6 +2286,7 @@
       function goHomeScreen() {
         if (myRoomCode && !confirm('ต้องการออกจากห้องเกมปัจจุบันและกลับไปหน้าหลักใช่หรือไม่?')) return;
         clearTimeout(pollingTimer); clearTimeout(watchdogTimer); clearTimeout(afkTimerId);
+        stopTurnCountdown();
         if (quizTimerInterval) { clearInterval(quizTimerInterval); quizTimerInterval = null; }
         isLocalSoloMode = false;
         myRoomCode = ''; myPlayerId = -1; gameData = null; prevDataStr = '';
@@ -2258,8 +2418,76 @@
         return false;
       }
 
+      let turnCountdownTimer = null;
+      let turnCountdownTurnKey = '';
+      let turnCountdownStartMs = 0;
+      let turnCountdownLastBeepSec = -1;
+      const TURN_COUNTDOWN_TOTAL = 30;
+      const COUNTDOWN_CIRC = 188.5;
+
+      function stopTurnCountdown() {
+        clearInterval(turnCountdownTimer);
+        turnCountdownTimer = null;
+        turnCountdownTurnKey = '';
+        turnCountdownLastBeepSec = -1;
+      }
+
+      function renderTurnCountdownVisual() {
+        if (!gameData || gameData.status !== 'Playing') return;
+        const turnP = gameData.players[gameData.turn];
+        if (!turnP || turnP.lives <= 0) return;
+
+        const wrap = document.getElementById('avatar-ring-' + turnP.id);
+        const arc = document.getElementById('countdown-arc-' + turnP.id);
+        const badge = document.getElementById('countdown-sec-' + turnP.id);
+        if (!wrap || !arc || !badge) return;
+
+        const elapsedSec = (Date.now() - turnCountdownStartMs) / 1000;
+        const remExact = Math.max(0, TURN_COUNTDOWN_TOTAL - elapsedSec);
+        const remInt = Math.ceil(remExact);
+        const ratio = Math.max(0, Math.min(1, remExact / TURN_COUNTDOWN_TOTAL));
+        arc.style.strokeDasharray = COUNTDOWN_CIRC.toFixed(1);
+        arc.style.strokeDashoffset = (COUNTDOWN_CIRC * (1 - ratio)).toFixed(2);
+        badge.innerText = remInt + 's';
+
+        if (remInt <= 10) {
+          wrap.classList.add('urgent-countdown');
+          arc.style.stroke = '#ff1744';
+          if (remInt >= 1 && remInt !== turnCountdownLastBeepSec) {
+            turnCountdownLastBeepSec = remInt;
+            if (gameData.turn === myPlayerId && !turnP.isBot && !isMyTurnProcessing) {
+              playSound('tick');
+            }
+          }
+        } else {
+          wrap.classList.remove('urgent-countdown');
+          const t = Math.max(0, Math.min(1, (remExact - 10) / 20));
+          const hue = Math.round(32 + t * 110); // 142 (เขียว) -> 32 (ส้มเหลือง)
+          arc.style.stroke = `hsl(${hue}, 88%, 48%)`;
+        }
+      }
+
+      function startTurnCountdown(turnId) {
+        if (!gameData || gameData.status !== 'Playing') { stopTurnCountdown(); return; }
+        const key = `${turnId}-${gameData.round || 1}-${gameData.v || 0}`;
+        const samePlayerTurn = turnCountdownTurnKey.startsWith(`${turnId}-${gameData.round || 1}-`) && turnCountdownTimer;
+        if (samePlayerTurn) {
+          renderTurnCountdownVisual();
+          return;
+        }
+        stopTurnCountdown();
+        turnCountdownTurnKey = key;
+        turnCountdownStartMs = Date.now();
+        turnCountdownLastBeepSec = -1;
+        renderTurnCountdownVisual();
+        turnCountdownTimer = setInterval(() => {
+          if (!gameData || gameData.status !== 'Playing') { stopTurnCountdown(); return; }
+          renderTurnCountdownVisual();
+        }, 450);
+      }
+
       function showVictoryScreen(winner) {
-        clearTimeout(pollingTimer); clearTimeout(watchdogTimer); clearTimeout(afkTimerId); document.getElementById('victory-screen').style.display = 'flex'; document.getElementById('winner-name-display').innerText = winner ? winner.name : '';
+        clearTimeout(pollingTimer); clearTimeout(watchdogTimer); clearTimeout(afkTimerId); stopTurnCountdown(); document.getElementById('victory-screen').style.display = 'flex'; document.getElementById('winner-name-display').innerText = winner ? winner.name : '';
         const winImg = document.getElementById('winner-avatar-img');
         if (winImg && winner && winner.icon) {
           winImg.style.display = 'block';
@@ -2389,6 +2617,7 @@
 
         const displayTurnName = turnP.isBot ? `🤖 ${String(turnP.name || '').replace(/^(?:🤖\s*)+/g, '').trim()}` : turnP.name;
         document.getElementById('center-turn-display').innerText = `ตาของ: ${displayTurnName}`;
+        startTurnCountdown(gameData.turn);
 
         if (activeTurnId !== gameData.turn && !isMyTurnProcessing) {
           activeTurnId = gameData.turn;
@@ -2486,14 +2715,42 @@
             if(!gameData.logs) gameData.logs = [];
             document.getElementById('sys-log').innerHTML = gameData.logs.length > 0 ? gameData.logs.join('') : '-';
 
+            let hasNewRoll = (gameData.lastRollEvent && gameData.lastRollEvent.id !== lastSeenRollId);
+            if (hasNewRoll) {
+                lastSeenRollId = gameData.lastRollEvent.id;
+                if (gameData.lastRollEvent.pId !== myPlayerId) {
+                    const re = gameData.lastRollEvent;
+                    isMyTurnProcessing = true;
+                    await playAnimatedDiceStage(re.r1, re.r2 || 0, re.bonus || 0, re.penalty || 0, `🎲 ${re.name} ทอยได้ ${re.total} แต้ม!`, true, null);
+                    isMyTurnProcessing = false;
+                }
+            }
+
             let hasNewBroadcast = (gameData.broadcast && gameData.broadcast.id !== lastBroadcastId);
             if (hasNewBroadcast) {
                 lastBroadcastId = gameData.broadcast.id;
                 if (gameData.broadcast.pId !== myPlayerId) {
                     isMyTurnProcessing = true;
+                    if (gameData.broadcast.fxType === 'surrender') showToast(gameData.broadcast.title);
                     await playBroadcastCutscene(gameData.broadcast);
                     isMyTurnProcessing = false;
                 }
+            }
+
+            let hasNewCombat = (gameData.lastCombatEvent && gameData.lastCombatEvent.id !== lastSeenCombatId);
+            if (hasNewCombat) {
+                lastSeenCombatId = gameData.lastCombatEvent.id;
+                if (gameData.lastCombatEvent.pId !== myPlayerId) {
+                    const ce = gameData.lastCombatEvent;
+                    isMyTurnProcessing = true;
+                    if (ce.summary) showToast(ce.summary);
+                    await playPvPCutscene(ce.leftIcon, ce.rightIcon, ce.leftSkin || '', ce.rightSkin || '');
+                    isMyTurnProcessing = false;
+                }
+            }
+
+            if (gameData.lastDeath && gameData.lastDeath.id !== lastSeenDeathId) {
+                showDeathPopup(gameData.lastDeath);
             }
 
             if (prevDataStr && gameData.status === 'Playing') {
@@ -2717,10 +2974,12 @@
           const card = document.createElement('div');
           card.className = `corner-card glass pos-${idx} ${isTurn} ${glowClass}`;
           const cardPlayerName = p.isBot ? formatBotDisplayName(p.name) : p.name;
-          card.innerHTML = `<img id="card-avatar-${p.id}" src=""><br><b>${crownBadge}${shieldBadge}${evadeBadge}${immuneBadge}${reflectBadge}${silenceBadge} ${cardPlayerName}</b><br>${hearts}<br><span style="color:#0288d1; font-weight:bold;">✨ ${p.power}</span>${itemsHtml}${actSkillHtml}`;
+          const ringClass = (gameData.status === 'Playing' && gameData.turn === p.id && p.lives > 0) ? 'has-countdown' : '';
+          card.innerHTML = `<div class="avatar-ring-wrap ${ringClass}" id="avatar-ring-${p.id}"><svg class="countdown-ring-svg" viewBox="0 0 68 68"><circle class="countdown-track" cx="34" cy="34" r="30" /><circle class="countdown-progress" id="countdown-arc-${p.id}" cx="34" cy="34" r="30" /></svg><img id="card-avatar-${p.id}" src=""><span class="countdown-sec-badge" id="countdown-sec-${p.id}">30s</span></div><br><b>${crownBadge}${shieldBadge}${evadeBadge}${immuneBadge}${reflectBadge}${silenceBadge} ${cardPlayerName}</b><br>${hearts}<br><span style="color:#0288d1; font-weight:bold;">✨ ${p.power}</span>${itemsHtml}${actSkillHtml}`;
           ui.appendChild(card);
           applyClothSkinToElement(document.getElementById(`card-avatar-${p.id}`), p.icon, p.skinFilter);
         });
+        if (gameData.status === 'Playing' && turnCountdownTimer) renderTurnCountdownVisual();
 
         const bloodBonus = gameData.bloodMoonBonus || 0;
         for(let i=1; i<=totalCells; i++) {
@@ -3210,8 +3469,98 @@
         }
       }
 
-      function rollDice() {
+      let lastSeenRollId = 0;
+      let lastSeenCombatId = 0;
+
+      function playAnimatedDiceStage(baseRoll1, baseRoll2, bonus, penalty, titleText = '🎲 กำลังเสี่ยงทายแต้ม...', quickMode = false, targetPlayer = null) {
+        return new Promise(resolve => {
+          const modal = document.getElementById('dice-modal');
+          const diceContainer1 = document.getElementById('diceDisplay1');
+          const diceContainer2 = document.getElementById('diceDisplay2');
+          const bonusDisplay = document.getElementById('dice-bonus-display');
+          const landRing = document.getElementById('dice-land-ring');
+          const headerEl = modal ? modal.querySelector('h2') : null;
+          if (headerEl) headerEl.innerText = titleText;
+
+          const buildCubeHtml = (idPrefix) => {
+            const pipsMap = {
+              1: [4], 2: [0, 8], 3: [0, 4, 8],
+              4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8]
+            };
+            let facesHtml = '';
+            for (let f = 1; f <= 6; f++) {
+              let cells = '';
+              for (let c = 0; c < 9; c++) {
+                cells += pipsMap[f].includes(c) ? '<span class="d-pip"></span>' : '<span></span>';
+              }
+              facesHtml += `<div class="d-face f${f}">${cells}</div>`;
+            }
+            return `<div class="dice-cube tumbling" id="${idPrefix}-cube">${facesHtml}</div>`;
+          };
+          const faceRotations = { 1: [0, 0], 2: [0, -90], 3: [-90, 0], 4: [90, 0], 5: [0, 90], 6: [0, 180] };
+
+          diceContainer1.innerHTML = buildCubeHtml('d1');
+          diceContainer1.style.display = 'block';
+          if (baseRoll2 > 0) {
+            diceContainer2.innerHTML = buildCubeHtml('d2');
+            diceContainer2.style.display = 'block';
+          } else {
+            diceContainer2.innerHTML = '';
+            diceContainer2.style.display = 'none';
+          }
+          if (landRing) landRing.classList.remove('pop');
+
+          const cube1 = document.getElementById('d1-cube');
+          const cube2 = document.getElementById('d2-cube');
+
+          modal.style.display = 'flex';
+          bonusDisplay.innerHTML = penalty > 0 ? `<span style="color:#ff8a80;">🕸️ โดนลดระยะเดิน -${penalty}</span>` : (bonus > 0 ? `⚡ โบนัส +${bonus}` : "");
+
+          let rollCount = 0;
+          const maxTicks = quickMode ? 7 : 11;
+          const stepMs = quickMode ? 55 : 70;
+          const holdMs = quickMode ? 650 : 1050;
+
+          let intv = setInterval(() => {
+            if (cube1) cube1.style.transform = `rotateX(${rollCount * 115 + 35}deg) rotateY(${rollCount * 145 + 25}deg) rotateZ(${rollCount * 40}deg)`;
+            if (cube2) cube2.style.transform = `rotateX(${rollCount * -130 + 20}deg) rotateY(${rollCount * 125 + 60}deg) rotateZ(${rollCount * -35}deg)`;
+            if (rollCount % 3 === 0) playSound('jump');
+
+            rollCount++;
+            if (rollCount > maxTicks) {
+              clearInterval(intv);
+              if (cube1) {
+                cube1.classList.remove('tumbling');
+                const [rx, ry] = faceRotations[baseRoll1] || [0, 0];
+                cube1.style.transform = `rotateX(${rx + 360}deg) rotateY(${ry + 360}deg)`;
+              }
+              if (cube2 && baseRoll2 > 0) {
+                cube2.classList.remove('tumbling');
+                const [rx2, ry2] = faceRotations[baseRoll2] || [0, 0];
+                cube2.style.transform = `rotateX(${rx2 + 360}deg) rotateY(${ry2 - 360}deg)`;
+              }
+              if (landRing) { landRing.classList.remove('pop'); void landRing.offsetWidth; landRing.classList.add('pop'); }
+              playSound('coin');
+              if (targetPlayer) {
+                if (baseRoll1 === 6) {
+                  targetPlayer.power += 100;
+                  bonusDisplay.innerHTML += (bonusDisplay.innerHTML ? ' • ' : '') + '<span style="color:#69f0ae;">🎲 คริติคอล +100✨</span>';
+                  showFloatingAnim('+100✨', '#00e676', targetPlayer.pos);
+                } else if (baseRoll1 === 1 && baseRoll2 === 0) {
+                  targetPlayer.power = Math.max(0, targetPlayer.power - 50);
+                  bonusDisplay.innerHTML += (bonusDisplay.innerHTML ? ' • ' : '') + '<span style="color:#ff8a80;">💫 ดวงตก -50✨</span>';
+                  showFloatingAnim('-50✨', '#e53935', targetPlayer.pos);
+                }
+              }
+              setTimeout(() => { modal.style.display = 'none'; resolve(); }, holdMs);
+            }
+          }, stepMs);
+        });
+      }
+
+      async function rollDice() {
         clearTimeout(afkTimerId);
+        stopTurnCountdown();
         clearTimeout(pollingTimer); isMyTurnProcessing = true; document.getElementById('rollBtn').disabled = true; resetWatchdog(); document.getElementById('rollBtn').style.display = 'none';
         let me = gameData.players[myPlayerId]; 
         me.status = me.status || [];
@@ -3241,92 +3590,13 @@
         }
 
         let totalRoll = Math.max(1, baseRoll1 + baseRoll2 + bonus - penalty);
+        const rollEvt = { id: Date.now(), pId: myPlayerId, name: me.name, r1: baseRoll1, r2: baseRoll2, total: totalRoll, bonus: bonus, penalty: penalty };
+        gameData.lastRollEvent = rollEvt;
+        lastSeenRollId = rollEvt.id;
 
-        const modal = document.getElementById('dice-modal');
-        const diceContainer1 = document.getElementById('diceDisplay1');
-        const diceContainer2 = document.getElementById('diceDisplay2');
-        const bonusDisplay = document.getElementById('dice-bonus-display');
-        const landRing = document.getElementById('dice-land-ring');
-
-        const buildCubeHtml = (idPrefix) => {
-          const pipsMap = {
-            1: [4],
-            2: [0, 8],
-            3: [0, 4, 8],
-            4: [0, 2, 6, 8],
-            5: [0, 2, 4, 6, 8],
-            6: [0, 2, 3, 5, 6, 8]
-          };
-          let facesHtml = '';
-          for (let f = 1; f <= 6; f++) {
-            let cells = '';
-            for (let c = 0; c < 9; c++) {
-              cells += pipsMap[f].includes(c) ? '<span class="d-pip"></span>' : '<span></span>';
-            }
-            facesHtml += `<div class="d-face f${f}">${cells}</div>`;
-          }
-          return `<div class="dice-cube tumbling" id="${idPrefix}-cube">${facesHtml}</div>`;
-        };
-        const faceRotations = {
-          1: [0, 0],
-          2: [0, -90],
-          3: [-90, 0],
-          4: [90, 0],
-          5: [0, 90],
-          6: [0, 180]
-        };
-
-        diceContainer1.innerHTML = buildCubeHtml('d1');
-        diceContainer1.style.display = 'block';
-        if (baseRoll2 > 0) {
-          diceContainer2.innerHTML = buildCubeHtml('d2');
-          diceContainer2.style.display = 'block';
-        } else {
-          diceContainer2.innerHTML = '';
-          diceContainer2.style.display = 'none';
-        }
-        if (landRing) landRing.classList.remove('pop');
-
-        const cube1 = document.getElementById('d1-cube');
-        const cube2 = document.getElementById('d2-cube');
-
-        modal.style.display = 'flex';
-        bonusDisplay.innerHTML = penalty > 0 ? `<span style="color:#ff8a80;">🕸️ โดนลดระยะเดิน -${penalty}</span>` : (bonus > 0 ? `⚡ โบนัส +${bonus}` : "");
-        
-        let rollCount = 0; 
-        let intv = setInterval(() => { 
-            if (cube1) cube1.style.transform = `rotateX(${rollCount * 115 + 35}deg) rotateY(${rollCount * 145 + 25}deg) rotateZ(${rollCount * 40}deg)`;
-            if (cube2) cube2.style.transform = `rotateX(${rollCount * -130 + 20}deg) rotateY(${rollCount * 125 + 60}deg) rotateZ(${rollCount * -35}deg)`;
-            if (rollCount % 3 === 0) playSound('jump');
-            
-            rollCount++; 
-            if(rollCount > 11) { 
-                clearInterval(intv); 
-                if (cube1) {
-                  cube1.classList.remove('tumbling');
-                  const [rx, ry] = faceRotations[baseRoll1];
-                  cube1.style.transform = `rotateX(${rx + 360}deg) rotateY(${ry + 360}deg)`;
-                }
-                if (cube2 && baseRoll2 > 0) {
-                  cube2.classList.remove('tumbling');
-                  const [rx2, ry2] = faceRotations[baseRoll2];
-                  cube2.style.transform = `rotateX(${rx2 + 360}deg) rotateY(${ry2 - 360}deg)`;
-                }
-                if (landRing) { landRing.classList.remove('pop'); void landRing.offsetWidth; landRing.classList.add('pop'); }
-                playSound('coin');
-                if (baseRoll1 === 6) {
-                  me.power += 100;
-                  bonusDisplay.innerHTML += (bonusDisplay.innerHTML ? ' • ' : '') + '<span style="color:#69f0ae;">🎲 คริติคอล +100✨</span>';
-                  showFloatingAnim('+100✨', '#00e676', me.pos);
-                } else if (baseRoll1 === 1 && baseRoll2 === 0) {
-                  me.power = Math.max(0, me.power - 50);
-                  bonusDisplay.innerHTML += (bonusDisplay.innerHTML ? ' • ' : '') + '<span style="color:#ff8a80;">💫 ดวงตก -50✨</span>';
-                  showFloatingAnim('-50✨', '#e53935', me.pos);
-                }
-                showToast(`ได้ ${totalRoll} แต้ม!`);
-                setTimeout(() => { modal.style.display = 'none'; processMyMove(totalRoll); }, 1050); 
-            } 
-        }, 70); 
+        await playAnimatedDiceStage(baseRoll1, baseRoll2, bonus, penalty, '🎲 กำลังเสี่ยงทายแต้ม...', false, me);
+        showToast(`ได้ ${totalRoll} แต้ม!`);
+        processMyMove(totalRoll);
       }
 
       function delay(ms) { return new Promise(res => setTimeout(res, ms)); }
@@ -3619,6 +3889,9 @@
                     if (fightResult.action === 'flee') {
                         showToast("🏃♂️ หลบหนีการต่อสู้สำเร็จ!");
                     } else if (fightResult.action === 'fight') {
+                      const ce = { id: Date.now(), pId: myPlayerId, leftIcon: me.icon, rightIcon: op.icon, leftSkin: me.skinFilter || '', rightSkin: op.skinFilter || '', summary: `⚔️ ${me.name} ปะทะ ${op.name}!` };
+                      gameData.lastCombatEvent = ce;
+                      lastSeenCombatId = ce.id;
                       triggerShake(); await delay(200);
                       if(fightResult.mTot > fightResult.oTot) { 
                           const bountyId = getBountyLeaderId();
@@ -3767,6 +4040,9 @@
                     let rText = document.getElementById('boss-result-text');
                     rText.innerHTML = `<div style="font-size:18px; color:#555; margin-bottom:5px;">(คุณ: ${myTotal} vs บอส: ${bossTotal})</div>`;
                     if(myTotal >= bossTotal) { rText.innerHTML += `<span style="color:#4caf50;">🎉 ชนะ!</span>`; } else { rText.innerHTML += `💀 แพ้!`; }
+                    const bCe = { id: Date.now(), pId: myPlayerId, leftIcon: me.icon, rightIcon: bossConfig.bossImg, leftSkin: me.skinFilter || '', rightSkin: '', summary: `👹 ${me.name} สู้บอส ${bossConfig.bossName} (${myTotal >= bossTotal ? 'ชนะ!' : 'แพ้!'})` };
+                    gameData.lastCombatEvent = bCe;
+                    lastSeenCombatId = bCe.id;
                     rText.style.display = 'block'; await delay(1200); modal.style.display = 'none'; triggerShake(); 
                     
                     if(myTotal >= bossTotal) { 
@@ -3811,7 +4087,10 @@
               p.intrinsicLastStandUsed = true; p.lives = 1; p.power += (p.skillVal||500); showToast(`✨ ฮึดสู้! ${p.name} รอดตายหวุดหวิด`); addGameLog(`🔥 <b>${p.name}</b> ใช้ฮึดสุดท้ายฟื้นตัว!`); showFloatingAnim('🔥', '#ffea00', p.pos); return;
           }
           
-          p.lives = 0; p.pos = 1; p.power = p.basePower !== undefined ? p.basePower : 200; p.items = []; p.shield = false; p.immune = false; p.reflect = false; p.tempBuff = 0; p.deaths = (p.deaths || 0) + 1; addGameLog(`💀 <b>${p.name}</b> ตาย! (และออกจากเกมถ้า AFK โดนเตะ)`); 
+          p.lives = 0; p.pos = 1; p.power = p.basePower !== undefined ? p.basePower : 200; p.items = []; p.shield = false; p.immune = false; p.reflect = false; p.tempBuff = 0; p.deaths = (p.deaths || 0) + 1; addGameLog(`💀 <b>${p.name}</b> ตาย! (และออกจากเกมถ้า AFK โดนเตะ)`);
+          const deathObj = { id: Date.now() + Math.floor(Math.random() * 100), pId: p.id, name: p.isBot ? formatBotDisplayName(p.name) : p.name, icon: p.icon, skinFilter: p.skinFilter || '', reason: 'พลังชีวิตหมดลงแล้ว!' };
+          if (gameData) gameData.lastDeath = deathObj;
+          showDeathPopup(deathObj); 
       }
 
       async function triggerCellEffect(me) {
@@ -4257,13 +4536,16 @@
               const r1 = Math.floor(Math.random() * 6) + 1;
               const r2 = (bot.skillType === 'dice_master' || bot.doubleDice) ? Math.floor(Math.random() * 6) + 1 : 0;
               bot.doubleDice = false;
-              if (r1 === 6) { bot.power += 100; showFloatingAnim('+100✨', '#00e676', bot.pos); }
-              else if (r1 === 1 && r2 === 0) { bot.power = Math.max(0, bot.power - 50); showFloatingAnim('-50✨', '#e53935', bot.pos); }
 
               const steps = Math.max(1, r1 + r2 + bonus - penalty);
+              stopTurnCountdown();
+              const botRollEvt = { id: Date.now(), pId: bot.id, name: botDisp, r1: r1, r2: r2, total: steps, bonus: bonus, penalty: penalty };
+              gameData.lastRollEvent = botRollEvt;
+              lastSeenRollId = botRollEvt.id;
+              await playAnimatedDiceStage(r1, r2, bonus, penalty, `🎲 ${botDisp} ทอยเต๋า!`, true, bot);
               showToast(`${botDisp} ทอยได้ ${steps} แต้ม!`);
               addGameLog(`🎲 <b>${botDisp}</b> ทอยได้ ${steps} แต้ม`);
-              await delay(420);
+              await delay(260);
 
             for (let s = 0; s < steps; s++) {
               bot.pos++;
@@ -4328,7 +4610,12 @@
                     const bRoll = Math.floor(Math.random() * 6) + 1;
                     const mRoll = Math.floor(Math.random() * 6) + 1;
                     const diceMult = (bot.skillType === 'boss_slayer') ? 200 : 100;
-                    if (bot.power + mRoll * diceMult >= bp + bRoll * 100) {
+                    const botWonBoss = (bot.power + mRoll * diceMult >= bp + bRoll * 100);
+                    const botBossCe = { id: Date.now(), pId: bot.id, leftIcon: bot.icon, rightIcon: evt.bossImg, leftSkin: bot.skinFilter || '', rightSkin: '', summary: `👹 ${botDisp} สู้บอส ${evt.bossName} (${botWonBoss ? 'ชนะ!' : 'แพ้!'})` };
+                    gameData.lastCombatEvent = botBossCe;
+                    lastSeenCombatId = botBossCe.id;
+                    await playPvPCutscene(bot.icon, evt.bossImg, bot.skinFilter, '');
+                    if (botWonBoss) {
                       bot.power += 100;
                       bot.bossKills = (bot.bossKills || 0) + 1;
                       if (!gameData.bossLevels) gameData.bossLevels = {};
@@ -4360,6 +4647,9 @@
                     if (op.skillType === 'combat_power') op.power += (op.skillVal || 100);
                     await playPvPCutscene(bot.icon, op.icon, bot.skinFilter, op.skinFilter);
                     const opDisp = op.isBot ? formatBotDisplayName(op.name) : op.name;
+                    const botPvpCe = { id: Date.now(), pId: bot.id, leftIcon: bot.icon, rightIcon: op.icon, leftSkin: bot.skinFilter || '', rightSkin: op.skinFilter || '', summary: `⚔️ ${botDisp} ปะทะ ${opDisp}!` };
+                    gameData.lastCombatEvent = botPvpCe;
+                    lastSeenCombatId = botPvpCe.id;
                     if (bot.power > op.power) {
                       const bountyId = getBountyLeaderId();
                       const ratio = (op.id === bountyId) ? 0.15 : 0.10;

@@ -485,9 +485,9 @@ window.OFFLINE_GAME_CONFIG = {
     "it01": {
       "name": "ขวานเหล็ก",
       "type": "power_up",
-      "val": 100,
+      "val": 150,
       "icon": "🪓",
-      "price": 50
+      "price": 180
     },
     "it02": {
       "name": "ช้างเอราวัณ",
@@ -501,21 +501,21 @@ window.OFFLINE_GAME_CONFIG = {
       "type": "silence",
       "val": 0,
       "icon": "🔇",
-      "price": 100
+      "price": 250
     },
     "it04": {
       "name": "หยุดเวลา",
       "type": "skip_turn",
       "val": 0,
       "icon": "⏳",
-      "price": 100
+      "price": 500
     },
     "it05": {
       "name": "คันศรพิฆาต",
       "type": "power_down_single",
-      "val": 300,
+      "val": 400,
       "icon": "🏹",
-      "price": 150
+      "price": 300
     },
     "it06": {
       "name": "ประตูมิติ",
@@ -562,9 +562,9 @@ window.OFFLINE_GAME_CONFIG = {
     "it12": {
       "name": "ศรนาคบาศ",
       "type": "power_up",
-      "val": 500,
+      "val": 400,
       "icon": "🐍",
-      "price": 300
+      "price": 450
     },
     "it13": {
       "name": "กำหนดชะตา",
@@ -578,7 +578,7 @@ window.OFFLINE_GAME_CONFIG = {
       "type": "power_down_all",
       "val": 500,
       "icon": "🔥",
-      "price": 800
+      "price": 700
     },
     "it15": {
       "name": "พรพระพรหม",
@@ -590,9 +590,9 @@ window.OFFLINE_GAME_CONFIG = {
     "it16": {
       "name": "ศรอัคนิวาต",
       "type": "power_up",
-      "val": 700,
+      "val": 600,
       "icon": "☄️",
-      "price": 500
+      "price": 680
     },
     "it17": {
       "name": "สลับตำแหน่ง",
@@ -634,7 +634,7 @@ window.OFFLINE_GAME_CONFIG = {
       "type": "power_up",
       "val": 800,
       "icon": "💥",
-      "price": 600
+      "price": 900
     },
     "it23": {
       "name": "ดูดเลือด",
@@ -648,14 +648,14 @@ window.OFFLINE_GAME_CONFIG = {
       "type": "power_up",
       "val": 1000,
       "icon": "🔱",
-      "price": 800
+      "price": 1150
     },
     "it25": {
       "name": "น้ำยาฟื้นฟูเต็มขั้น",
       "type": "max_heal",
       "val": 0,
       "icon": "💖",
-      "price": 800
+      "price": 1100
     },
     "it26": {
       "name": "วิญญาณสำรอง",
@@ -669,7 +669,7 @@ window.OFFLINE_GAME_CONFIG = {
       "type": "heal",
       "val": 1,
       "icon": "💧",
-      "price": 1000
+      "price": 550
     },
     "it28": {
       "name": "ศรวิษณุปาณัม",
@@ -711,7 +711,7 @@ window.OFFLINE_GAME_CONFIG = {
       "type": "double_power",
       "val": 0,
       "icon": "🪄",
-      "price": 2000
+      "price": 2800
     }
   },
   "characters": [
@@ -724,8 +724,8 @@ window.OFFLINE_GAME_CONFIG = {
       "skill_name": "ดาบฟ้าฟื้น",
       "effect_type": "crit_execute",
       "activeSkillVal": 100,
-      "activeCost": 1000,
-      "activeCooldown": 3
+      "activeCost": 950,
+      "activeCooldown": 4
     },
     {
       "name": "ขุนช้าง",
@@ -735,8 +735,8 @@ window.OFFLINE_GAME_CONFIG = {
       "basePower": 200,
       "skill_name": "มนต์มหาละลวย",
       "effect_type": "evade",
-      "activeSkillVal": 100,
-      "activeCost": 1000,
+      "activeSkillVal": 0,
+      "activeCost": 300,
       "activeCooldown": 3
     },
     {
@@ -747,9 +747,9 @@ window.OFFLINE_GAME_CONFIG = {
       "basePower": 400,
       "skill_name": "ควบม้าสีหมอก",
       "effect_type": "move_boost",
-      "activeSkillVal": 0,
-      "activeCost": 1000,
-      "activeCooldown": 3
+      "activeSkillVal": 4,
+      "activeCost": 250,
+      "activeCooldown": 2
     },
     {
       "name": "พระสังข์",
@@ -759,9 +759,9 @@ window.OFFLINE_GAME_CONFIG = {
       "basePower": 400,
       "skill_name": "ดาบฟ้าฟื้น",
       "effect_type": "crit_execute",
-      "activeSkillVal": 30,
-      "activeCost": 1000,
-      "activeCooldown": 3
+      "activeSkillVal": 2,
+      "activeCost": 950,
+      "activeCooldown": 4
     },
     {
       "name": "นางรจนา",
@@ -772,7 +772,7 @@ window.OFFLINE_GAME_CONFIG = {
       "skill_name": "รจนาเลือกคู่",
       "effect_type": "pull_target",
       "activeSkillVal": 0,
-      "activeCost": 1000,
+      "activeCost": 400,
       "activeCooldown": 3
     },
     {
@@ -783,8 +783,8 @@ window.OFFLINE_GAME_CONFIG = {
       "basePower": 300,
       "skill_name": "ถอดรูปเงาะ",
       "effect_type": "buff_stats",
-      "activeSkillVal": 2000,
-      "activeCost": 1000,
+      "activeSkillVal": 1100,
+      "activeCost": 600,
       "activeCooldown": 3
     },
     {
@@ -796,8 +796,8 @@ window.OFFLINE_GAME_CONFIG = {
       "skill_name": "ธนูศักดิ์สิทธิ์",
       "effect_type": "break_buff",
       "activeSkillVal": 0,
-      "activeCost": 1000,
-      "activeCooldown": 3
+      "activeCost": 350,
+      "activeCooldown": 2
     },
     {
       "name": "พระลักษณ์",
@@ -808,7 +808,7 @@ window.OFFLINE_GAME_CONFIG = {
       "skill_name": "เกราะเพชรเจ็ดสี",
       "effect_type": "immune",
       "activeSkillVal": 0,
-      "activeCost": 1000,
+      "activeCost": 600,
       "activeCooldown": 3
     },
     {
@@ -820,7 +820,7 @@ window.OFFLINE_GAME_CONFIG = {
       "skill_name": "มนต์มหาละลวย",
       "effect_type": "evade",
       "activeSkillVal": 0,
-      "activeCost": 1000,
+      "activeCost": 300,
       "activeCooldown": 3
     },
     {
@@ -832,7 +832,7 @@ window.OFFLINE_GAME_CONFIG = {
       "skill_name": "กำแพงทศกัณฐ์",
       "effect_type": "shield_hp",
       "activeSkillVal": 1,
-      "activeCost": 1000,
+      "activeCost": 450,
       "activeCooldown": 3
     },
     {
@@ -843,9 +843,9 @@ window.OFFLINE_GAME_CONFIG = {
       "basePower": 300,
       "skill_name": "ถอดดวงใจ",
       "effect_type": "revive",
-      "activeSkillVal": 100,
-      "activeCost": 1000,
-      "activeCooldown": 3
+      "activeSkillVal": 1,
+      "activeCost": 700,
+      "activeCooldown": 4
     },
     {
       "name": "หนุมาน",
@@ -855,8 +855,8 @@ window.OFFLINE_GAME_CONFIG = {
       "basePower": 300,
       "skill_name": "พยุหะวานร",
       "effect_type": "steal_money",
-      "activeSkillVal": 200,
-      "activeCost": 1000,
+      "activeSkillVal": 600,
+      "activeCost": 300,
       "activeCooldown": 3
     },
     {
@@ -868,8 +868,8 @@ window.OFFLINE_GAME_CONFIG = {
       "skill_name": "กระบองยักษ์",
       "effect_type": "break_buff",
       "activeSkillVal": 0,
-      "activeCost": 1000,
-      "activeCooldown": 3
+      "activeCost": 350,
+      "activeCooldown": 2
     },
     {
       "name": "สุครีพ",
@@ -880,8 +880,8 @@ window.OFFLINE_GAME_CONFIG = {
       "skill_name": "ขวานฟ้าฟาด",
       "effect_type": "damage_stun",
       "activeSkillVal": 1,
-      "activeCost": 1000,
-      "activeCooldown": 3
+      "activeCost": 900,
+      "activeCooldown": 4
     },
     {
       "name": "อิเหนา",
@@ -892,7 +892,7 @@ window.OFFLINE_GAME_CONFIG = {
       "skill_name": "ขโมยเงา",
       "effect_type": "steal_buff",
       "activeSkillVal": 0,
-      "activeCost": 1000,
+      "activeCost": 450,
       "activeCooldown": 3
     },
     {
@@ -903,8 +903,8 @@ window.OFFLINE_GAME_CONFIG = {
       "basePower": 400,
       "skill_name": "มนต์จันทรา",
       "effect_type": "cleanse_heal",
-      "activeSkillVal": 3,
-      "activeCost": 1000,
+      "activeSkillVal": 2,
+      "activeCost": 600,
       "activeCooldown": 3
     },
     {
@@ -916,8 +916,8 @@ window.OFFLINE_GAME_CONFIG = {
       "skill_name": "ข่ายแมงมุมยักษ์",
       "effect_type": "reduce_dice",
       "activeSkillVal": 1,
-      "activeCost": 1000,
-      "activeCooldown": 3
+      "activeCost": 250,
+      "activeCooldown": 2
     },
     {
       "name": "สุดสาคร",
@@ -928,7 +928,7 @@ window.OFFLINE_GAME_CONFIG = {
       "skill_name": "เจรจาพาที",
       "effect_type": "cancel_combat",
       "activeSkillVal": 0,
-      "activeCost": 1000,
+      "activeCost": 300,
       "activeCooldown": 3
     },
     {
@@ -939,8 +939,8 @@ window.OFFLINE_GAME_CONFIG = {
       "basePower": 300,
       "skill_name": "แหวกบาดาล",
       "effect_type": "damage_water",
-      "activeSkillVal": 100,
-      "activeCost": 1000,
+      "activeSkillVal": 1,
+      "activeCost": 650,
       "activeCooldown": 3
     },
     {
@@ -952,7 +952,7 @@ window.OFFLINE_GAME_CONFIG = {
       "skill_name": "น้ำทิพย์ชโลมใจ",
       "effect_type": "heal_aoe",
       "activeSkillVal": 1,
-      "activeCost": 1000,
+      "activeCost": 450,
       "activeCooldown": 3
     },
     {
@@ -964,7 +964,7 @@ window.OFFLINE_GAME_CONFIG = {
       "skill_name": "แฝงกาย",
       "effect_type": "invis",
       "activeSkillVal": 0,
-      "activeCost": 1000,
+      "activeCost": 350,
       "activeCooldown": 3
     },
     {
@@ -976,7 +976,7 @@ window.OFFLINE_GAME_CONFIG = {
       "skill_name": "หลุมน้ำวน",
       "effect_type": "swap_pos",
       "activeSkillVal": 0,
-      "activeCost": 1000,
+      "activeCost": 400,
       "activeCooldown": 3
     },
     {
@@ -988,7 +988,7 @@ window.OFFLINE_GAME_CONFIG = {
       "skill_name": "เพลิงบรรลัยกัลป์",
       "effect_type": "burn_area",
       "activeSkillVal": 1,
-      "activeCost": 1000,
+      "activeCost": 550,
       "activeCooldown": 3
     },
     {
@@ -1000,7 +1000,7 @@ window.OFFLINE_GAME_CONFIG = {
       "skill_name": "จำแลงกาย",
       "effect_type": "reflect",
       "activeSkillVal": 0,
-      "activeCost": 1000,
+      "activeCost": 500,
       "activeCooldown": 3
     },
     {
@@ -1011,8 +1011,8 @@ window.OFFLINE_GAME_CONFIG = {
       "basePower": 400,
       "skill_name": "หยั่งรู้ฟ้าดิน",
       "effect_type": "peek_event",
-      "activeSkillVal": 0,
-      "activeCost": 1000,
+      "activeSkillVal": 800,
+      "activeCost": 500,
       "activeCooldown": 3
     },
     {
@@ -1023,8 +1023,8 @@ window.OFFLINE_GAME_CONFIG = {
       "basePower": 400,
       "skill_name": "เบิกเนตร",
       "effect_type": "reveal_map",
-      "activeSkillVal": 0,
-      "activeCost": 1000,
+      "activeSkillVal": 850,
+      "activeCost": 500,
       "activeCooldown": 3
     },
     {
@@ -1036,7 +1036,7 @@ window.OFFLINE_GAME_CONFIG = {
       "skill_name": "ย่นระยะทาง",
       "effect_type": "warp_check",
       "activeSkillVal": 0,
-      "activeCost": 1000,
+      "activeCost": 300,
       "activeCooldown": 3
     },
     {
@@ -1048,7 +1048,7 @@ window.OFFLINE_GAME_CONFIG = {
       "skill_name": "อสนีทมิฬ",
       "effect_type": "damage_pierce",
       "activeSkillVal": 1,
-      "activeCost": 1000,
+      "activeCost": 850,
       "activeCooldown": 3
     }
   ],
