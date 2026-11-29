@@ -485,9 +485,9 @@ window.OFFLINE_GAME_CONFIG = {
     "it01": {
       "name": "ขวานเหล็ก",
       "type": "power_up",
-      "val": 150,
+      "val": 100,
       "icon": "🪓",
-      "price": 180
+      "price": 50
     },
     "it02": {
       "name": "ช้างเอราวัณ",
@@ -501,21 +501,21 @@ window.OFFLINE_GAME_CONFIG = {
       "type": "silence",
       "val": 0,
       "icon": "🔇",
-      "price": 250
+      "price": 100
     },
     "it04": {
       "name": "หยุดเวลา",
       "type": "skip_turn",
       "val": 0,
       "icon": "⏳",
-      "price": 500
+      "price": 100
     },
     "it05": {
       "name": "คันศรพิฆาต",
       "type": "power_down_single",
-      "val": 400,
+      "val": 300,
       "icon": "🏹",
-      "price": 300
+      "price": 150
     },
     "it06": {
       "name": "ประตูมิติ",
@@ -562,9 +562,9 @@ window.OFFLINE_GAME_CONFIG = {
     "it12": {
       "name": "ศรนาคบาศ",
       "type": "power_up",
-      "val": 400,
+      "val": 500,
       "icon": "🐍",
-      "price": 450
+      "price": 300
     },
     "it13": {
       "name": "กำหนดชะตา",
@@ -578,7 +578,7 @@ window.OFFLINE_GAME_CONFIG = {
       "type": "power_down_all",
       "val": 500,
       "icon": "🔥",
-      "price": 700
+      "price": 800
     },
     "it15": {
       "name": "พรพระพรหม",
@@ -590,9 +590,9 @@ window.OFFLINE_GAME_CONFIG = {
     "it16": {
       "name": "ศรอัคนิวาต",
       "type": "power_up",
-      "val": 600,
+      "val": 700,
       "icon": "☄️",
-      "price": 680
+      "price": 500
     },
     "it17": {
       "name": "สลับตำแหน่ง",
@@ -634,7 +634,7 @@ window.OFFLINE_GAME_CONFIG = {
       "type": "power_up",
       "val": 800,
       "icon": "💥",
-      "price": 900
+      "price": 600
     },
     "it23": {
       "name": "ดูดเลือด",
@@ -648,14 +648,14 @@ window.OFFLINE_GAME_CONFIG = {
       "type": "power_up",
       "val": 1000,
       "icon": "🔱",
-      "price": 1150
+      "price": 800
     },
     "it25": {
       "name": "น้ำยาฟื้นฟูเต็มขั้น",
       "type": "max_heal",
       "val": 0,
       "icon": "💖",
-      "price": 1100
+      "price": 800
     },
     "it26": {
       "name": "วิญญาณสำรอง",
@@ -669,7 +669,7 @@ window.OFFLINE_GAME_CONFIG = {
       "type": "heal",
       "val": 1,
       "icon": "💧",
-      "price": 550
+      "price": 1000
     },
     "it28": {
       "name": "ศรวิษณุปาณัม",
@@ -711,7 +711,7 @@ window.OFFLINE_GAME_CONFIG = {
       "type": "double_power",
       "val": 0,
       "icon": "🪄",
-      "price": 2800
+      "price": 2000
     }
   },
   "characters": [

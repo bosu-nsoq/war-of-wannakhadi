@@ -10,7 +10,8 @@ const ALLOWED_API_ACTIONS = {
   startGame: true,
   getGameState: true,
   updateGameState: true,
-  useActiveSkill: true
+  useActiveSkill: true,
+  sendSticker: true
 };
 
 function jsonResponse(obj) {
@@ -575,6 +576,45 @@ function useActiveSkill(roomCode, playerId, targetId) {
   }
 }
 
+function sendSticker(roomCode, playerId, stickerEmoji, stickerLabel) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(8000);
+  try {
+    const ss = getSS();
+    if (!ss) return { success: false, msg: 'ไม่พบฐานข้อมูล' };
+    const sheet = ss.getSheetByName('Rooms');
+    if (!sheet) return { success: false, msg: 'ไม่พบห้อง' };
+
+    const found = findRoomRow(sheet, roomCode);
+    if (!found) return { success: false, msg: 'ไม่พบห้อง ' + roomCode };
+
+    const gameData = JSON.parse(found.rawData);
+    if (gameData.status !== 'Playing') return { success: false, msg: 'เกมไม่ได้กำลังเล่นอยู่' };
+    const pIdx = gameData.players.findIndex(p => p.id === playerId);
+    if (pIdx === -1) return { success: false, msg: 'ไม่พบผู้เล่น' };
+    const p = gameData.players[pIdx];
+
+    if (p.lives > 0) {
+      if ((p.power || 0) < 10) return { success: false, msg: 'พลังเวทย์ไม่พอ (ต้องใช้ 10✨)' };
+      p.power = Math.max(0, (p.power || 0) - 10);
+    } else {
+      p.power = Math.max(0, (p.power || 0) - Math.min(p.power || 0, 10));
+    }
+
+    gameData.lastStickerEvent = {
+      id: Date.now() + Math.floor(Math.random() * 100),
+      pId: p.id,
+      name: p.name,
+      emoji: String(stickerEmoji || '✨'),
+      label: String(stickerLabel || '')
+    };
+    const saved = saveRoomState(sheet, found.rowIndex, roomCode, found.status || 'Playing', gameData);
+    return { success: true, data: saved };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function handleServerPlayerDeath(p, gameData) {
   if (!p || p.lives > 0) return;
   p.status = p.status || [];
@@ -882,18 +922,18 @@ function syncAllUpdatesToSheet() {
   };
 
   const itemBalance = {
-    it01: { val: 150, price: 180 },
-    it03: { price: 250 },
-    it04: { price: 500 },
-    it05: { val: 400, price: 300 },
-    it12: { val: 400, price: 450 },
-    it14: { val: 500, price: 700 },
-    it16: { val: 600, price: 680 },
-    it22: { val: 800, price: 900 },
-    it24: { val: 1000, price: 1150 },
-    it25: { price: 1100 },
-    it27: { price: 550 },
-    it33: { price: 2800 }
+    it01: { val: 100, price: 50 },
+    it03: { price: 100 },
+    it04: { price: 100 },
+    it05: { val: 300, price: 150 },
+    it12: { val: 500, price: 300 },
+    it14: { val: 500, price: 800 },
+    it16: { val: 700, price: 500 },
+    it22: { val: 800, price: 600 },
+    it24: { val: 1000, price: 800 },
+    it25: { price: 800 },
+    it27: { price: 1000 },
+    it33: { price: 2000 }
   };
 
   const sheetC = ss.getSheetByName('Characters') || ss.getSheetByName('Charaters') || ss.getSheetByName('ตัวละคร');
