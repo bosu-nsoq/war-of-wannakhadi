@@ -190,9 +190,9 @@
       .float-anim-text { font-size: 32px; font-weight: bold; white-space: nowrap; line-height: 1.2; padding: 5px; width: max-content; text-shadow: 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 0 6px 12px rgba(0,0,0,0.6); animation: floatUpText 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
       @keyframes floatUpText { 0% { transform: translate(-50%, 0) scale(0.5); opacity: 0; } 15% { transform: translate(-50%, -40px) scale(1.3); opacity: 1; } 85% { transform: translate(-50%, -100px) scale(1); opacity: 1; } 100% { transform: translate(-50%, -130px) scale(1); opacity: 0; } }
 
-      .scene { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; z-index: 10; perspective: 3500px; padding-bottom: 50px; box-sizing: border-box; } 
+      .scene { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; z-index: 10; perspective: 3500px; padding-top: 6px; padding-bottom: 18px; box-sizing: border-box; } 
       #game-container { position: relative; width: 540px; height: 540px; transform: translate(var(--cam-pan-x), var(--cam-pan-y)) scale(calc(var(--board-scale) * var(--cam-focus-scale))) rotateX(55deg) rotateZ(var(--board-rot)); transform-style: preserve-3d; transition: transform 0.36s cubic-bezier(0.25, 0.8, 0.25, 1); transform-origin: center center;}
-      #board-inner, #tokens-container, #bosses-container, #anim-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform-style: preserve-3d; pointer-events: none; }
+      #board-inner, #tokens-container, #bosses-container, #anim-layer { position: absolute; top: 5px; left: 5px; width: 530px; height: 530px; transform-style: preserve-3d; pointer-events: none; }
 
       .center-dragon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) translateZ(30px) rotateZ(var(--inv-rot)) rotateX(-55deg); width: 300px; transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1); pointer-events: none; z-index: 50; animation: floatDragon 5s ease-in-out infinite; will-change: transform; }
       @keyframes floatDragon { 0%, 100% { transform: translate(-50%, -50%) translateZ(30px) rotateZ(var(--inv-rot)) rotateX(-55deg); } 50% { transform: translate(-50%, -50%) translateZ(48px) rotateZ(var(--inv-rot)) rotateX(-55deg); } }
@@ -254,8 +254,11 @@
         0% { transform: scale(0.9) translateY(10px); opacity: 0; }
         100% { transform: scale(1) translateY(0); opacity: 1; }
       }
-      .dice-box { padding: 28px 26px; text-align: center; width: 380px; background: linear-gradient(180deg, #ffffff 0%, #f8f9ff 100%); position: relative; box-sizing: border-box; max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; border-radius: 24px; border: 2.5px solid rgba(255, 202, 40, 0.75); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); animation: modalPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
-      .dice-box h2 { margin-top: 0; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px dashed rgba(2, 136, 209, 0.2); font-size: 22px; }
+      .dice-box { padding: 26px 24px; text-align: center; width: 380px; background: linear-gradient(180deg, #ffffff 0%, #f5f7ff 100%); position: relative; box-sizing: border-box; max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; border-radius: 26px; border: 3px solid rgba(255, 202, 40, 0.88); box-shadow: 0 22px 54px rgba(10, 12, 32, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.9); animation: modalPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1); color: #2b2d42; }
+      .dice-box h2 { margin-top: 0; margin-bottom: 14px; padding: 8px 14px 10px; border-bottom: 2px dashed rgba(2, 136, 209, 0.22); background: rgba(255, 248, 225, 0.65); border-radius: 14px; font-size: 21px; line-height: 1.35; }
+      .dice-box .btn { border-radius: 16px; }
+      .dice-box #quiz-choices .btn { text-align: left; padding: 12px 16px; line-height: 1.4; background: linear-gradient(180deg, #f3fbff 0%, #e1f5fe 100%) !important; border: 2px solid #29b6f6 !important; color: #01579b !important; box-shadow: 0 3px 0 rgba(2, 136, 209, 0.2); }
+      .dice-box #item-confirm-desc, .dice-box #skill-confirm-desc { background: #f3f6ff !important; border: 1.5px solid #c5cae9; border-radius: 14px !important; padding: 12px 14px !important; line-height: 1.55 !important; }
       .dice-number { font-size: 140px; color: #00c853; width: 140px; line-height: 140px; border-radius: 35px; margin: 0 auto; text-shadow: 2px 5px 10px rgba(0,0,0,0.18);}
       /* Epic 3D Dice Stage */
       .dice-stage-box { background: radial-gradient(circle at 50% 42%, #371b78 0%, #1c1242 62%, #0e0924 100%) !important; border: 3px solid #ffd54f !important; box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 36px rgba(255, 213, 79, 0.35) !important; color: #fff; overflow: hidden !important; }
@@ -283,8 +286,8 @@
       .combat-fighter img { width: 76px; height: 76px; border-radius: 50%; object-fit: contain; background: rgba(255,255,255,0.95); box-shadow: 0 5px 12px rgba(0,0,0,0.18); margin-bottom: 8px; }
       .combat-dice-slot { font-size: 50px; color: #e53935; line-height: 50px; height: 50px; margin-top: 10px; display: none;}
 
-      #toast { visibility: hidden; pointer-events: none; min-width: 240px; max-width: 88vw; background: linear-gradient(135deg, #ffd54f, #ffb300); color: #4e342e; text-align: center; border-radius: 16px; padding: 12px 18px; position: fixed; z-index: 6500; top: 72px; left: 50%; transform: translate(-50%, -18px); font-weight: bold; font-size: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.28); transition: 0.35s; border: 2px solid #fff; box-sizing: border-box; line-height: 1.4; }
-      #toast.show { visibility: visible; transform: translate(-50%, 0); }
+      #toast { visibility: hidden; pointer-events: none; min-width: 240px; max-width: 88vw; background: linear-gradient(135deg, #fff8e1 0%, #ffd54f 52%, #ffb300 100%); color: #4a2c11; text-align: center; border-radius: 18px; padding: 11px 20px; position: fixed; z-index: 6500; top: 72px; left: 50%; transform: translate(-50%, -18px); font-weight: bold; font-size: 15.5px; box-shadow: 0 10px 28px rgba(0,0,0,0.34); transition: 0.32s cubic-bezier(0.22, 1, 0.36, 1); border: 2.5px solid rgba(255,255,255,0.95); box-sizing: border-box; line-height: 1.45; opacity: 0; }
+      #toast.show { visibility: visible; transform: translate(-50%, 0); opacity: 1; }
       #status-board { background: #fff9c4; color: #f57f17; padding: 10px 14px; border-radius: 12px; margin-bottom: 15px; font-weight: bold; border: 1.5px dashed #f57f17; font-size: 14px; }
 
       .log-entry { margin: 4px 0; font-size: 13px; border-bottom: 1px dashed #e0e0e0; padding-bottom: 4px; text-align: left;}
@@ -296,7 +299,7 @@
       @keyframes giantPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 
       /* Turn Announcer */
-      #turn-announcer { position: fixed; top: 42%; left: 50%; transform: translate(-50%, -50%) scale(0); background: rgba(18, 20, 40, 0.94); color: white; padding: 20px 44px; border-radius: 24px; font-size: 34px; font-weight: bold; border: 4px solid #ffca28; z-index: 5000; text-shadow: 0 4px 10px rgba(0,0,0,0.5); pointer-events: none; transition: 0.3s; text-align: center; max-width: 86vw; box-sizing: border-box; box-shadow: 0 0 32px rgba(255,202,40,0.7); }
+      #turn-announcer { position: fixed; top: 44%; left: 50%; transform: translate(-50%, -50%) scale(0); background: linear-gradient(135deg, rgba(20, 24, 52, 0.96), rgba(44, 34, 82, 0.96)); color: #fffdf7; padding: 18px 40px; border-radius: 26px; font-size: 32px; font-weight: bold; border: 3.5px solid #ffd54f; z-index: 5000; text-shadow: 0 3px 10px rgba(0,0,0,0.55); pointer-events: none; transition: 0.3s; text-align: center; max-width: 86vw; box-sizing: border-box; box-shadow: 0 14px 38px rgba(0,0,0,0.55), 0 0 28px rgba(255,213,79,0.58); line-height: 1.3; }
       .announce-anim { transform: translate(-50%, -50%) scale(1) !important; animation: pulseAnnounce 0.6s infinite alternate; }
       @keyframes pulseAnnounce { from { transform: translate(-50%, -50%) scale(1); } to { transform: translate(-50%, -50%) scale(1.05); } }
 
@@ -428,7 +431,7 @@
         
         .active-skill-btn { font-size: 13px; padding: 6px 12px; margin-top: 3px; width: auto; min-width: 150px; }
         
-        .scene { top: calc(env(safe-area-inset-top, 0px) + 166px); bottom: calc(env(safe-area-inset-bottom, 0px) + 126px); height: auto !important; align-items: center !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+        .scene { top: calc(env(safe-area-inset-top, 0px) + 152px); bottom: calc(env(safe-area-inset-bottom, 0px) + 114px); height: auto !important; align-items: center !important; padding-top: 0 !important; padding-bottom: 0 !important; }
         
         #game-container { 
             position: absolute !important;
@@ -547,8 +550,8 @@
       /* ส่วนที่ 3: บังคับตั้งค่าเฉพาะตอนถือมือถือแนวตั้ง (Portrait) */
       /* ========================================================= */
       @media (max-width: 1080px) and (orientation: portrait) {
-        :root { --board-scale: 0.54; } 
-        .scene { top: calc(env(safe-area-inset-top, 0px) + 174px); bottom: calc(env(safe-area-inset-bottom, 0px) + 130px); padding-top: 0; }
+        :root { --board-scale: 0.56; } 
+        .scene { top: calc(env(safe-area-inset-top, 0px) + 156px); bottom: calc(env(safe-area-inset-bottom, 0px) + 118px); padding-top: 0; }
         .splash-subtitle { font-size: 20px; }
       }
     </style>
@@ -1955,11 +1958,12 @@
           return;
         }
 
-        document.getElementById('center-turn-display').innerText = `รอบ ${gameData.round || 1} • ตาของ: ${turnP.name}`;
+        const displayTurnName = turnP.isBot ? `🤖 ${String(turnP.name || '').replace(/^(?:🤖\s*)+/g, '').trim()}` : turnP.name;
+        document.getElementById('center-turn-display').innerText = `รอบ ${gameData.round || 1} • ตาของ: ${displayTurnName}`;
 
         if (activeTurnId !== gameData.turn && !isMyTurnProcessing) {
           activeTurnId = gameData.turn;
-          if (turnP.isBot) showToast(`🤖 ตาของ ${turnP.name}`);
+          if (turnP.isBot) showToast(`ตาของ ${displayTurnName}`);
           else announceTurn(gameData.turn);
         }
 
@@ -2156,7 +2160,8 @@
           let glowClass = `glow-${p.id % 4}`; 
           const card = document.createElement('div');
           card.className = `corner-card glass pos-${idx} ${isTurn} ${glowClass}`;
-          card.innerHTML = `<img id="card-avatar-${p.id}" src=""><br><b>${crownBadge}${shieldBadge}${evadeBadge}${immuneBadge}${reflectBadge}${silenceBadge} ${p.name}</b><br>${hearts}<br><span style="color:#0288d1; font-weight:bold;">✨ ${p.power}</span>${itemsHtml}${actSkillHtml}`;
+          const cardPlayerName = p.isBot ? formatBotDisplayName(p.name) : p.name;
+          card.innerHTML = `<img id="card-avatar-${p.id}" src=""><br><b>${crownBadge}${shieldBadge}${evadeBadge}${immuneBadge}${reflectBadge}${silenceBadge} ${cardPlayerName}</b><br>${hearts}<br><span style="color:#0288d1; font-weight:bold;">✨ ${p.power}</span>${itemsHtml}${actSkillHtml}`;
           ui.appendChild(card);
           applyClothSkinToElement(document.getElementById(`card-avatar-${p.id}`), p.icon, p.skinFilter);
         });
@@ -3271,6 +3276,278 @@
         gameData.turn = nextTurn;
       }
 
+      function formatBotDisplayName(name) {
+        return '🤖 ' + String(name || '').replace(/^(?:🤖\s*)+/g, '').trim();
+      }
+
+      async function useBotActiveSkill(bot) {
+        if (!bot || bot.lives <= 0 || bot.silenced > 0) return false;
+        if (!bot.skill_name || bot.skill_name === '-' || bot.skill_name === 'none' || bot.skill_name === '') return false;
+        if ((bot.currentCooldown || 0) > 0 || bot.power < (bot.activeCost || 0)) return false;
+
+        const eff = String(bot.effect_type || (bot.skill_name === 'ควบม้าสีหมอก' ? 'move_boost' : '')).toLowerCase();
+        if (!eff) return false;
+
+        bot.status = bot.status || [];
+        const skillVal = bot.activeSkillVal > 0 ? bot.activeSkillVal : 1;
+        const enemies = gameData.players
+          .filter(p => p.id !== bot.id && p.lives > 0 && !(p.status && p.status.includes('invisible')))
+          .sort((a, b) => b.power - a.power);
+        const vulnEnemies = enemies.filter(p => !p.immune && p.skillType !== 'item_immunity');
+        const targetedEffects = ['stun', 'damage_pierce', 'damage_stun', 'crit_execute', 'burn_area', 'steal_money', 'break_buff', 'damage_water', 'pull_target', 'reduce_dice', 'steal_buff', 'swap_pos', 'poison_blind', 'discard_item', 'damage', 'attack', 'ลดชีวิต', 'power_down_single', 'half_op_power', 'vampire', 'silence', 'skip_turn'];
+
+        let target = null;
+        if (targetedEffects.includes(eff)) {
+          if (eff === 'steal_buff' || eff === 'break_buff') {
+            target = (eff === 'break_buff' ? enemies : vulnEnemies).find(p => p.shield || p.evade || p.immune || p.reflect) || null;
+          } else if (eff === 'discard_item') {
+            target = vulnEnemies.find(p => p.items && p.items.length > 0) || null;
+          } else if (eff === 'steal_money') {
+            target = vulnEnemies.find(p => p.power > 0) || null;
+          } else if (eff === 'pull_target' || eff === 'swap_pos') {
+            target = vulnEnemies.find(p => p.pos !== bot.pos) || null;
+          } else if (eff === 'damage_pierce' || eff === 'crit_execute') {
+            target = vulnEnemies[0] || enemies[0] || null;
+          } else {
+            target = vulnEnemies[0] || null;
+          }
+          if (!target) return false;
+        } else if (['cleanse_heal', 'heal_aoe'].includes(eff)) {
+          const isDebuffed = bot.status.includes('burn') || bot.status.includes('poison');
+          if (bot.lives >= bot.maxLives && !(eff === 'cleanse_heal' && isDebuffed)) return false;
+        } else if (eff === 'shield_hp' && bot.shield) {
+          return false;
+        } else if (['evade', 'invis', 'cancel_combat'].includes(eff) && bot.evade) {
+          return false;
+        } else if (eff === 'immune' && bot.immune) {
+          return false;
+        } else if (eff === 'reflect' && bot.reflect) {
+          return false;
+        } else if (eff === 'revive' && bot.status.includes('auto_revive')) {
+          return false;
+        } else if (eff === 'summon_tank' && bot.status.includes('tank')) {
+          return false;
+        } else if (eff === 'shuffle_item' && !enemies.some(p => (p.items ? p.items.length : 0) > (bot.items ? bot.items.length : 0))) {
+          return false;
+        }
+
+        if (Math.random() > 0.78) return false;
+
+        bot.power = Math.max(0, bot.power - (bot.activeCost || 0));
+        bot.currentCooldown = bot.activeCooldown || 0;
+        const botDisp = formatBotDisplayName(bot.name);
+        const targetLabel = target ? ` ใส่ ${target.isBot ? formatBotDisplayName(target.name) : target.name}` : '';
+        const bcast = { id: Date.now(), pId: bot.id, title: `⚡ ${botDisp} ใช้สกิล${targetLabel}!`, desc: bot.skill_name, img: '✨' };
+        gameData.broadcast = bcast;
+        lastBroadcastId = bcast.id;
+        addGameLog(`⚡ <b>${botDisp}</b> ใช้สกิล ${bot.skill_name}${targetLabel}`);
+        showToast(`⚡ ${botDisp} ใช้สกิล ${bot.skill_name}!`);
+
+        if (eff === 'stun') {
+          target.skipTurns = (target.skipTurns || 0) + 1;
+          showFloatingAnim('🛑', '#e53935', target.pos);
+        } else if (eff === 'damage_pierce') {
+          target.lives = Math.max(0, target.lives - skillVal);
+          showFloatingAnim(`-${skillVal}❤️`, '#e53935', target.pos);
+        } else if (eff === 'damage_stun') {
+          applyClientDamage(target, skillVal, bot);
+          target.skipTurns = (target.skipTurns || 0) + 1;
+        } else if (eff === 'crit_execute') {
+          if (target.lives <= 1) { target.lives = 0; showFloatingAnim('💥💀', '#e53935', target.pos); }
+          else applyClientDamage(target, 2, bot);
+        } else if (eff === 'burn_area') {
+          target.status = target.status || [];
+          target.status.push('burn');
+          showFloatingAnim('🔥', '#ff7043', target.pos);
+        } else if (eff === 'poison_blind') {
+          target.status = target.status || [];
+          target.status.push('poison');
+          showFloatingAnim('☠️', '#ab47bc', target.pos);
+        } else if (eff === 'damage_water' || ['damage', 'attack', 'ลดชีวิต'].includes(eff)) {
+          applyClientDamage(target, (eff === 'damage_water' && skillVal > 3) ? 1 : skillVal, bot);
+        } else if (eff === 'vampire') {
+          if (applyClientDamage(target, 1, bot)) {
+            bot.lives = Math.min(bot.maxLives, bot.lives + 1);
+            showFloatingAnim('❤️', '#ff1744', bot.pos);
+          }
+        } else if (eff === 'steal_money') {
+          const stealAmt = bot.activeSkillVal > 0 ? bot.activeSkillVal : 200;
+          const stolen = Math.min(target.power, stealAmt);
+          target.power -= stolen; bot.power += stolen;
+          showFloatingAnim(`+${stolen}✨`, '#00e676', bot.pos);
+        } else if (eff === 'power_down_single') {
+          const val = bot.activeSkillVal > 0 ? bot.activeSkillVal : 500;
+          target.power = Math.max(0, target.power - val);
+          showFloatingAnim(`-${val}✨`, '#e53935', target.pos);
+        } else if (eff === 'half_op_power') {
+          target.power = Math.floor(target.power / 2);
+          showFloatingAnim('/2✨', '#e53935', target.pos);
+        } else if (eff === 'break_buff') {
+          target.shield = false; target.evade = false; target.immune = false; target.reflect = false;
+          target.status = (target.status || []).filter(s => ['burn', 'poison', 'reduce_dice'].includes(s));
+          showFloatingAnim('💔🛡️', '#ff9800', target.pos);
+        } else if (eff === 'steal_buff') {
+          if (target.shield) { target.shield = false; bot.shield = true; }
+          if (target.evade) { target.evade = false; bot.evade = true; }
+          if (target.immune) { target.immune = false; bot.immune = true; }
+          if (target.reflect) { target.reflect = false; bot.reflect = true; }
+          showFloatingAnim('✨🔄', '#ffd54f', bot.pos);
+        } else if (eff === 'reduce_dice') {
+          target.status = target.status || []; target.status.push('reduce_dice');
+          showFloatingAnim('🎲-2', '#ff7043', target.pos);
+        } else if (eff === 'discard_item' && target.items && target.items.length > 0) {
+          target.items.splice(Math.floor(Math.random() * target.items.length), 1);
+          showFloatingAnim('🔥🎒', '#e53935', target.pos);
+        } else if (eff === 'silence') {
+          target.silenced = (target.silenced || 0) + 1;
+          showFloatingAnim('🤐', '#9e9e9e', target.pos);
+        } else if (eff === 'skip_turn') {
+          target.skipTurns = (target.skipTurns || 0) + 1;
+          showFloatingAnim('🛑', '#e53935', target.pos);
+        } else if (eff === 'pull_target') {
+          target.pos = bot.pos;
+          await animateStep(target.id, target.pos);
+        } else if (eff === 'swap_pos') {
+          const tmpPos = bot.pos; bot.pos = target.pos; target.pos = tmpPos;
+          await animateStep(bot.id, bot.pos);
+          await animateStep(target.id, target.pos);
+        } else if (eff === 'evade') { bot.evade = true; }
+        else if (eff === 'immune') { bot.immune = true; }
+        else if (eff === 'shield_hp') { bot.shield = true; }
+        else if (eff === 'reflect') { bot.reflect = true; }
+        else if (eff === 'revive') { if (!bot.status.includes('auto_revive')) bot.status.push('auto_revive'); }
+        else if (eff === 'summon_tank') { bot.status.push('tank'); }
+        else if (eff === 'invis') { bot.evade = true; if (!bot.status.includes('invisible')) bot.status.push('invisible'); }
+        else if (eff === 'cancel_combat') { bot.evade = true; if (!bot.status.includes('peace')) bot.status.push('peace'); }
+        else if (eff === 'heal_aoe') {
+          gameData.players.forEach(p => { if (p.lives > 0) p.lives = Math.min(p.maxLives, p.lives + skillVal); });
+        } else if (eff === 'cleanse_heal') {
+          bot.status = bot.status.filter(s => ['auto_revive', 'tank', 'invisible', 'move_boost'].includes(s));
+          bot.skipTurns = 0; bot.silenced = 0;
+          bot.lives = Math.min(bot.maxLives, bot.lives + skillVal);
+        } else if (eff === 'buff_stats') {
+          const val = bot.activeSkillVal > 0 ? bot.activeSkillVal : 300;
+          bot.power += val; showFloatingAnim(`+${val}✨`, '#00e676', bot.pos);
+        } else if (eff === 'peek_event') {
+          const val = bot.activeSkillVal > 0 ? bot.activeSkillVal : 400;
+          bot.shield = true; bot.power += val; showFloatingAnim(`+${val}✨🛡️`, '#00e676', bot.pos);
+        } else if (eff === 'reveal_map') {
+          const val = bot.activeSkillVal > 0 ? bot.activeSkillVal : 500;
+          bot.evade = true; bot.power += val; showFloatingAnim(`+${val}✨🥷`, '#00e676', bot.pos);
+        } else if (eff === 'move_boost') {
+          bot.status.push('move_boost'); showFloatingAnim('🐎💨', '#ffea00', bot.pos);
+        } else if (eff === 'warp_check') {
+          bot.pos = (skillVal > 1 && skillVal <= totalCells) ? skillVal : ((bot.pos - 1 + 5) % totalCells) + 1;
+          await animateStep(bot.id, bot.pos);
+        } else if (eff === 'shuffle_item') {
+          const pool = [];
+          gameData.players.forEach(p => { if (p.items) pool.push(...p.items); p.items = []; });
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+          }
+          pool.forEach((it, i) => { gameData.players[i % gameData.players.length].items.push(it); });
+        }
+
+        if (target && target.lives <= 0) {
+          target.status = target.status || [];
+          const revIdx = target.items ? target.items.findIndex(k => itemsConfig[k] && itemsConfig[k].type === 'revive') : -1;
+          if (target.status.includes('auto_revive')) {
+            target.status = target.status.filter(s => s !== 'auto_revive');
+            target.lives = 1;
+            showFloatingAnim('💖✨ ฟื้นคืนชีพ!', '#00e676', target.pos);
+          } else if (revIdx !== -1) {
+            target.items.splice(revIdx, 1);
+            target.lives = 1;
+            showFloatingAnim('💖 ฟื้นคืนชีพ!', '#00e676', target.pos);
+          }
+        }
+
+        spawnBoardEffect(target ? target.pos : bot.pos, '#d500f9', '⚡');
+        await playBroadcastCutscene(bcast);
+        updateUI();
+        await delay(320);
+        return true;
+      }
+
+      async function useBotSmartItem(bot) {
+        if (!bot || bot.lives <= 0 || !bot.items || bot.items.length === 0 || bot.silenced > 0) return false;
+        const enemies = gameData.players
+          .filter(p => p.id !== bot.id && p.lives > 0 && !(p.status && p.status.includes('invisible')) && !p.immune && p.skillType !== 'item_immunity')
+          .sort((a, b) => b.power - a.power);
+        const topEnemy = enemies[0] || null;
+        const offensiveTypes = ['attack', 'damage', 'ลดชีวิต', 'vampire', 'power_down_single', 'half_op_power', 'silence', 'skip_turn', 'steal_item', 'destroy_item', 'swap_power'];
+
+        let bestIdx = -1;
+        let bestScore = 0;
+        bot.items.forEach((k, idx) => {
+          const itm = itemsConfig[k];
+          if (!itm || itm.type === 'revive') return;
+          let sc = 0;
+          if (bot.lives < bot.maxLives && ['heal', 'max_heal'].includes(itm.type)) sc = 100;
+          else if (!bot.shield && (itm.type === 'shield' || itm.type === 'shield_all')) sc = 85;
+          else if (!bot.immune && itm.type === 'immune_1_turn') sc = 80;
+          else if (!bot.evade && itm.type === 'evade') sc = 65;
+          else if (!bot.reflect && itm.type === 'reflect') sc = 65;
+          else if (['double_dice', 'double_power', 'x3_power', 'temp_double_power', 'power_up', 'power', 'random_buff', 'move'].includes(itm.type)) sc = 72;
+          else if (itm.type === 'power_down_all' && enemies.length > 0) sc = 70;
+          else if (topEnemy && offensiveTypes.includes(itm.type)) {
+            if (itm.type === 'swap_power' && topEnemy.power <= bot.power + 200) sc = 0;
+            else if ((itm.type === 'steal_item' || itm.type === 'destroy_item') && !enemies.some(p => p.items && p.items.length > 0)) sc = 0;
+            else sc = 76;
+          }
+          if (sc > bestScore) { bestScore = sc; bestIdx = idx; }
+        });
+
+        if (bestIdx === -1 || Math.random() > 0.78) return false;
+
+        const k = bot.items.splice(bestIdx, 1)[0];
+        const itm = itemsConfig[k];
+        bot.itemsUsed = (bot.itemsUsed || 0) + 1;
+        const botDisp = formatBotDisplayName(bot.name);
+        let targetOp = null;
+        if (offensiveTypes.includes(itm.type)) {
+          if (itm.type === 'steal_item' || itm.type === 'destroy_item') {
+            targetOp = enemies.find(p => p.items && p.items.length > 0) || topEnemy;
+          } else {
+            targetOp = topEnemy;
+          }
+        }
+        const targetLabel = targetOp ? ` ใส่ ${targetOp.isBot ? formatBotDisplayName(targetOp.name) : targetOp.name}` : '';
+        addGameLog(`🪄 <b>${botDisp}</b> ใช้ไอเท็ม ${itm.name}${targetLabel}`);
+        showToast(`🪄 ${botDisp} ใช้ไอเท็ม ${itm.name}!`);
+
+        if (itm.type === 'double_dice') {
+          bot.doubleDice = true;
+          showFloatingAnim('🎲x2', '#ffea00', bot.pos);
+        } else if (itm.type === 'evade') {
+          bot.evade = true;
+          showFloatingAnim('🥷', '#9e9e9e', bot.pos);
+        } else if (itm.type === 'move') {
+          const mv = itm.val || 1;
+          for (let s = 0; s < mv; s++) {
+            bot.pos++;
+            if (bot.pos > totalCells) { bot.pos = 1; bot.power += 500; showFloatingAnim('+500✨', '#ffea00', bot.pos); }
+            await animateStep(bot.id, bot.pos);
+          }
+        } else if (itm.type === 'steal_item' && targetOp && targetOp.items && targetOp.items.length > 0) {
+          const stolen = targetOp.items.splice(Math.floor(Math.random() * targetOp.items.length), 1)[0];
+          const maxCap = bot.skillType === 'extra_item_slot' ? 4 : 3;
+          if (bot.items.length < maxCap) bot.items.push(stolen);
+          showFloatingAnim('🎒-', '#e53935', targetOp.pos);
+        } else if (itm.type === 'skip_turn' && targetOp) {
+          targetOp.skipTurns = (targetOp.skipTurns || 0) + 1;
+          showFloatingAnim('🛑', '#e53935', targetOp.pos);
+        } else {
+          await applyCombatItemEffect(bot, targetOp, itm, null);
+        }
+
+        spawnBoardEffect(targetOp ? targetOp.pos : bot.pos, targetOp ? '#ff5252' : '#26a69a', itm.icon);
+        updateUI();
+        await delay(350);
+        return true;
+      }
+
       async function runBotTurn(bot) {
         if (!bot || bot.lives <= 0 || isMyTurnProcessing) return;
         isMyTurnProcessing = true;
@@ -3280,6 +3557,7 @@
 
         try {
           await delay(250);
+          const botDisp = formatBotDisplayName(bot.name);
           if (!bot.buffsInitialized) {
             bot.buffsInitialized = true;
             if (bot.skillType === 'start_shield') bot.shield = true;
@@ -3288,52 +3566,37 @@
 
           if (bot.skipTurns > 0) {
             bot.skipTurns--;
-            addGameLog(`🛑 <b>${bot.name}</b> โดนพักเทิร์น!`);
+            addGameLog(`🛑 <b>${botDisp}</b> โดนพักเทิร์น!`);
             await delay(450);
           } else {
-            // Bot smart item use (heal / shield / power_up)
-            if (bot.items && bot.items.length > 0 && !(bot.silenced > 0)) {
-              let useIdx = bot.items.findIndex(k => itemsConfig[k] && (
-                (bot.lives < bot.maxLives && ['heal', 'max_heal'].includes(itemsConfig[k].type)) ||
-                (!bot.shield && itemsConfig[k].type === 'shield') ||
-                ['power_up', 'power'].includes(itemsConfig[k].type)
-              ));
-              if (useIdx !== -1 && Math.random() < 0.65) {
-                const k = bot.items.splice(useIdx, 1)[0];
-                const itm = itemsConfig[k];
-                bot.itemsUsed = (bot.itemsUsed || 0) + 1;
-                if (['power_up', 'power'].includes(itm.type)) bot.power += (itm.val || 500);
-                else if (itm.type === 'shield') bot.shield = true;
-                else if (itm.type === 'heal') bot.lives = Math.min(bot.maxLives, bot.lives + (itm.val || 1));
-                else if (itm.type === 'max_heal') bot.lives = bot.maxLives;
-                addGameLog(`🤖 <b>${bot.name}</b> ใช้ไอเท็ม ${itm.name}`);
-                updateUI();
-                await delay(350);
+            await useBotActiveSkill(bot);
+            if (!checkWinCondition() && bot.lives > 0) {
+              await useBotSmartItem(bot);
+            }
+
+            if (!checkWinCondition() && bot.lives > 0) {
+              bot.status = bot.status || [];
+              let bonus = bot.skillType === 'roll_bonus' ? (bot.skillVal || 1) : 0;
+              if (bot.status.includes('move_boost')) {
+                bonus += (bot.activeSkillVal > 0 ? bot.activeSkillVal : 3);
+                bot.status = bot.status.filter(s => s !== 'move_boost');
               }
-            }
+              let penalty = 0;
+              if (bot.status.includes('reduce_dice')) {
+                penalty = 2;
+                bot.status = bot.status.filter(s => s !== 'reduce_dice');
+              }
 
-            bot.status = bot.status || [];
-            let bonus = bot.skillType === 'roll_bonus' ? (bot.skillVal || 1) : 0;
-            if (bot.status.includes('move_boost')) {
-              bonus += (bot.activeSkillVal > 0 ? bot.activeSkillVal : 3);
-              bot.status = bot.status.filter(s => s !== 'move_boost');
-            }
-            let penalty = 0;
-            if (bot.status.includes('reduce_dice')) {
-              penalty = 2;
-              bot.status = bot.status.filter(s => s !== 'reduce_dice');
-            }
+              const r1 = Math.floor(Math.random() * 6) + 1;
+              const r2 = (bot.skillType === 'dice_master' || bot.doubleDice) ? Math.floor(Math.random() * 6) + 1 : 0;
+              bot.doubleDice = false;
+              if (r1 === 6) { bot.power += 100; showFloatingAnim('+100✨', '#00e676', bot.pos); }
+              else if (r1 === 1 && r2 === 0) { bot.power = Math.max(0, bot.power - 50); showFloatingAnim('-50✨', '#e53935', bot.pos); }
 
-            const r1 = Math.floor(Math.random() * 6) + 1;
-            const r2 = (bot.skillType === 'dice_master' || bot.doubleDice) ? Math.floor(Math.random() * 6) + 1 : 0;
-            bot.doubleDice = false;
-            if (r1 === 6) { bot.power += 100; showFloatingAnim('+100✨', '#00e676', bot.pos); }
-            else if (r1 === 1 && r2 === 0) { bot.power = Math.max(0, bot.power - 50); showFloatingAnim('-50✨', '#e53935', bot.pos); }
-
-            const steps = Math.max(1, r1 + r2 + bonus - penalty);
-            showToast(`🤖 ${bot.name} ทอยได้ ${steps} แต้ม!`);
-            addGameLog(`🎲 <b>${bot.name}</b> ทอยได้ ${steps} แต้ม`);
-            await delay(420);
+              const steps = Math.max(1, r1 + r2 + bonus - penalty);
+              showToast(`${botDisp} ทอยได้ ${steps} แต้ม!`);
+              addGameLog(`🎲 <b>${botDisp}</b> ทอยได้ ${steps} แต้ม`);
+              await delay(420);
 
             for (let s = 0; s < steps; s++) {
               bot.pos++;
@@ -3363,11 +3626,11 @@
                   bot.power += rScore;
                   if (bot.skillType === 'quiz_master') grantRandomItemToPlayer(bot);
                   showFloatingAnim(`+${rScore}✨`, '#00e676', bot.pos);
-                  addGameLog(`📜 <b>${bot.name}</b> ตอบคำถามถูก +${rScore}✨`);
+                  addGameLog(`📜 <b>${botDisp}</b> ตอบคำถามถูก +${rScore}✨`);
                 } else {
                   bot.power = Math.max(0, bot.power - 200);
                   showFloatingAnim('-200✨', '#e53935', bot.pos);
-                  addGameLog(`📜 <b>${bot.name}</b> ตอบคำถามผิด -200✨`);
+                  addGameLog(`📜 <b>${botDisp}</b> ตอบคำถามผิด -200✨`);
                 }
               } else if (cellEvents[bot.pos]) {
                 const evt = cellEvents[bot.pos];
@@ -3391,7 +3654,7 @@
                     if (bot.skillType === 'discount_shop') pr = Math.floor(pr * 0.8);
                     bot.power -= pr;
                     bot.items.push(pick);
-                    addGameLog(`⛩️ <b>${bot.name}</b> ซื้อ ${itemsConfig[pick].name}`);
+                    addGameLog(`⛩️ <b>${botDisp}</b> ซื้อ ${itemsConfig[pick].name}`);
                   }
                 }
                 if (evt.bossPower > 0 && bot.lives > 0) {
@@ -3412,11 +3675,11 @@
                       if (!gameData.bossNerfs) gameData.bossNerfs = {};
                       gameData.bossNerfs[bot.pos] = 0;
                       grantRandomItemToPlayer(bot);
-                      addGameLog(`👹 <b>${bot.name}</b> ปราบบอส ${evt.bossName} สำเร็จ!`);
+                      addGameLog(`👹 <b>${botDisp}</b> ปราบบอส ${evt.bossName} สำเร็จ!`);
                     } else {
                       applyClientDamage(bot, 1);
                       if (bot.skillType === 'combat_bonus') bot.power += (bot.skillVal || 200);
-                      addGameLog(`👹 <b>${bot.name}</b> แพ้บอส ${evt.bossName}!`);
+                      addGameLog(`👹 <b>${botDisp}</b> แพ้บอส ${evt.bossName}!`);
                     }
                   }
                 }
@@ -3431,23 +3694,25 @@
                   if (bot.skillType === 'combat_power') bot.power += (bot.skillVal || 100);
                   if (op.skillType === 'combat_power') op.power += (op.skillVal || 100);
                   await playPvPCutscene(bot.icon, op.icon, bot.skinFilter, op.skinFilter);
+                  const opDisp = op.isBot ? formatBotDisplayName(op.name) : op.name;
                   if (bot.power > op.power) {
                     const st = Math.min(op.power, Math.min(350, Math.max(100, Math.floor(op.power * 0.10))));
                     if (applyClientDamage(op, 1, bot)) {
                       op.power = Math.max(0, op.power - st);
                       bot.power += st;
-                      addGameLog(`⚔️ <b>${bot.name}</b> ชนะ PvP เหนือ <b>${op.name}</b>!`);
+                      addGameLog(`⚔️ <b>${botDisp}</b> ชนะ PvP เหนือ <b>${opDisp}</b>!`);
                     }
                   } else if (bot.power < op.power) {
                     const st = Math.min(bot.power, Math.min(350, Math.max(100, Math.floor(bot.power * 0.10))));
                     if (applyClientDamage(bot, 1, op)) {
                       bot.power = Math.max(0, bot.power - st);
                       op.power += st;
-                      addGameLog(`💥 <b>${bot.name}</b> แพ้ PvP ให้ <b>${op.name}</b>!`);
+                      addGameLog(`💥 <b>${botDisp}</b> แพ้ PvP ให้ <b>${opDisp}</b>!`);
                     }
                   }
                 }
               }
+            }
             }
           }
 
