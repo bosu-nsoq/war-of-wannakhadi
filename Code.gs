@@ -405,7 +405,7 @@ function addBot(roomCode) {
     if (availableChars.length === 0) return { success: false, msg: 'ไม่มีตัวละครเหลือสำหรับบอท' };
 
     const botChar = availableChars[Math.floor(Math.random() * availableChars.length)];
-    const botSkins = ['', 'hue-rotate(195deg) saturate(1.3)', 'hue-rotate(320deg) saturate(1.35)', 'hue-rotate(105deg) saturate(1.25)', 'hue-rotate(38deg) saturate(1.45)'];
+    const botSkins = ['', 'skin:h352,s1.12,l2', 'skin:h208,s1.10,l2', 'skin:h146,s1.05,l1', 'skin:h43,s1.16,l5', 'skin:h334,s1.02,l6', 'skin:h278,s1.10,l2'];
     botChar.skinFilter = botSkins[Math.floor(Math.random() * botSkins.length)];
 
     const newId = gameData.players.length;

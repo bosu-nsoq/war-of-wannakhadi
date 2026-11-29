@@ -1,4 +1,4 @@
-const CACHE_NAME = 'war-of-wannakhadi-v17';
+const CACHE_NAME = 'war-of-wannakhadi-v18';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,12 @@ const STATIC_ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(STATIC_ASSETS))
+      .catch(() => {})
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', (event) => {
