@@ -46,7 +46,7 @@
       #game-screen { display: none; width: 100%; height: 100vh; height: 100dvh; position: relative; overflow: hidden; }
       #corner-ui { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 200; }
       .corner-card { position: absolute; width: 230px; text-align: center; padding: 14px 12px; border-radius: 18px; transition: 0.3s; pointer-events: auto; }
-      .pos-0 { top: 20px; right: 20px; } .pos-1 { bottom: 20px; right: 20px; } .pos-2 { bottom: 20px; left: 20px; } .pos-3 { top: 120px; left: 20px; }
+      .pos-0 { top: 20px; right: 20px; } .pos-1 { bottom: 20px; right: 20px; } .pos-2 { bottom: 20px; left: 20px; } .pos-3 { top: 20px; left: 20px; }
       
       .glow-0 { border: 3px solid #00b0ff; } .glow-1 { border: 3px solid #00e676; } .glow-2 { border: 3px solid #ffea00; } .glow-3 { border: 3px solid #d500f9; }
       .corner-card img { width: 55px; height: 55px; border-radius: 50%; object-fit: contain; background: rgba(255,255,255,0.7); }
@@ -81,14 +81,17 @@
       
       #center-turn-display { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); font-size: 22px; font-weight: bold; padding: 10px 32px; border-bottom: 4px solid #ffca28; z-index: 300; background: rgba(255,255,255,0.96); white-space: nowrap; }
       
-      /* --- แถบตั้งค่า เปิด-ปิดเสียง และเต็มจอ (ใช้ได้ทั้ง Desktop & มือถือ) --- */
-      #settings-menu { position: fixed; top: 16px; left: 16px; z-index: 6000; pointer-events: auto; display: flex; align-items: center; gap: 8px; }
-      .gear-btn { font-size: 20px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.94); border: 2px solid #0288d1; color: #0288d1; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: transform 0.25s, background 0.2s; display: flex; justify-content: center; align-items: center; padding: 0; }
-      .gear-btn:hover { background: #0288d1; color: white; }
+      /* --- ปุ่มตั้งค่าลอยและเคลื่อนย้ายได้ (ใช้ได้ทั้ง Desktop & มือถือ) --- */
+      #settings-menu { position: fixed; top: 18px; left: 266px; z-index: 6000; pointer-events: auto; display: flex; align-items: center; gap: 8px; user-select: none; -webkit-user-select: none; }
+      .gear-btn { font-size: 20px; width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, 0.96); border: 2.5px solid #0288d1; color: #0288d1; cursor: grab; box-shadow: 0 6px 18px rgba(0,0,0,0.28); transition: transform 0.2s, background 0.2s; display: flex; justify-content: center; align-items: center; padding: 0; touch-action: none; }
+      .gear-btn:hover { background: #0288d1; color: white; transform: scale(1.06); }
+      .gear-btn.dragging { cursor: grabbing; transform: scale(1.1); box-shadow: 0 10px 26px rgba(2,136,209,0.45); }
       .top-pill-btn { height: 40px; padding: 0 14px; border-radius: 22px; border: 2px solid rgba(255,255,255,0.9); background: rgba(255,255,255,0.94); color: #1a237e; font-family: 'Mali', sans-serif; font-size: 14px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.18); display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: 0.2s; white-space: nowrap; }
       .top-pill-btn:hover { transform: translateY(-1px); background: #fff; }
       .top-pill-btn:active { transform: scale(0.96); }
       #settings-panel { display: none; position: absolute; top: 54px; left: 0; background: rgba(255,255,255,0.98); padding: 14px; border-radius: 18px; border: 2px solid #0288d1; box-shadow: 0 12px 28px rgba(0,0,0,0.28); flex-direction: column; gap: 10px; width: max-content; z-index: 6100; }
+      #settings-menu.open-right #settings-panel { left: auto; right: 0; }
+      #settings-menu.open-up #settings-panel { top: auto; bottom: 54px; }
       .settings-row { display: flex; gap: 6px; justify-content: center; }
       .settings-btn { padding: 8px 12px; font-size: 14px; border-radius: 10px; border: 1.5px solid #cfd8dc; background: #fff; cursor: pointer; font-family: 'Mali', sans-serif; font-weight: bold; transition: 0.2s; color: #333; }
       .settings-btn:hover { background: #e1f5fe; border-color: #0288d1; }
@@ -143,21 +146,44 @@
       #pvp-cutscene.pvp-active .fighter-cut-l { animation: slideL 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
       #pvp-cutscene.pvp-active .fighter-cut-r { animation: slideR 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
       
-      .cutscene-aura { position: absolute; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 213, 79, 0.45) 0%, rgba(255, 167, 38, 0.14) 48%, rgba(255, 255, 255, 0) 74%); animation: auraBurst 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; pointer-events: none; z-index: 1; }
-      .action-box { position: relative; z-index: 2; background: linear-gradient(180deg, #ffffff 0%, #fffdf5 100%); padding: 34px 30px; border-radius: 26px; text-align: center; border: 4.5px solid #ffca28; animation: popVS 0.42s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42); width: 82%; max-width: 460px; overflow: visible; }
-      .action-box.theme-item { border-color: #26a69a; background: linear-gradient(180deg, #ffffff 0%, #e0f2f1 100%); }
-      .action-box.theme-skill { border-color: #ab47bc; background: linear-gradient(180deg, #ffffff 0%, #f3e5f5 100%); }
-      .action-box.theme-world { border-color: #5c6bc0; background: linear-gradient(180deg, #ffffff 0%, #ede7f6 100%); }
-      .action-box.theme-chest { border-color: #ffa726; background: linear-gradient(180deg, #ffffff 0%, #fff8e1 100%); }
-      .ac-icon-anim { display: inline-block; font-size: 76px; margin: 12px 0; animation: iconHeroPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-      .cut-spark { position: absolute; font-size: 22px; pointer-events: none; opacity: 0; animation: sparkFly 0.85s ease-out forwards; z-index: 3; }
-      .cut-spark.sp1 { top: -12px; left: 16%; animation-delay: 0.05s; }
-      .cut-spark.sp2 { top: -14px; right: 16%; animation-delay: 0.12s; }
-      .cut-spark.sp3 { bottom: -10px; left: 18%; animation-delay: 0.18s; }
-      .cut-spark.sp4 { bottom: -10px; right: 18%; animation-delay: 0.24s; }
-      @keyframes auraBurst { 0% { transform: scale(0.35); opacity: 0; } 50% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1.35); opacity: 0.55; } }
-      @keyframes iconHeroPop { 0% { transform: scale(0.3) rotate(-18deg); } 55% { transform: scale(1.22) rotate(8deg); } 80% { transform: scale(0.95) rotate(-3deg); } 100% { transform: scale(1) rotate(0deg); } }
-      @keyframes sparkFly { 0% { transform: scale(0.4) translateY(8px); opacity: 0; } 45% { transform: scale(1.25) translateY(-10px); opacity: 1; } 100% { transform: scale(0.85) translateY(-20px); opacity: 0; } }
+      .cutscene-aura { position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, var(--vfx-glow, rgba(255, 213, 79, 0.6)) 0%, var(--vfx-c2, rgba(255, 167, 38, 0.25)) 42%, transparent 72%); animation: auraBurst 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards; pointer-events: none; z-index: 1; }
+      .action-box { position: relative; z-index: 2; width: 320px; height: 320px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+      .action-box #ac-title, .action-box #ac-desc { display: none !important; }
+      .vfx-ring { position: absolute; border-radius: 50%; pointer-events: none; opacity: 0; }
+      .vfx-ring.r1 { width: 250px; height: 250px; border: 4px dashed var(--vfx-c1, #ffd54f); box-shadow: 0 0 28px var(--vfx-glow, rgba(255,213,79,0.75)), inset 0 0 22px var(--vfx-glow, rgba(255,213,79,0.45)); animation: vfxSpinCW 1.2s ease-out forwards; }
+      .vfx-ring.r2 { width: 184px; height: 184px; border: 3.5px solid var(--vfx-c2, #fff59d); box-shadow: 0 0 22px var(--vfx-glow, rgba(255,213,79,0.8)); animation: vfxSpinCCW 1.2s ease-out forwards; }
+      .vfx-wave { position: absolute; width: 150px; height: 150px; border-radius: 50%; border: 5px solid var(--vfx-c1, #fff59d); opacity: 0; pointer-events: none; animation: vfxWaveExpand 0.9s 0.08s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+      .vfx-slash { position: absolute; width: 360px; height: 14px; border-radius: 50%; background: linear-gradient(90deg, transparent 0%, #fff 25%, var(--vfx-c1, #ff5252) 50%, #fff 75%, transparent 100%); box-shadow: 0 0 26px var(--vfx-c1, #ff5252); opacity: 0; pointer-events: none; z-index: 4; display: none; }
+      #action-cutscene.fx-attack .vfx-slash, #action-cutscene.fx-disrupt .vfx-slash { display: block; animation: vfxSlashSweep 0.68s 0.14s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+      #action-cutscene.fx-move .vfx-ring.r1 { border-style: dotted; border-width: 6px; animation: vfxVortexSpin 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+      #action-cutscene.fx-heal .vfx-ring.r2 { animation: vfxHealBloom 1.15s ease-out forwards; }
+      .ac-icon-anim { position: relative; z-index: 5; font-size: 96px; filter: drop-shadow(0 0 24px var(--vfx-c1, #ffd54f)) drop-shadow(0 6px 14px rgba(0,0,0,0.65)); animation: iconHeroPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+      .cut-spark { position: absolute; font-size: 28px; pointer-events: none; opacity: 0; z-index: 6; filter: drop-shadow(0 0 10px var(--vfx-c1, #ffd54f)); animation: vfxParticleFly 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+      .cut-spark.sp1 { --tx: -120px; --ty: -95px; animation-delay: 0.04s; }
+      .cut-spark.sp2 { --tx: 120px; --ty: -95px; animation-delay: 0.08s; }
+      .cut-spark.sp3 { --tx: -135px; --ty: 85px; animation-delay: 0.12s; }
+      .cut-spark.sp4 { --tx: 135px; --ty: 85px; animation-delay: 0.16s; }
+      .cut-spark.sp5 { --tx: 0px; --ty: -145px; animation-delay: 0.10s; }
+      .cut-spark.sp6 { --tx: 0px; --ty: 138px; animation-delay: 0.14s; }
+
+      #action-cutscene.fx-heal { --vfx-c1: #69f0ae; --vfx-c2: #00e676; --vfx-glow: rgba(0, 230, 118, 0.65); }
+      #action-cutscene.fx-attack { --vfx-c1: #ff5252; --vfx-c2: #ff9100; --vfx-glow: rgba(255, 82, 82, 0.72); }
+      #action-cutscene.fx-move { --vfx-c1: #40c4ff; --vfx-c2: #b388ff; --vfx-glow: rgba(64, 196, 255, 0.72); }
+      #action-cutscene.fx-defense { --vfx-c1: #4fc3f7; --vfx-c2: #ffd54f; --vfx-glow: rgba(79, 195, 247, 0.68); }
+      #action-cutscene.fx-disrupt { --vfx-c1: #e040fb; --vfx-c2: #ff5252; --vfx-glow: rgba(224, 64, 251, 0.68); }
+      #action-cutscene.fx-buff { --vfx-c1: #ffd54f; --vfx-c2: #ffab00; --vfx-glow: rgba(255, 213, 79, 0.75); }
+      #action-cutscene.fx-chest { --vfx-c1: #ffca28; --vfx-c2: #ff8f00; --vfx-glow: rgba(255, 202, 40, 0.72); }
+      #action-cutscene.fx-world { --vfx-c1: #7c4dff; --vfx-c2: #00e5ff; --vfx-glow: rgba(124, 77, 255, 0.72); }
+
+      @keyframes vfxSpinCW { 0% { transform: scale(0.35) rotate(0deg); opacity: 0; } 25% { opacity: 1; } 100% { transform: scale(1.12) rotate(160deg); opacity: 0; } }
+      @keyframes vfxSpinCCW { 0% { transform: scale(0.45) rotate(0deg); opacity: 0; } 30% { opacity: 0.95; } 100% { transform: scale(1.18) rotate(-180deg); opacity: 0; } }
+      @keyframes vfxWaveExpand { 0% { transform: scale(0.4); opacity: 0.95; } 100% { transform: scale(2.4); opacity: 0; } }
+      @keyframes vfxSlashSweep { 0% { transform: rotate(-28deg) scaleX(0); opacity: 1; } 45% { transform: rotate(-28deg) scaleX(1.15); opacity: 1; } 100% { transform: rotate(-28deg) scaleX(1.3); opacity: 0; } }
+      @keyframes vfxVortexSpin { 0% { transform: scale(1.4) rotate(0deg); opacity: 0; } 35% { opacity: 1; } 100% { transform: scale(0.25) rotate(420deg); opacity: 0; } }
+      @keyframes vfxHealBloom { 0% { transform: scale(0.45) translateY(24px); opacity: 0; } 40% { opacity: 1; } 100% { transform: scale(1.35) translateY(-18px); opacity: 0; } }
+      @keyframes vfxParticleFly { 0% { transform: translate(0, 0) scale(0.35); opacity: 0; } 28% { opacity: 1; } 100% { transform: translate(var(--tx, 0px), var(--ty, -90px)) scale(1.25); opacity: 0; } }
+      @keyframes auraBurst { 0% { transform: scale(0.3); opacity: 0; } 45% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1.45); opacity: 0; } }
+      @keyframes iconHeroPop { 0% { transform: scale(0.2) rotate(-20deg); opacity: 0; } 42% { transform: scale(1.28) rotate(8deg); opacity: 1; } 72% { transform: scale(0.95) rotate(-3deg); opacity: 1; } 100% { transform: scale(1.06) rotate(0deg); opacity: 0.95; } }
       
       @keyframes popVS { 0% { transform: scale(0) rotate(-20deg); } 100% { transform: scale(1) rotate(0deg); } }
       @keyframes animeVsPop { 0% { transform: scale(0) rotate(-18deg); opacity: 0; } 55% { transform: scale(1.25) rotate(6deg); opacity: 1; } 80% { transform: scale(0.95) rotate(-2deg); } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
@@ -210,11 +236,6 @@
       .cell-event { background-color: #f26b4f; border-color: rgba(255, 235, 230, 0.72); }
       .cell-world-event { background-color: #8e38b8; border-color: rgba(243, 229, 245, 0.72); }
       .cell-chest { background-color: #f59227; border-color: rgba(255, 243, 224, 0.78); }
-      
-      .cell:hover .cell-info { display: block; animation: signPopUp 0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
-      .cell-info { display: none; position: absolute; top: 50%; left: 50%; transform-origin: 50% 100%; transform: translateZ(26px) rotateZ(var(--inv-rot)) rotateX(-55deg) translate(-50%, calc(-100% - 22px)); background: linear-gradient(180deg, #7a5848 0%, #5d4037 100%); color: #fffdf7; padding: 10px 12px; border-radius: 12px; width: 174px; text-align: center; font-size: 13.5px; font-weight: normal; line-height: 1.45; pointer-events: none; z-index: 3500; text-shadow: none; border: 2px solid #ffd54f; box-shadow: 0 12px 24px rgba(0,0,0,0.55); font-style: normal; transform-style: flat; }
-      .cell-info::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: 5px; height: 20px; background: #ffd54f; border-radius: 2px; box-shadow: 0 2px 4px rgba(0,0,0,0.45); }
-      @keyframes signPopUp { 0% { transform: translateZ(26px) rotateZ(var(--inv-rot)) rotateX(-55deg) translate(-50%, calc(-100% - 12px)) scale(0.5); opacity: 0; } 100% { transform: translateZ(26px) rotateZ(var(--inv-rot)) rotateX(-55deg) translate(-50%, calc(-100% - 22px)) scale(1); opacity: 1; } }
       
       .token { position: absolute; width: 62px; height: 80px; margin-left: -5px; margin-top: -12px; z-index: 100; transform: translateZ(48px) rotateZ(var(--inv-rot)) rotateX(-55deg); display: flex; align-items: center; justify-content: center; transition: top 0.34s cubic-bezier(0.32, 0.72, 0.24, 1), left 0.34s cubic-bezier(0.32, 0.72, 0.24, 1), transform 0.45s; }
       .token img { width: 100%; height: 100%; border-radius: 10px; object-fit: contain; background: transparent; filter: contrast(1.06) drop-shadow(0 0 1.5px rgba(255,255,255,0.92)) drop-shadow(0 5px 6px rgba(0,0,0,0.58)); image-rendering: auto; z-index: 2; }
@@ -355,8 +376,8 @@
         }
 
         #settings-menu { top: calc(env(safe-area-inset-top, 0px) + 18px); left: 12px; right: auto; justify-content: flex-start; pointer-events: auto; }
-        .gear-btn { width: 40px; height: 40px; font-size: 18px; flex-shrink: 0; }
-        #settings-panel { top: 48px; left: 0; max-width: 88vw; max-height: 75dvh; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+        .gear-btn { width: 42px; height: 42px; font-size: 18px; flex-shrink: 0; }
+        #settings-panel { max-width: 88vw; max-height: 75dvh; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
         #toast { top: calc(env(safe-area-inset-top, 0px) + 74px); }
 
         #init-screen, #char-select-screen {
@@ -564,7 +585,7 @@
     </div>
 
     <div id="settings-menu">
-        <button class="gear-btn" onclick="toggleSettings()" title="ตั้งค่า">⚙️</button>
+        <button class="gear-btn" id="gearDragBtn" title="ตั้งค่า (ลากเพื่อย้ายตำแหน่งได้)">⚙️</button>
         <div id="settings-panel">
             <div style="font-weight:bold; color:#0288d1; text-align:center; margin-bottom:2px;">⚙️ ตั้งค่าเกมและมุมกล้อง</div>
             <div class="settings-row">
@@ -595,7 +616,7 @@
     <audio id="bgmAudio" loop src="https://files.catbox.moe/5rp9jw.mp3" preload="auto"></audio>
 
     <div id="pvp-cutscene"><div class="pvp-arena-bg"></div><div class="pvp-arena-floor"></div><div class="pvp-panel-l"></div><div class="pvp-panel-r"></div><div class="pvp-speedlines"></div><div class="pvp-shockwave w1"></div><div class="pvp-shockwave w2"></div><div class="pvp-clash-star"></div><div class="pvp-slash s1"></div><div class="pvp-slash s2"></div><div class="pvp-boom-fx b1">💥</div><div class="pvp-boom-fx b2">⚡</div><div class="pvp-boom-fx b3">🔥</div><div class="pvp-boom-fx b4">⚔️</div><div class="pvp-boom-fx b5">✨</div><div class="pvp-boom-fx b6">💢</div><img id="cut-l-img" class="fighter-cut-l" src=""><div class="vs-text">VS</div><img id="cut-r-img" class="fighter-cut-r" src=""></div>
-    <div id="action-cutscene"><div class="cutscene-aura" id="ac-aura"></div><div class="action-box" id="ac-box"><span class="cut-spark sp1">✦</span><span class="cut-spark sp2">✨</span><span class="cut-spark sp3">✧</span><span class="cut-spark sp4">⭐</span><h1 id="ac-title" style="color: #e53935; margin: 0; font-size: 32px;">Title</h1><div id="ac-icon" class="ac-icon-anim">✨</div><p id="ac-desc" style="font-size: 19px; font-weight: bold; color: #1a237e; margin: 0; background: rgba(255,255,255,0.85); padding: 10px 12px; border-radius: 12px; border: 1.5px solid rgba(26,35,126,0.12);">Desc</p></div></div>
+    <div id="action-cutscene"><div class="cutscene-aura" id="ac-aura"></div><div class="action-box" id="ac-box"><div class="vfx-ring r1"></div><div class="vfx-ring r2"></div><div class="vfx-wave"></div><div class="vfx-slash"></div><span class="cut-spark sp1">✦</span><span class="cut-spark sp2">✨</span><span class="cut-spark sp3">✧</span><span class="cut-spark sp4">⭐</span><span class="cut-spark sp5">✨</span><span class="cut-spark sp6">✦</span><h1 id="ac-title"></h1><div id="ac-icon" class="ac-icon-anim">✨</div><p id="ac-desc"></p></div></div>
     <div id="flash-overlay"></div><div id="toast">แจ้งเตือน</div>
 
     <div id="init-screen" class="glass" style="display:none;">
@@ -1110,10 +1131,94 @@
           } catch(e) {}
       }
 
+      function updateSettingsPanelDirection() {
+          const menu = document.getElementById('settings-menu');
+          if (!menu) return;
+          const rect = menu.getBoundingClientRect();
+          menu.classList.toggle('open-right', rect.left > window.innerWidth * 0.52);
+          menu.classList.toggle('open-up', rect.top > window.innerHeight * 0.58);
+      }
+
       function toggleSettings() {
           const panel = document.getElementById('settings-panel');
-          panel.style.display = panel.style.display === 'flex' ? 'none' : 'flex';
+          if (!panel) return;
+          const willOpen = panel.style.display !== 'flex';
+          if (willOpen) updateSettingsPanelDirection();
+          panel.style.display = willOpen ? 'flex' : 'none';
       }
+
+      (function initDraggableSettings() {
+          const menu = document.getElementById('settings-menu');
+          const btn = document.getElementById('gearDragBtn');
+          if (!menu || !btn) return;
+
+          const clampAndApply = (x, y) => {
+              const maxX = Math.max(8, window.innerWidth - btn.offsetWidth - 8);
+              const maxY = Math.max(8, window.innerHeight - btn.offsetHeight - 8);
+              const cx = Math.min(maxX, Math.max(8, x));
+              const cy = Math.min(maxY, Math.max(8, y));
+              menu.style.left = cx + 'px';
+              menu.style.top = cy + 'px';
+              menu.style.right = 'auto';
+              menu.style.bottom = 'auto';
+              updateSettingsPanelDirection();
+              return { x: cx, y: cy };
+          };
+
+          try {
+              const saved = JSON.parse(localStorage.getItem('wow_settings_pos') || 'null');
+              if (saved && typeof saved.x === 'number' && typeof saved.y === 'number') {
+                  clampAndApply(saved.x, saved.y);
+              }
+          } catch (e) {}
+
+          let dragging = false, moved = false, startX = 0, startY = 0, originX = 0, originY = 0;
+
+          btn.addEventListener('pointerdown', (e) => {
+              dragging = true;
+              moved = false;
+              startX = e.clientX;
+              startY = e.clientY;
+              const rect = menu.getBoundingClientRect();
+              originX = rect.left;
+              originY = rect.top;
+              btn.classList.add('dragging');
+              if (btn.setPointerCapture) btn.setPointerCapture(e.pointerId);
+          });
+
+          window.addEventListener('pointermove', (e) => {
+              if (!dragging) return;
+              const dx = e.clientX - startX;
+              const dy = e.clientY - startY;
+              if (!moved && Math.hypot(dx, dy) > 6) {
+                  moved = true;
+                  const panel = document.getElementById('settings-panel');
+                  if (panel) panel.style.display = 'none';
+              }
+              if (moved) {
+                  clampAndApply(originX + dx, originY + dy);
+              }
+          });
+
+          const endDrag = (e) => {
+              if (!dragging) return;
+              dragging = false;
+              btn.classList.remove('dragging');
+              if (moved) {
+                  const rect = menu.getBoundingClientRect();
+                  try { localStorage.setItem('wow_settings_pos', JSON.stringify({ x: rect.left, y: rect.top })); } catch (err) {}
+              } else {
+                  toggleSettings();
+              }
+          };
+
+          window.addEventListener('pointerup', endDrag);
+          window.addEventListener('pointercancel', endDrag);
+          window.addEventListener('resize', () => {
+              const rect = menu.getBoundingClientRect();
+              if (menu.style.left) clampAndApply(rect.left, rect.top);
+          });
+      })();
 
       document.addEventListener('click', (e) => {
           const menu = document.getElementById('settings-menu');
@@ -1141,10 +1246,34 @@
       
       function showFloatingAnim(text, color, posId) { 
         const layer = document.getElementById('anim-layer'); 
+        if (!layer) return;
         const coords = getCellCoords(posId); 
+        const now = Date.now();
+        const powerMatch = String(text || '').trim().match(/^([+-]?\d+)\s*✨$/);
+
+        if (powerMatch) {
+          const delta = parseInt(powerMatch[1], 10);
+          if (!window.floatingPowerAgg) window.floatingPowerAgg = {};
+          const prev = window.floatingPowerAgg[posId];
+          if (prev && (now - prev.time) < 950 && prev.wrapper && prev.wrapper.parentNode) {
+            prev.total += delta;
+            prev.time = now;
+            const net = prev.total;
+            prev.textDiv.innerText = (net >= 0 ? '+' : '') + net + '✨';
+            prev.textDiv.style.color = net >= 0 ? '#00e676' : '#e53935';
+            prev.textDiv.style.animation = 'none';
+            void prev.textDiv.offsetWidth;
+            prev.textDiv.style.animation = '';
+            clearTimeout(prev.timerId);
+            prev.timerId = setTimeout(() => {
+              if (prev.wrapper) prev.wrapper.remove();
+              if (window.floatingPowerAgg[posId] === prev) delete window.floatingPowerAgg[posId];
+            }, 2600);
+            return;
+          }
+        }
         
         if (!window.floatingStack) window.floatingStack = {};
-        let now = Date.now();
         if(!window.floatingStack[posId] || now - window.floatingStack[posId].time > 1000) {
             window.floatingStack[posId] = { count: 0, time: now };
         }
@@ -1165,7 +1294,16 @@
         textDiv.style.color = color; 
         wrapper.appendChild(textDiv); 
         layer.appendChild(wrapper); 
-        setTimeout(() => wrapper.remove(), 2600); 
+        const timerId = setTimeout(() => {
+          wrapper.remove();
+          if (window.floatingPowerAgg && window.floatingPowerAgg[posId] && window.floatingPowerAgg[posId].wrapper === wrapper) {
+            delete window.floatingPowerAgg[posId];
+          }
+        }, 2600);
+
+        if (powerMatch) {
+          window.floatingPowerAgg[posId] = { total: parseInt(powerMatch[1], 10), time: now, wrapper, textDiv, timerId };
+        }
       }
       
       const skinImgCache = {};
@@ -1338,6 +1476,33 @@
           }); 
       }
       
+      function inferActionCategory(bcast) {
+          const rawFx = String((bcast && bcast.fxType) || '').toLowerCase();
+          const title = String((bcast && bcast.title) || '');
+          const desc = String((bcast && bcast.desc) || '');
+          const combined = rawFx + ' ' + title + ' ' + desc;
+
+          if (/heal|cleanse_heal|max_heal|revive|heal_aoe|ฟื้น|ฮีล|ชุบ|ถอดดวงใจ/.test(combined)) return 'heal';
+          if (/damage|attack|ลดชีวิต|crit_execute|vampire|burn|poison|โจมตี|ปลิดชีพ|เผา|พิษ|ธนู|ศร|ฟัน/.test(combined)) return 'attack';
+          if (/move|warp|pull|swap_pos|ควบม้า|วาร์ป|สลับตำแหน่ง|ดึงเป้าหมาย|เดินหน้า|ประตูมิติ/.test(combined)) return 'move';
+          if (/shield|immune|reflect|evade|invis|cancel_combat|summon_tank|โล่|อมตะ|สะท้อน|ซ่อนตัว|พรางตัว|เกราะ/.test(combined)) return 'defense';
+          if (/stun|silence|skip_turn|steal|discard|destroy|break_buff|reduce_dice|power_down|half_op|swap_power|ใบ้|หยุด|ขโมย|ทำลาย|ลดพลัง|สตั๊น/.test(combined)) return 'disrupt';
+          if (/เหตุการณ์โลก|world/.test(combined)) return 'world';
+          if (/หีบสมบัติ|chest/.test(combined)) return 'chest';
+          return 'buff';
+      }
+
+      const VFX_PRESETS = {
+          heal:    { hero: '💖', sparks: ['💚', '✨', '🌸', '💖', '🌿', '✦'] },
+          attack:  { hero: '⚔️', sparks: ['💥', '🔥', '⚡', '💢', '⚔️', '✦'] },
+          move:    { hero: '🌀', sparks: ['💨', '⚡', '🌌', '✨', '🌀', '✧'] },
+          defense: { hero: '🛡️', sparks: ['🛡️', '🌟', '💎', '✨', '🔰', '✦'] },
+          disrupt: { hero: '🔮', sparks: ['⛓️', '💢', '⚡', '🕸️', '💀', '✧'] },
+          world:   { hero: '🌍', sparks: ['🌀', '⚡', '✨', '🌠', '🔮', '✦'] },
+          chest:   { hero: '🎁', sparks: ['✨', '💰', '💎', '⭐', '🎊', '✦'] },
+          buff:    { hero: '✨', sparks: ['⭐', '⚡', '👑', '✨', '🔆', '✦'] }
+      };
+
       let lastBroadcastId = 0;
       function playBroadcastCutscene(bcast) {
           return new Promise(res => {
@@ -1345,35 +1510,36 @@
               const box = document.getElementById('ac-box');
               const iconEl = document.getElementById('ac-icon');
               const titleEl = document.getElementById('ac-title');
-              titleEl.innerText = bcast.title;
+              const category = inferActionCategory(bcast);
+              const preset = VFX_PRESETS[category] || VFX_PRESETS.buff;
+
+              if (titleEl) titleEl.innerText = bcast.title || '';
+              if (document.getElementById('ac-desc')) document.getElementById('ac-desc').innerText = bcast.desc || '';
+
+              cut.classList.remove('fx-heal', 'fx-attack', 'fx-move', 'fx-defense', 'fx-disrupt', 'fx-buff', 'fx-chest', 'fx-world');
+              cut.classList.add('fx-' + category);
+
+              const heroSym = (bcast && bcast.img && bcast.img !== '✨') ? bcast.img : preset.hero;
+              if (iconEl) iconEl.innerText = heroSym;
+
               if (box) {
-                box.classList.remove('theme-item', 'theme-skill', 'theme-world', 'theme-chest');
-                if (bcast.title.includes('เหตุการณ์โลก')) box.classList.add('theme-world');
-                else if (bcast.title.includes('สกิล')) box.classList.add('theme-skill');
-                else if (bcast.title.includes('หีบสมบัติ')) box.classList.add('theme-chest');
-                else box.classList.add('theme-item');
-                box.style.animation = 'none'; void box.offsetWidth; box.style.animation = '';
+                const sparks = box.querySelectorAll('.cut-spark');
+                sparks.forEach((sp, i) => {
+                  sp.innerText = preset.sparks[i % preset.sparks.length];
+                  sp.style.animation = 'none'; void sp.offsetWidth; sp.style.animation = '';
+                });
+                box.querySelectorAll('.vfx-ring, .vfx-wave, .vfx-slash').forEach(el => {
+                  el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+                });
               }
               if (iconEl) { iconEl.style.animation = 'none'; void iconEl.offsetWidth; iconEl.style.animation = ''; }
               const aura = document.getElementById('ac-aura');
               if (aura) { aura.style.animation = 'none'; void aura.offsetWidth; aura.style.animation = ''; }
 
-              if(bcast.title === '🌍 เหตุการณ์โลก!') {
-                  titleEl.style.fontSize = '38px';
-                  titleEl.style.color = '#5e35b1';
-              } else if (bcast.title.includes('สกิล')) {
-                  titleEl.style.fontSize = '32px';
-                  titleEl.style.color = '#8e24aa';
-              } else if (bcast.title.includes('หีบสมบัติ')) {
-                  titleEl.style.fontSize = '32px';
-                  titleEl.style.color = '#ef6c00';
-              } else {
-                  titleEl.style.fontSize = '32px';
-                  titleEl.style.color = '#00796b';
-              }
-              
-              iconEl.innerText = bcast.img || '✨'; document.getElementById('ac-desc').innerText = bcast.desc || '';
-              cut.style.display = 'flex'; playSound('levelup'); triggerShake(); setTimeout(() => { cut.style.display = 'none'; res(); }, 1350);
+              cut.style.display = 'flex';
+              playSound(category === 'attack' || category === 'disrupt' ? 'hit' : (category === 'move' ? 'jump' : 'levelup'));
+              if (category === 'attack' || category === 'world' || category === 'disrupt') triggerShake();
+              setTimeout(() => { cut.style.display = 'none'; res(); }, 1180);
           });
       }
 
@@ -2288,45 +2454,67 @@
 
       function getCellCoords(pos) { let r, c; if (pos <= 9) { r = 0; c = pos - 1; } else if (pos <= 17) { r = pos - 9; c = 8; } else if (pos <= 25) { r = 8; c = 8 - (pos - 17); } else { r = 8 - (pos - 25); c = 0; } return { row: r, col: c }; }
 
+      function getLiveCellInfoHtml(i) {
+        const parts = [];
+        const isQuizForced = (i === 9 || i === 17 || i === 25);
+        if (i === 1) parts.push('🏁 จุดเริ่มต้น (ผ่านรับ +500✨)');
+        else if (isQuizForced) parts.push('📜 ตอบคำถามชิงรางวัล!');
+        else if (cellEvents[i]) {
+          const evt = cellEvents[i];
+          if (evt.isChest) parts.push('🎁 หีบสมบัติสุ่มไอเท็ม!');
+          else if (evt.isShop) parts.push('⛩️ แท่นอธิษฐาน (ร้านค้าเวทมนตร์)');
+          else if (evt.isEvent) parts.push('🌍 เหตุการณ์โลกลี้ลับ!');
+          if (evt.msg) parts.push(`💬 ${evt.msg}`);
+          if (evt.power !== 0) parts.push(`✨ พลัง ${evt.power > 0 ? '+' + evt.power : evt.power}`);
+          if (evt.damage > 0) parts.push(`💔 ดาเมจ -${evt.damage}`);
+          if (evt.bossPower > 0) {
+            const rebirthLvl = (gameData && gameData.bossLevels && gameData.bossLevels[i]) ? gameData.bossLevels[i] : 1;
+            const bloodBonus = (gameData && gameData.bloodMoonBonus) ? gameData.bloodMoonBonus : 0;
+            const nerf = (gameData && gameData.bossNerfs && gameData.bossNerfs[i]) ? gameData.bossNerfs[i] : 0;
+            const liveBossPower = Math.max(0, (evt.bossPower * rebirthLvl) + bloodBonus - nerf);
+            const lvlNote = rebirthLvl > 1 ? ` <span style="color:#d84315;font-size:13px;">(ระดับ x${rebirthLvl})</span>` : '';
+            parts.push(`👹 บอส: <b>${evt.bossName}</b>${lvlNote}`);
+            parts.push(`⚡ พลังบอสปัจจุบัน: <b style="color:#e53935;">${liveBossPower}</b> ✨`);
+          }
+        }
+        return parts.length > 0 ? parts.join('<br>') : '🌿 พื้นที่เดินผ่านทั่วไป (มีโอกาสสุ่มเจอเหตุการณ์)';
+      }
+
       function buildBoard() {
         const board = document.getElementById('board-inner'); board.innerHTML = ''; const bossesContainer = document.getElementById('bosses-container'); bossesContainer.innerHTML = '';
         for(let i = 1; i <= totalCells; i++) {
-          let cell = document.createElement('div'); cell.className = 'cell'; let infoText = `ช่องที่ ${i}`;
+          let cell = document.createElement('div'); cell.className = 'cell';
           let isQuizForced = (i === 9 || i === 17 || i === 25);
-          if(i === 1) { cell.classList.add('cell-start'); infoText += "<br>จุดเริ่มต้น"; }
-          else if(isQuizForced) { cell.classList.add('cell-event'); infoText += "<br>📜 ตอบคำถามชิงรางวัล!"; }
+          if(i === 1) cell.classList.add('cell-start');
+          else if(isQuizForced) cell.classList.add('cell-event');
           else if(cellEvents[i]) { 
-            if(cellEvents[i].isChest) { cell.classList.add('cell-chest'); infoText += "<br>🎁 หีบสมบัติสุ่มไอเท็ม!"; }
-            else if(cellEvents[i].isShop) { cell.classList.add('cell-shop'); infoText += "<br>⛩️ แท่นอธิษฐาน"; } 
-            else if(cellEvents[i].isEvent) { cell.classList.add('cell-world-event'); infoText += "<br>🌍 เหตุการณ์โลกลี้ลับ!"; } 
-            else if(cellEvents[i].power !== 0 || cellEvents[i].damage !== 0 || cellEvents[i].warpTo > 0 || cellEvents[i].skip > 0) { cell.classList.add('cell-special'); }
-            
-            if(cellEvents[i].msg) infoText += `<br>💬 ${cellEvents[i].msg}`; if(cellEvents[i].power !== 0) infoText += `<br>✨ พลัง ${cellEvents[i].power > 0 ? '+'+cellEvents[i].power : cellEvents[i].power}`; if(cellEvents[i].damage > 0) infoText += `<br>💔 ดาเมจ -${cellEvents[i].damage}`;
+            if(cellEvents[i].isChest) cell.classList.add('cell-chest');
+            else if(cellEvents[i].isShop) cell.classList.add('cell-shop');
+            else if(cellEvents[i].isEvent) cell.classList.add('cell-world-event');
+            else if(cellEvents[i].power !== 0 || cellEvents[i].damage !== 0 || cellEvents[i].warpTo > 0 || cellEvents[i].skip > 0) cell.classList.add('cell-special');
             if(cellEvents[i].bossPower > 0) { 
                 let bToken = document.createElement('div'); bToken.className = 'boss-token'; bToken.id = 'boss-token-' + i; 
                 bToken.innerHTML = `<img src="${cellEvents[i].bossImg}" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3204/3204642.png'">`; 
                 let bCoords = getCellCoords(i); bToken.style.top = (bCoords.row * CELL_SIZE) + 'px'; bToken.style.left = (bCoords.col * CELL_SIZE) + 'px'; 
                 bossesContainer.appendChild(bToken); 
-                infoText += `<br>👹 บอส: ${cellEvents[i].bossName}<br>⚡ พลังบอส: <span id="hover-boss-power-${i}">${cellEvents[i].bossPower}</span>`; 
             }
           }
           cell.innerHTML = `<div class="cell-face face-front"></div><div class="cell-face face-back"></div><div class="cell-face face-left"></div><div class="cell-face face-right"></div><span>${i}</span>`; 
-          let infoBox = document.createElement('div'); infoBox.className = 'cell-info'; infoBox.innerHTML = infoText; cell.appendChild(infoBox);
-          cell.addEventListener('click', () => {
-            openCellDetailModal(i, infoBox.innerHTML);
-          });
+          cell.addEventListener('click', () => openCellDetailModal(i));
           let coords = getCellCoords(i); cell.style.top = (coords.row * CELL_SIZE) + 'px'; cell.style.left = (coords.col * CELL_SIZE) + 'px'; board.appendChild(cell);
         }
       }
 
-      function openCellDetailModal(cellNum, infoHtml) {
+      function openCellDetailModal(cellNum, fallbackHtml) {
         const modal = document.getElementById('cell-detail-modal');
         const titleEl = document.getElementById('cell-detail-title');
         const bodyEl = document.getElementById('cell-detail-body');
         if (!modal || !titleEl || !bodyEl) return;
         titleEl.innerText = `📍 ข้อมูลช่องที่ ${cellNum}`;
-        const cleanedHtml = String(infoHtml || '').replace(/^ช่องที่\s*\d+\s*(?:<br\s*\/?>)?/i, '') || 'พื้นที่เดินผ่านทั่วไป ไม่มีเหตุการณ์พิเศษ';
-        bodyEl.innerHTML = cleanedHtml;
+        const liveHtml = getLiveCellInfoHtml(cellNum);
+        bodyEl.innerHTML = fallbackHtml && (!cellEvents[cellNum] && cellNum !== 1 && cellNum !== 9 && cellNum !== 17 && cellNum !== 25)
+          ? String(fallbackHtml).replace(/^ช่องที่\s*\d+\s*(?:<br\s*\/?>)?/i, '') || liveHtml
+          : liveHtml;
         modal.style.display = 'flex';
       }
       function closeCellDetailModal() {
@@ -2489,7 +2677,8 @@
               pId: myPlayerId, 
               title: `⚡ ${me.name} ใช้สกิล${targetName}!`, 
               desc: `${me.skill_name}`, 
-              img: '✨' 
+              img: '✨',
+              fxType: effectType
           };
           lastBroadcastId = bcast.id;
           showToast(`⚡ กำลังใช้สกิล ${me.skill_name}...`);
@@ -2714,7 +2903,7 @@
         addGameLog(`🪄 <b>${me.name}</b> ใช้ไอเท็ม: ${item.name}`); playSound('coin');
         
         let targetName = ""; if(targetInfo && targetInfo.type === 'player') targetName = ` ใส่ ${gameData.players.find(x=>x.id===targetInfo.id).name}`; if(targetInfo && targetInfo.type==='boss') targetName = " ใส่บอส!";
-        let bcast = { id: Date.now(), pId: myPlayerId, title: `🪄 ${me.name} ใช้ไอเท็ม${targetName}`, desc: `${item.name}`, img: item.icon };
+        let bcast = { id: Date.now(), pId: myPlayerId, title: `🪄 ${me.name} ใช้ไอเท็ม${targetName}`, desc: `${item.name}`, img: item.icon, fxType: item.type };
         gameData.broadcast = bcast; lastBroadcastId = bcast.id; await playBroadcastCutscene(bcast);
 
         try {
@@ -3163,7 +3352,7 @@
                               else me.items.splice(pendingItm.idx, 1);
                               me.itemsUsed = (me.itemsUsed||0) + 1; updateUI();
                               
-                              let bcast = { id: Date.now(), pId: myPlayerId, title: `🪄 ${me.name} ใช้ไอเท็มใส่ ${targetOp.name}!`, desc: `${itm.name}`, img: itm.icon }; gameData.broadcast = bcast; lastBroadcastId = bcast.id; playBroadcastCutscene(bcast);
+                              let bcast = { id: Date.now(), pId: myPlayerId, title: `🪄 ${me.name} ใช้ไอเท็มใส่ ${targetOp.name}!`, desc: `${itm.name}`, img: itm.icon, fxType: itm.type }; gameData.broadcast = bcast; lastBroadcastId = bcast.id; playBroadcastCutscene(bcast);
 
                               await applyCombatItemEffect(me, targetOp, itm, null);
                               
@@ -3302,7 +3491,7 @@
                       if(actualIdx !== -1) me.items.splice(actualIdx, 1);
                       else me.items.splice(pendingItm.idx, 1);
                       me.itemsUsed = (me.itemsUsed||0) + 1; updateUI();
-                      let bcast = { id: Date.now(), pId: myPlayerId, title: `🪄 ${me.name} สาดไอเท็มใส่บอส!`, desc: `${itm.name}`, img: itm.icon }; gameData.broadcast = bcast; lastBroadcastId = bcast.id; playBroadcastCutscene(bcast);
+                      let bcast = { id: Date.now(), pId: myPlayerId, title: `🪄 ${me.name} สาดไอเท็มใส่บอส!`, desc: `${itm.name}`, img: itm.icon, fxType: itm.type }; gameData.broadcast = bcast; lastBroadcastId = bcast.id; playBroadcastCutscene(bcast);
 
                       if (['attack','damage','ลดชีวิต'].includes(itm.type)) { 
                           if(bossResolved) return; bossResolved = true;
@@ -3685,7 +3874,7 @@
         bot.currentCooldown = bot.activeCooldown || 0;
         const botDisp = formatBotDisplayName(bot.name);
         const targetLabel = target ? ` ใส่ ${target.isBot ? formatBotDisplayName(target.name) : target.name}` : '';
-        const bcast = { id: Date.now(), pId: bot.id, title: `⚡ ${botDisp} ใช้สกิล${targetLabel}!`, desc: bot.skill_name, img: '✨' };
+        const bcast = { id: Date.now(), pId: bot.id, title: `⚡ ${botDisp} ใช้สกิล${targetLabel}!`, desc: bot.skill_name, img: '✨', fxType: eff };
         gameData.broadcast = bcast;
         lastBroadcastId = bcast.id;
         addGameLog(`⚡ <b>${botDisp}</b> ใช้สกิล ${bot.skill_name}${targetLabel}`);
@@ -3744,8 +3933,12 @@
           }
         }
         const targetLabel = targetOp ? ` ใส่ ${targetOp.isBot ? formatBotDisplayName(targetOp.name) : targetOp.name}` : '';
+        const bcast = { id: Date.now(), pId: bot.id, title: `🪄 ${botDisp} ใช้ไอเท็ม${targetLabel}`, desc: itm.name, img: itm.icon, fxType: itm.type };
+        gameData.broadcast = bcast;
+        lastBroadcastId = bcast.id;
         addGameLog(`🪄 <b>${botDisp}</b> ใช้ไอเท็ม ${itm.name}${targetLabel}`);
         showToast(`🪄 ${botDisp} ใช้ไอเท็ม ${itm.name}!`);
+        await playBroadcastCutscene(bcast);
 
         if (itm.type === 'double_dice') {
           bot.doubleDice = true;
