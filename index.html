@@ -147,8 +147,10 @@
       #pvp-cutscene.pvp-active .fighter-cut-r { animation: slideR 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
       
       .cutscene-aura { position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, var(--vfx-glow, rgba(255, 213, 79, 0.6)) 0%, var(--vfx-c2, rgba(255, 167, 38, 0.25)) 42%, transparent 72%); animation: auraBurst 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards; pointer-events: none; z-index: 1; }
-      .action-box { position: relative; z-index: 2; width: 320px; height: 320px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
-      .action-box #ac-title, .action-box #ac-desc { display: none !important; }
+      .action-box { position: relative; z-index: 2; width: 320px; height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+      .action-box #ac-title { margin: 10px 0 4px; padding: 4px 14px; border-radius: 20px; background: rgba(16, 18, 38, 0.78); border: 1.5px solid var(--vfx-c1, #ffd54f); color: #fffdf5 !important; font-size: 16px !important; line-height: 1.3; text-shadow: 0 2px 6px rgba(0,0,0,0.65); z-index: 7; max-width: 84vw; }
+      .action-box #ac-desc { margin: 0; padding: 3px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.92); color: #1a237e; font-size: 13px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.28); z-index: 7; max-width: 78vw; }
+      .action-box #ac-desc:empty { display: none; }
       .vfx-ring { position: absolute; border-radius: 50%; pointer-events: none; opacity: 0; }
       .vfx-ring.r1 { width: 250px; height: 250px; border: 4px dashed var(--vfx-c1, #ffd54f); box-shadow: 0 0 28px var(--vfx-glow, rgba(255,213,79,0.75)), inset 0 0 22px var(--vfx-glow, rgba(255,213,79,0.45)); animation: vfxSpinCW 1.2s ease-out forwards; }
       .vfx-ring.r2 { width: 184px; height: 184px; border: 3.5px solid var(--vfx-c2, #fff59d); box-shadow: 0 0 22px var(--vfx-glow, rgba(255,213,79,0.8)); animation: vfxSpinCCW 1.2s ease-out forwards; }
@@ -375,10 +377,10 @@
             background-repeat: no-repeat;
         }
 
-        #settings-menu { top: calc(env(safe-area-inset-top, 0px) + 18px); left: 12px; right: auto; justify-content: flex-start; pointer-events: auto; }
-        .gear-btn { width: 42px; height: 42px; font-size: 18px; flex-shrink: 0; }
+        #settings-menu { top: calc(env(safe-area-inset-top, 0px) + 8px); left: 10px; right: auto; justify-content: flex-start; pointer-events: auto; }
+        .gear-btn { width: 38px; height: 38px; font-size: 17px; flex-shrink: 0; }
         #settings-panel { max-width: 88vw; max-height: 75dvh; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
-        #toast { top: calc(env(safe-area-inset-top, 0px) + 74px); }
+        #toast { top: calc(env(safe-area-inset-top, 0px) + 52px); font-size: 14px; padding: 9px 14px; }
 
         #init-screen, #char-select-screen {
             margin-top: calc(env(safe-area-inset-top, 0px) + 68px);
@@ -407,7 +409,7 @@
         
         .corner-card.active-turn { 
             position: absolute !important; 
-            top: calc(env(safe-area-inset-top, 0px) + 68px) !important;
+            top: calc(env(safe-area-inset-top, 0px) + 46px) !important;
             left: 50% !important; 
             transform: translateX(-50%) !important; 
             
@@ -424,35 +426,35 @@
             min-height: min-content !important; 
             
             margin: 0 !important; 
-            padding: 7px 11px !important; 
-            gap: 4px 8px;
+            padding: 6px 10px !important; 
+            gap: 3px 6px;
             
-            font-size: 13px; 
+            font-size: 12.5px; 
             box-sizing: border-box; 
             pointer-events: auto; 
-            border-radius: 16px; 
-            border: 2.5px solid #00e676; 
-            box-shadow: 0 6px 16px rgba(0,0,0,0.28); 
+            border-radius: 14px; 
+            border: 2px solid #00e676; 
+            box-shadow: 0 5px 14px rgba(0,0,0,0.24); 
             z-index: 1000 !important; 
             background-color: rgba(255, 255, 255, 0.96); 
         }
         
         .corner-card.active-turn > br { display: none; }
-        .corner-card img { width: 32px; height: 32px; margin-bottom: 0; }
-        .item-slot { width: 29px; height: 29px; font-size: 15px; }
+        .corner-card img { width: 28px; height: 28px; margin-bottom: 0; }
+        .item-slot { width: 26px; height: 26px; font-size: 14px; }
         
         .item-container { 
             display: flex;
-            gap: 7px; 
+            gap: 6px; 
             margin-top: 2px; 
             justify-content: center; 
             flex-wrap: wrap; 
             width: 100%; 
         } 
         
-        .active-skill-btn { font-size: 13px; padding: 6px 12px; margin-top: 3px; width: auto; min-width: 150px; }
+        .active-skill-btn { font-size: 12px; padding: 4px 10px; margin-top: 2px; width: auto; min-width: 126px; }
         
-        .scene { top: calc(env(safe-area-inset-top, 0px) + 152px); bottom: calc(env(safe-area-inset-bottom, 0px) + 114px); height: auto !important; align-items: center !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+        .scene { top: calc(env(safe-area-inset-top, 0px) + 126px); bottom: calc(env(safe-area-inset-bottom, 0px) + 106px); height: auto !important; align-items: center !important; padding-top: 0 !important; padding-bottom: 0 !important; }
         
         #game-container { 
             position: absolute !important;
@@ -466,9 +468,9 @@
         }
         
         #center-turn-display { 
-            font-size: 14px; 
-            padding: 6px 14px; 
-            top: calc(env(safe-area-inset-top, 0px) + 18px) !important; 
+            font-size: 13px; 
+            padding: 5px 12px; 
+            top: calc(env(safe-area-inset-top, 0px) + 8px) !important; 
             bottom: auto !important; 
             left: 50%; 
             transform: translateX(-50%); 
@@ -477,7 +479,7 @@
             max-width: calc(100vw - 110px); 
             overflow: hidden;
             text-overflow: ellipsis;
-            border-radius: 14px; 
+            border-radius: 12px; 
             z-index: 4500;
         }
         
@@ -519,7 +521,18 @@
         .token, .boss-token { width: 68px; height: 88px; margin-left: -8px; margin-top: -14px; }
         .vs-text { font-size: 66px; -webkit-text-stroke: 2.5px #b71c1c; } .fighter-cut-l, .fighter-cut-r { width: 112px; height: 112px; border-width: 4px; }
         .pvp-boom-fx { font-size: 36px; } .pvp-clash-star { width: 190px; height: 190px; } .pvp-shockwave { width: 120px; height: 120px; }
-        .action-box { padding: 24px 18px; width: 88vw; } .action-box h1 { font-size: 24px !important; } .action-box p { font-size: 15px !important; }
+        .action-box { width: 84vw; height: 260px; } .action-box #ac-title { font-size: 14px !important; } .action-box #ac-desc { font-size: 12px !important; }
+        .victory-card { padding: 16px 14px !important; width: 92vw !important; max-height: 88dvh !important; }
+        .victory-card h1 { font-size: 20px !important; margin-bottom: 2px !important; }
+        .winner-halo { width: 92px !important; height: 92px !important; top: 4px !important; }
+        .winner-crown { font-size: 24px !important; margin-bottom: -8px !important; }
+        #winner-avatar-img { width: 66px !important; height: 66px !important; border-width: 3px !important; }
+        #winner-name-display { font-size: 18px !important; margin: 4px 0 8px !important; }
+        #victory-rankings-container { padding: 10px 12px !important; margin-bottom: 12px !important; font-size: 12.5px !important; }
+        .victory-rank-row { font-size: 13.5px !important; margin-bottom: 6px !important; }
+        .victory-rank-row img { width: 22px !important; height: 22px !important; }
+        .victory-titles-box { font-size: 12.5px !important; padding: 8px 10px !important; }
+        .victory-card .btn { font-size: 15px !important; padding: 10px 14px !important; }
         .giant-start-btn { font-size: 22px; padding: 14px 28px; }
         #start-overlay h1 { font-size: 32px !important; }
         #turn-announcer { font-size: 26px; padding: 16px 24px; width: 84vw; z-index: 5500; }
@@ -571,8 +584,8 @@
       /* ส่วนที่ 3: บังคับตั้งค่าเฉพาะตอนถือมือถือแนวตั้ง (Portrait) */
       /* ========================================================= */
       @media (max-width: 1080px) and (orientation: portrait) {
-        :root { --board-scale: 0.56; } 
-        .scene { top: calc(env(safe-area-inset-top, 0px) + 156px); bottom: calc(env(safe-area-inset-bottom, 0px) + 118px); padding-top: 0; }
+        :root { --board-scale: 0.45; } 
+        .scene { top: calc(env(safe-area-inset-top, 0px) + 126px); bottom: calc(env(safe-area-inset-bottom, 0px) + 106px); padding-top: 0; }
         .splash-subtitle { font-size: 20px; }
       }
     </style>
@@ -698,9 +711,14 @@
     </div>
 
     <div id="cell-detail-modal" class="modal-bg" onclick="if(event.target===this) closeCellDetailModal()">
-      <div class="dice-box glass" style="width: 350px;">
+      <div class="dice-box glass" style="width: 360px;">
         <h2 id="cell-detail-title" style="color:#0288d1; margin-top:0;">📍 ช่องที่ 1</h2>
         <div id="cell-detail-body" style="font-size:15px; line-height:1.65; color:#2b2d42; background:#f3f6ff; border:1.5px solid #c5cae9; padding:12px 14px; border-radius:14px; margin:10px 0;"></div>
+        <div id="cell-players-box" style="display:none; background:#fff8e1; border:1.5px solid #ffd54f; border-radius:14px; padding:10px 12px; margin-bottom:10px; text-align:left;">
+          <div style="font-size:13px; font-weight:bold; color:#e65100; margin-bottom:6px; text-align:center;">👥 ผู้เล่นบนช่องนี้ (แตะไอคอนเพื่อดูข้อมูล)</div>
+          <div id="cell-players-icons" style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;"></div>
+          <div id="cell-player-inspect" style="display:none; margin-top:10px; padding:10px 12px; border-radius:12px; background:rgba(255,255,255,0.95); border:1.5px solid #ffe082; font-size:13px; line-height:1.55; color:#2b2d42;"></div>
+        </div>
         <button class="btn btn-create" style="margin-top:8px;" onclick="closeCellDetailModal()">✅ เข้าใจแล้ว</button>
       </div>
     </div>
@@ -2216,7 +2234,7 @@
         setTimeout(() => document.getElementById('flash-overlay').classList.remove('flash-anim'), 600);
         playSound('levelup');
         
-        let titlesHtml = `<div style="font-size:16px; color:#555; margin-top:5px; background:rgba(0,0,0,0.05); padding:10px; border-radius:10px;"><b>🏆 ฉายาเกียรติยศ:</b><br>`;
+        let titlesHtml = `<div class="victory-titles-box" style="font-size:15px; color:#555; margin-top:6px; background:rgba(0,0,0,0.05); padding:10px; border-radius:10px;"><b>🏆 ฉายาเกียรติยศ:</b><br>`;
         let richest = [...gameData.players].sort((a,b)=>b.power - a.power)[0];
         let mostItems = [...gameData.players].sort((a,b)=>(b.itemsUsed||0) - (a.itemsUsed||0))[0];
         let bossKiller = [...gameData.players].sort((a,b)=>(b.bossKills||0) - (a.bossKills||0))[0];
@@ -2230,7 +2248,8 @@
           let status = p.lives > 0 ? `✨ ${p.power}` : '💀 ตายแล้ว';
           let medal = i===0 ? '🥇' : i===1 ? '🥈' : i===2 ? '🥉' : '';
           const row = document.createElement('div');
-          row.style.cssText = 'font-size:20px; margin-bottom:10px; font-weight:bold;';
+          row.className = 'victory-rank-row';
+          row.style.cssText = 'font-size:19px; margin-bottom:10px; font-weight:bold;';
           row.innerHTML = `${medal} <img id="vic-img-${p.id}" src="" style="width:30px; height:30px; border-radius:50%; vertical-align:middle; border: 2px solid #ccc; background:white; object-fit:contain;"> ${p.name} <span style="float:right;">${status}</span>`;
           container.appendChild(row);
           applyClothSkinToElement(document.getElementById(`vic-img-${p.id}`), p.icon, p.skinFilter);
@@ -2505,16 +2524,88 @@
         }
       }
 
+      function inspectCellPlayer(playerId) {
+        const inspectEl = document.getElementById('cell-player-inspect');
+        const iconsBox = document.getElementById('cell-players-icons');
+        if (!inspectEl || !gameData || !gameData.players) return;
+        const p = gameData.players.find(x => x.id === playerId);
+        if (!p) return;
+
+        if (iconsBox) {
+          iconsBox.querySelectorAll('[data-inspect-pid]').forEach(btn => {
+            const active = Number(btn.dataset.inspectPid) === playerId;
+            btn.style.borderColor = active ? '#e65100' : '#90caf9';
+            btn.style.background = active ? '#ffe0b2' : '#ffffff';
+            btn.style.transform = active ? 'scale(1.06)' : 'scale(1)';
+          });
+        }
+
+        const dispName = p.isBot ? formatBotDisplayName(p.name) : p.name;
+        const hearts = '❤️'.repeat(Math.max(0, p.lives)) + '🖤'.repeat(Math.max(0, (p.maxLives || 3) - p.lives));
+        const badges = [];
+        if (p.shield) badges.push('🛡️ โล่');
+        if (p.evade) badges.push('🥷 ซ่อนตัว');
+        if (p.immune) badges.push('🌟 อมตะ');
+        if (p.reflect) badges.push('🪞 สะท้อน');
+        if (p.silenced > 0) badges.push('🤐 ติดใบ้');
+        if (p.status && p.status.includes('burn')) badges.push('🔥 เผาไหม้');
+        if (p.status && p.status.includes('poison')) badges.push('☠️ ติดพิษ');
+
+        const itemNames = (p.items && p.items.length > 0)
+          ? p.items.map(k => itemsConfig[k] ? `${itemsConfig[k].icon} ${itemsConfig[k].name}` : '📦').join(', ')
+          : 'ไม่มี';
+        const passiveTxt = getSkillDescription(p) || '-';
+        const activeTxt = (p.skill_name && p.skill_name !== '-' && p.skill_name !== 'none')
+          ? `${p.skill_name}${p.currentCooldown > 0 ? ` (รอ ${p.currentCooldown} ตา)` : ' (พร้อมใช้)'}`
+          : 'ไม่มี';
+
+        inspectEl.innerHTML =
+          `<div style="font-weight:bold; color:#0288d1; font-size:14.5px; margin-bottom:4px;">${dispName}</div>` +
+          `<div>${hearts} &nbsp;|&nbsp; <b style="color:#f57f17;">✨ ${p.power}</b></div>` +
+          (badges.length > 0 ? `<div style="margin-top:3px;">🏷️ ${badges.join(' • ')}</div>` : '') +
+          `<div style="margin-top:3px;">🎒 <b>ไอเท็ม:</b> ${itemNames}</div>` +
+          `<div style="margin-top:3px;">🌟 <b>ติดตัว:</b> ${passiveTxt}</div>` +
+          `<div style="margin-top:3px;">⚡ <b>สกิลพิเศษ:</b> ${activeTxt}</div>`;
+        inspectEl.style.display = 'block';
+      }
+
       function openCellDetailModal(cellNum, fallbackHtml) {
         const modal = document.getElementById('cell-detail-modal');
         const titleEl = document.getElementById('cell-detail-title');
         const bodyEl = document.getElementById('cell-detail-body');
+        const playersBox = document.getElementById('cell-players-box');
+        const iconsBox = document.getElementById('cell-players-icons');
+        const inspectEl = document.getElementById('cell-player-inspect');
         if (!modal || !titleEl || !bodyEl) return;
         titleEl.innerText = `📍 ข้อมูลช่องที่ ${cellNum}`;
         const liveHtml = getLiveCellInfoHtml(cellNum);
         bodyEl.innerHTML = fallbackHtml && (!cellEvents[cellNum] && cellNum !== 1 && cellNum !== 9 && cellNum !== 17 && cellNum !== 25)
           ? String(fallbackHtml).replace(/^ช่องที่\s*\d+\s*(?:<br\s*\/?>)?/i, '') || liveHtml
           : liveHtml;
+
+        const playersHere = (gameData && gameData.players)
+          ? gameData.players.filter(p => p.lives > 0 && p.pos === cellNum)
+          : [];
+        if (playersBox && iconsBox && inspectEl) {
+          iconsBox.innerHTML = '';
+          inspectEl.style.display = 'none';
+          if (playersHere.length > 0) {
+            playersBox.style.display = 'block';
+            playersHere.forEach(p => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.dataset.inspectPid = p.id;
+              btn.style.cssText = 'display:inline-flex; flex-direction:column; align-items:center; gap:3px; padding:6px 10px; border-radius:12px; border:2px solid #90caf9; background:#fff; cursor:pointer; font-family:Mali,sans-serif; transition:0.15s;';
+              const dispName = p.isBot ? formatBotDisplayName(p.name) : p.name;
+              btn.innerHTML = `<img id="cell-p-img-${p.id}" src="" style="width:40px; height:40px; border-radius:50%; object-fit:contain; background:#f5f5f5;"><span style="font-size:11.5px; font-weight:bold; color:#333; max-width:74px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${dispName}</span>`;
+              btn.onclick = () => inspectCellPlayer(p.id);
+              iconsBox.appendChild(btn);
+              applyClothSkinToElement(document.getElementById(`cell-p-img-${p.id}`), p.icon, p.skinFilter);
+            });
+          } else {
+            playersBox.style.display = 'none';
+          }
+        }
         modal.style.display = 'flex';
       }
       function closeCellDetailModal() {
