@@ -485,9 +485,9 @@ window.OFFLINE_GAME_CONFIG = {
     "it01": {
       "name": "ขวานเหล็ก",
       "type": "power_up",
-      "val": 100,
+      "val": 150,
       "icon": "🪓",
-      "price": 50
+      "price": 80
     },
     "it02": {
       "name": "ช้างเอราวัณ",
@@ -501,14 +501,14 @@ window.OFFLINE_GAME_CONFIG = {
       "type": "silence",
       "val": 0,
       "icon": "🔇",
-      "price": 100
+      "price": 120
     },
     "it04": {
       "name": "หยุดเวลา",
       "type": "skip_turn",
       "val": 0,
       "icon": "⏳",
-      "price": 100
+      "price": 120
     },
     "it05": {
       "name": "คันศรพิฆาต",
@@ -554,17 +554,17 @@ window.OFFLINE_GAME_CONFIG = {
     },
     "it11": {
       "name": "ศรพลายวาต",
-      "type": "move",
-      "val": 5,
+      "type": "move_boost_buff",
+      "val": 4,
       "icon": "💨",
-      "price": 300
+      "price": 250
     },
     "it12": {
       "name": "ศรนาคบาศ",
-      "type": "power_up",
-      "val": 500,
+      "type": "snare_bind",
+      "val": 400,
       "icon": "🐍",
-      "price": 300
+      "price": 350
     },
     "it13": {
       "name": "กำหนดชะตา",
@@ -589,10 +589,10 @@ window.OFFLINE_GAME_CONFIG = {
     },
     "it16": {
       "name": "ศรอัคนิวาต",
-      "type": "power_up",
-      "val": 700,
+      "type": "burn_strike",
+      "val": 1,
       "icon": "☄️",
-      "price": 500
+      "price": 550
     },
     "it17": {
       "name": "สลับตำแหน่ง",
@@ -631,10 +631,10 @@ window.OFFLINE_GAME_CONFIG = {
     },
     "it22": {
       "name": "ศรพรหมาสตร์",
-      "type": "power_up",
-      "val": 800,
+      "type": "pierce_shield",
+      "val": 0,
       "icon": "💥",
-      "price": 600
+      "price": 450
     },
     "it23": {
       "name": "ดูดเลือด",
@@ -645,17 +645,17 @@ window.OFFLINE_GAME_CONFIG = {
     },
     "it24": {
       "name": "ตรีศูล",
-      "type": "power_up",
-      "val": 1000,
+      "type": "power_surge_combat",
+      "val": 600,
       "icon": "🔱",
-      "price": 800
+      "price": 750
     },
     "it25": {
       "name": "น้ำยาฟื้นฟูเต็มขั้น",
       "type": "max_heal",
       "val": 0,
       "icon": "💖",
-      "price": 800
+      "price": 850
     },
     "it26": {
       "name": "วิญญาณสำรอง",
@@ -669,14 +669,14 @@ window.OFFLINE_GAME_CONFIG = {
       "type": "heal",
       "val": 1,
       "icon": "💧",
-      "price": 1000
+      "price": 750
     },
     "it28": {
       "name": "ศรวิษณุปาณัม",
-      "type": "damage",
+      "type": "pierce_damage",
       "val": 1,
       "icon": "⚡",
-      "price": 1000
+      "price": 1600
     },
     "it29": {
       "name": "เพิ่มพลัง",
@@ -697,14 +697,14 @@ window.OFFLINE_GAME_CONFIG = {
       "type": "attack",
       "val": 1,
       "icon": "⚔️",
-      "price": 1500
+      "price": 1400
     },
     "it32": {
       "name": "นิ้วเพชร",
-      "type": "damage",
-      "val": 1,
+      "type": "execute_low_hp",
+      "val": 2,
       "icon": "👆",
-      "price": 1500
+      "price": 1650
     },
     "it33": {
       "name": "พรพระอิศวร",
@@ -715,17 +715,17 @@ window.OFFLINE_GAME_CONFIG = {
     },
     "it34": {
       "name": "แว่นแก้ววิเศษ",
-      "type": "power_up",
+      "type": "reveal_heal_buff",
       "val": 350,
       "icon": "🦚",
-      "price": 200
+      "price": 300
     },
     "it35": {
       "name": "สังข์ทองมนต์ขลัง",
-      "type": "heal",
+      "type": "heal_shield",
       "val": 1,
       "icon": "🐚",
-      "price": 750
+      "price": 900
     },
     "it36": {
       "name": "เกราะสังข์เพชร",
@@ -736,24 +736,24 @@ window.OFFLINE_GAME_CONFIG = {
     },
     "it37": {
       "name": "ขลุ่ยพระอภัย",
-      "type": "silence",
-      "val": 0,
+      "type": "lullaby_slow",
+      "val": 200,
       "icon": "🪈",
-      "price": 180
+      "price": 250
     },
     "it38": {
       "name": "อาชาสีหมอก",
-      "type": "move",
+      "type": "dash_and_power",
       "val": 4,
       "icon": "🐎",
-      "price": 220
+      "price": 320
     },
     "it39": {
       "name": "กริชอาคม",
-      "type": "vampire",
-      "val": 0,
+      "type": "steal_power",
+      "val": 500,
       "icon": "🗡️",
-      "price": 700
+      "price": 550
     },
     "it40": {
       "name": "ตรีศูลพระศิวะ",
@@ -764,10 +764,10 @@ window.OFFLINE_GAME_CONFIG = {
     },
     "it41": {
       "name": "พวงมาลัยเสี่ยงทาย",
-      "type": "random_buff",
+      "type": "random_jackpot",
       "val": 0,
       "icon": "🌸",
-      "price": 240
+      "price": 320
     },
     "it42": {
       "name": "แก้วมณีโชติ",
@@ -778,8 +778,8 @@ window.OFFLINE_GAME_CONFIG = {
     },
     "it43": {
       "name": "ระฆังปลุกชีพ",
-      "type": "revive",
-      "val": 0,
+      "type": "phoenix_bell",
+      "val": 300,
       "icon": "🔔",
       "price": 950
     }
@@ -805,11 +805,11 @@ window.OFFLINE_GAME_CONFIG = {
       "skillVal": 350,
       "basePower": 250,
       "skill_name": "มนต์มหาละลวย",
-      "effect_type": "evade",
-      "activeSkillVal": 0,
-      "activeCost": 300,
+      "effect_type": "curse_silence",
+      "activeSkillVal": 2,
+      "activeCost": 400,
       "activeCooldown": 3,
-      "bio": "เศรษฐีผู้มั่งคั่งแห่งเมืองสุพรรณบุรี มีทรัพย์สมบัติมหาศาลและกลอุบายเอาตัวรอดได้ทุกสถานการณ์"
+      "bio": "เศรษฐีผู้มั่งคั่งแห่งเมืองสุพรรณบุรี มีทรัพย์สมบัติมหาศาลและมนต์มหาละลวยสะกดคู่แข่งให้สิ้นฤทธิ์"
     },
     {
       "name": "นางวันทอง",
@@ -830,38 +830,38 @@ window.OFFLINE_GAME_CONFIG = {
       "skillType": "quiz_master",
       "skillVal": 0,
       "basePower": 250,
-      "skill_name": "สังข์ทองพิฆาต",
-      "effect_type": "crit_execute",
-      "activeSkillVal": 2,
-      "activeCost": 950,
-      "activeCooldown": 4,
-      "bio": "เจ้าชายในหอยสังข์ผู้เชี่ยวชาญมนต์จินดามณี มีปัญญาเป็นเลิศและเปี่ยมด้วยพลังซ่อนเร้นใต้รูปเงาะ"
+      "skill_name": "มนต์จินดามณีเรียกทรัพย์",
+      "effect_type": "power_burst_aoe",
+      "activeSkillVal": 450,
+      "activeCost": 500,
+      "activeCooldown": 3,
+      "bio": "เจ้าชายในหอยสังข์ผู้เชี่ยวชาญมนต์จินดามณี มีปัญญาเป็นเลิศและเรียกทรัพย์พลังเวทย์ข่มคู่แข่งรอบกระดาน"
     },
     {
       "name": "นางรจนา",
       "img": "https://i.postimg.cc/7ZLVFt22/นางรจนา.png",
-      "skillType": "passive_heal",
-      "skillVal": 0,
+      "skillType": "chest_gold",
+      "skillVal": 300,
       "basePower": 300,
       "skill_name": "เสี่ยงพวงมาลัย",
       "effect_type": "pull_target",
       "activeSkillVal": 0,
       "activeCost": 400,
       "activeCooldown": 3,
-      "bio": "ธิดาองค์สุดท้องแห่งท้าวสามล ผู้มองเห็นทองแท้ภายในรูปเงาะป่า เชี่ยวชาญการเชื่อมสายใยดึงคู่ต่อสู้"
+      "bio": "ธิดาองค์สุดท้องแห่งท้าวสามล ผู้มองเห็นทองแท้ภายในรูปเงาะป่า เปิดหีบสมบัติรับโชคพิเศษและดึงคู่ต่อสู้ด้วยพวงมาลัย"
     },
     {
       "name": "เงาะป่า",
       "img": "https://i.postimg.cc/tCkkmGYg/เงาะป_า.png",
-      "skillType": "escape_artist",
-      "skillVal": 0,
+      "skillType": "regen_turn",
+      "skillVal": 1,
       "basePower": 300,
       "skill_name": "ถอดรูปเงาะทอง",
       "effect_type": "buff_stats",
       "activeSkillVal": 1050,
       "activeCost": 600,
       "activeCooldown": 3,
-      "bio": "ร่างจำแลงของพระสังข์ที่ซ่อนกายาเนื้อทองไว้ เมื่อถึงคราวคับขันจะถอดรูปเปล่งออร่าพลังมหาศาล"
+      "bio": "ร่างจำแลงของพระสังข์ที่ซ่อนกายาเนื้อทองไว้ ฟื้นฟูพลังชีวิตอัตโนมัติและถอดรูปเปล่งออร่าพลังมหาศาล"
     },
     {
       "name": "พระราม",
@@ -944,15 +944,15 @@ window.OFFLINE_GAME_CONFIG = {
     {
       "name": "พาลี",
       "img": "https://i.postimg.cc/rm5C1vBM/พาล.png",
-      "skillType": "extra_item_slot",
-      "skillVal": 0,
+      "skillType": "critical_pvp",
+      "skillVal": 250,
       "basePower": 300,
       "skill_name": "พรพระอิศวรทอนกำลัง",
-      "effect_type": "break_buff",
+      "effect_type": "half_op_power",
       "activeSkillVal": 0,
-      "activeCost": 350,
-      "activeCooldown": 2,
-      "bio": "กษัตริย์วานรแห่งขีดขินผู้ได้รับพรลดทอนกำลังศัตรูลงกึ่งหนึ่ง เชี่ยวชาญการสลายบัฟคู่แข่ง"
+      "activeCost": 650,
+      "activeCooldown": 4,
+      "bio": "กษัตริย์วานรแห่งขีดขินผู้ได้รับพรลดทอนกำลังศัตรูลงกึ่งหนึ่ง ดุดันในศึก PvP และทอนพลังคู่แข่งครึ่งหนึ่งได้ทันที"
     },
     {
       "name": "สุครีพ",
@@ -1048,15 +1048,15 @@ window.OFFLINE_GAME_CONFIG = {
     {
       "name": "ผีเสื้อสมุทร",
       "img": "https://i.postimg.cc/vZmzJ2Vk/ผ_เส_อสม_ทร.png",
-      "skillType": "roll_bonus",
-      "skillVal": 1,
+      "skillType": "tax_exempt",
+      "skillVal": 150,
       "basePower": 350,
       "skill_name": "ม่านหมอกอสูรทะเล",
       "effect_type": "invis",
       "activeSkillVal": 0,
       "activeCost": 350,
       "activeCooldown": 3,
-      "bio": "ยักษีผู้พิทักษ์ท้องสมุทร สามารถซ่อนกายาในเกลียวคลื่นและกู่ก้องพลังอาคมแห่งห้วงน้ำ"
+      "bio": "ยักษีเจ้าแห่งท้องสมุทร ไม่ตกเป็นเป้าภาษีจันทรุปราคา ซ่อนกายาในม่านหมอกและอาศัยแรงคลื่นพลิกศึก"
     },
     {
       "name": "ม้านิลมังกร",

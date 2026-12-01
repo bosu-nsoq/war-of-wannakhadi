@@ -1,4 +1,7 @@
 const SHEET_ID = '1XgL6X-wMNnhXyoOVBPcQhFVQBScbxulk9wNlRlZHqX0';
+const LIBRARY_SHEET_ID = '1YeDC4uoZI2z8OT3XFzvSHBHiyIDEelPizeSJrc5sbEs';
+const LIBRARY_TAB_NAME = 'Students';
+const USERS_SHEET_NAME = 'Users';
 const ROOM_CACHE_TTL = 21600; // 6 hours
 const CONFIG_CACHE_TTL = 30;  // 30 seconds
 
@@ -11,7 +14,12 @@ const ALLOWED_API_ACTIONS = {
   getGameState: true,
   updateGameState: true,
   useActiveSkill: true,
-  sendSticker: true
+  sendSticker: true,
+  loginUser: true,
+  getUserProfile: true,
+  updateUserAvatar: true,
+  recordUserMatchResult: true,
+  syncAllUpdatesToSheet: true
 };
 
 function jsonResponse(obj) {
@@ -282,6 +290,11 @@ function buildPlayerObject(id, playerName, characterObj, isBot) {
     pos: 1,
     power: initPower,
     basePower: basePower,
+    itemsUsed: 0,
+    bossKills: 0,
+    pvpKills: 0,
+    deaths: 0,
+    tempBuff: 0,
     lives: initLives,
     maxLives: initLives,
     icon: characterObj.img,
@@ -338,6 +351,7 @@ function createRoom(playerName, characterObj) {
     const initialData = {
       v: 1,
       round: 1,
+      matchId: 'm_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
       players: [buildPlayerObject(0, playerName, characterObj, false)],
       turn: 0,
       status: 'Waiting',
@@ -552,6 +566,7 @@ function useActiveSkill(roomCode, playerId, targetId) {
       ? gameData.players.find(p => p.id === targetId)
       : null;
 
+    const targetWasAlive = target ? (target.lives > 0) : false;
     player.status = player.status || [];
     if (target) target.status = target.status || [];
 
@@ -565,6 +580,9 @@ function useActiveSkill(roomCode, playerId, targetId) {
       if (tIndex !== -1) {
         gameData.players[tIndex] = skillResult.target;
         handleServerPlayerDeath(gameData.players[tIndex], gameData);
+        if (targetWasAlive && gameData.players[tIndex].lives <= 0 && target.id !== player.id) {
+          gameData.players[playerIndex].pvpKills = (gameData.players[playerIndex].pvpKills || 0) + 1;
+        }
       }
     }
     handleServerPlayerDeath(gameData.players[playerIndex], gameData);
@@ -576,9 +594,10 @@ function useActiveSkill(roomCode, playerId, targetId) {
     gameData.broadcast = {
       id: Date.now(),
       pId: playerId,
-      title: '⚡ ' + player.name + ' ใช้สกิล' + targetLabel + '!',
-      desc: player.skill_name,
-      img: '✨'
+      title: '⚡ ' + player.name,
+      desc: 'กำลังใช้ ' + player.skill_name + targetLabel,
+      img: '✨',
+      fxType: effectType
     };
 
     // Check survivor win condition
@@ -800,6 +819,11 @@ function executeActiveSkill(skillName, caster, target, gameState) {
     case 'buff_stats':
       caster.power += (caster.activeSkillVal > 0 ? caster.activeSkillVal : 300);
       break;
+    case 'half_op_power':
+      if (target && !target.immune && target.skillType !== 'item_immunity') {
+        target.power = Math.floor(target.power / 2);
+      }
+      break;
 
     // ---------------- กลุ่มควบคุมกระดานและการเคลื่อนที่ ----------------
     case 'pull_target':
@@ -912,18 +936,18 @@ function syncAllUpdatesToSheet() {
 
   const charBalance = {
     'ขุนแผน': { basePower: 300, activeCost: 950, activeCooldown: 4, bio: 'ยอดขุนพลแห่งกรุงศรีอยุธยา ผู้เปี่ยมด้วยวิชาอาคมและดาบฟ้าฟื้น คู่ใจม้าสีหมอก เก่งกาจทั้งการศึกและการประลองพลังเวทย์' },
-    'ขุนช้าง': { basePower: 250, skillVal: 350, activeSkillVal: 0, activeCost: 300, activeCooldown: 3, bio: 'เศรษฐีผู้มั่งคั่งแห่งเมืองสุพรรณบุรี มีทรัพย์สมบัติมหาศาลและกลอุบายเอาตัวรอดได้ทุกสถานการณ์' },
+    'ขุนช้าง': { basePower: 250, skillVal: 350, skill_name: 'มนต์มหาละลวย', effect_type: 'curse_silence', activeSkillVal: 2, activeCost: 400, activeCooldown: 3, bio: 'เศรษฐีผู้มั่งคั่งแห่งเมืองสุพรรณบุรี มีทรัพย์สมบัติมหาศาลและมนต์มหาละลวยสะกดคู่แข่งให้สิ้นฤทธิ์' },
     'นางวันทอง': { basePower: 300, skill_name: 'ควบม้าสีหมอก', effect_type: 'move_boost', activeSkillVal: 4, activeCost: 250, activeCooldown: 2, bio: 'สตรีงามผู้กุมหัวใจสองขุนศึกแห่งเสภาขุนช้างขุนแผน คล่องแคล่วในการเคลื่อนที่และสะสมของวิเศษ' },
-    'พระสังข์': { basePower: 250, skill_name: 'สังข์ทองพิฆาต', effect_type: 'crit_execute', activeSkillVal: 2, activeCost: 950, activeCooldown: 4, bio: 'เจ้าชายในหอยสังข์ผู้เชี่ยวชาญมนต์จินดามณี มีปัญญาเป็นเลิศและเปี่ยมด้วยพลังซ่อนเร้นใต้รูปเงาะ' },
-    'นางรจนา': { basePower: 300, skill_name: 'เสี่ยงพวงมาลัย', effect_type: 'pull_target', activeCost: 400, activeCooldown: 3, bio: 'ธิดาองค์สุดท้องแห่งท้าวสามล ผู้มองเห็นทองแท้ภายในรูปเงาะป่า เชี่ยวชาญการเชื่อมสายใยดึงคู่ต่อสู้' },
-    'เงาะป่า': { basePower: 300, skill_name: 'ถอดรูปเงาะทอง', effect_type: 'buff_stats', activeSkillVal: 1050, activeCost: 600, activeCooldown: 3, bio: 'ร่างจำแลงของพระสังข์ที่ซ่อนกายาเนื้อทองไว้ เมื่อถึงคราวคับขันจะถอดรูปเปล่งออร่าพลังมหาศาล' },
+    'พระสังข์': { basePower: 250, skill_name: 'มนต์จินดามณีเรียกทรัพย์', effect_type: 'power_burst_aoe', activeSkillVal: 450, activeCost: 500, activeCooldown: 3, bio: 'เจ้าชายในหอยสังข์ผู้เชี่ยวชาญมนต์จินดามณี มีปัญญาเป็นเลิศและเรียกทรัพย์พลังเวทย์ข่มคู่แข่งรอบกระดาน' },
+    'นางรจนา': { basePower: 300, skillType: 'chest_gold', skillVal: 300, skill_name: 'เสี่ยงพวงมาลัย', effect_type: 'pull_target', activeCost: 400, activeCooldown: 3, bio: 'ธิดาองค์สุดท้องแห่งท้าวสามล ผู้มองเห็นทองแท้ภายในรูปเงาะป่า เปิดหีบสมบัติรับโชคพิเศษและดึงคู่ต่อสู้ด้วยพวงมาลัย' },
+    'เงาะป่า': { basePower: 300, skillType: 'regen_turn', skillVal: 1, skill_name: 'ถอดรูปเงาะทอง', effect_type: 'buff_stats', activeSkillVal: 1050, activeCost: 600, activeCooldown: 3, bio: 'ร่างจำแลงของพระสังข์ที่ซ่อนกายาเนื้อทองไว้ ฟื้นฟูพลังชีวิตอัตโนมัติและถอดรูปเปล่งออร่าพลังมหาศาล' },
     'พระราม': { basePower: 300, skill_name: 'ศรพรหมาสตร์สยบมาร', effect_type: 'break_buff', activeCost: 350, activeCooldown: 2, bio: 'อวตารแห่งพระนารายณ์ ผู้นำทัพธรรมแห่งกรุงอโยธยา ทรงพลังทำลายม่านอาคมและปราบปรามจอมอสูรได้เด็ดขาด' },
     'พระลักษณ์': { basePower: 300, skillVal: 150, skill_name: 'เกราะเพชรเจ็ดสี', effect_type: 'immune', activeCost: 600, activeCooldown: 3, bio: 'พระอนุชาคู่พระทัยของพระราม มีจิตใจมั่นคงภักดี รอบรู้คาถาป้องกันภัยอันตราย' },
     'นางสีดา': { basePower: 300, skill_name: 'ลุยไฟพิสูจน์รัก', effect_type: 'evade', activeCost: 300, activeCooldown: 3, bio: 'อัครมเหสีผู้บริสุทธิ์แห่งพระราม เปี่ยมด้วยความศรัทธาอันแรงกล้า สามารถแคล้วคลาดจากภยันตรายทั้งปวง' },
     'ทศกัณฐ์': { basePower: 250, skillVal: 1, skill_name: 'กำแพงกรุงลงกา', effect_type: 'shield_hp', activeCost: 450, activeCooldown: 3, bio: 'เจ้ากรุงลงกาผู้มีสิบพักตร์ยี่สิบกร แข็งแกร่งด้วยพลังชีวิตอันมหาศาลและปราการคุ้มกันภัย' },
     'ไมยราพ': { basePower: 300, skill_name: 'ถอดดวงใจไว้ตรีกูฏ', effect_type: 'revive', activeSkillVal: 1, activeCost: 700, activeCooldown: 4, bio: 'พญายักษ์เจ้าแห่งเมืองบาดาล ผู้เรืองเวทย์วิชาสะกดทัพและถอดดวงใจไว้เป็นอมตะ' },
     'หนุมาน': { basePower: 300, skillVal: 200, skill_name: 'พยุหะวานรชาญสมร', effect_type: 'steal_money', activeSkillVal: 600, activeCost: 300, activeCooldown: 3, bio: 'ทหารเอกวานรเผือกบุตรพระพาย ฉลาดหลักแหลม คล่องแคล่ว และเก็บเกี่ยวพลังได้ทุกศึก' },
-    'พาลี': { basePower: 300, skill_name: 'พรพระอิศวรทอนกำลัง', effect_type: 'break_buff', activeCost: 350, activeCooldown: 2, bio: 'กษัตริย์วานรแห่งขีดขินผู้ได้รับพรลดทอนกำลังศัตรูลงกึ่งหนึ่ง เชี่ยวชาญการสลายบัฟคู่แข่ง' },
+    'พาลี': { basePower: 300, skillType: 'critical_pvp', skillVal: 250, skill_name: 'พรพระอิศวรทอนกำลัง', effect_type: 'half_op_power', activeSkillVal: 0, activeCost: 650, activeCooldown: 4, bio: 'กษัตริย์วานรแห่งขีดขินผู้ได้รับพรลดทอนกำลังศัตรูลงกึ่งหนึ่ง ดุดันในศึก PvP และทอนพลังคู่แข่งครึ่งหนึ่งได้ทันที' },
     'สุครีพ': { basePower: 300, skill_name: 'ขวานฟ้าถล่มลงกา', effect_type: 'damage_stun', activeSkillVal: 1, activeCost: 900, activeCooldown: 4, bio: 'ขุนพลวานรสีชาดผู้ซื่อสัตย์แห่งกองทัพพระราม มีเกราะกำบังและหมัดสายฟ้าอันดุดัน' },
     'อิเหนา': { basePower: 300, skill_name: 'กริชระเด่นมนตรี', effect_type: 'steal_buff', activeCost: 450, activeCooldown: 3, bio: 'ระเด่นมนตรีแห่งกุเรปัน ผู้สง่างามและเจนจัดในการช่วงชิงความได้เปรียบจากศัตรู' },
     'นางบุษบา': { basePower: 300, skill_name: 'มนต์จันทราบริสุทธิ์', effect_type: 'cleanse_heal', activeSkillVal: 2, activeCost: 600, activeCooldown: 3, bio: 'เจ้าหญิงผู้เลอโฉมแห่งดาหา มีเมตตาบริสุทธิ์ช่วยชะล้างคำสาปและฟื้นฟูพลังชีวิตได้อย่างงดงาม' },
@@ -931,7 +955,7 @@ function syncAllUpdatesToSheet() {
     'สุดสาคร': { basePower: 300, skill_name: 'ไม้เท้ากายสิทธิ์เจรจา', effect_type: 'cancel_combat', activeCost: 300, activeCooldown: 3, bio: 'โอรสแห่งพระอภัยมณี ผู้เติบโตด้วยวิชาจากพระฤๅษี ฉลาดรู้ทันเล่ห์กลและรอดพ้นการปะทะได้' },
     'นางเงือก': { basePower: 300, skillVal: 2, skill_name: 'คลื่นสมุทรบาดาล', effect_type: 'damage_water', activeSkillVal: 1, activeCost: 650, activeCooldown: 3, bio: 'ราชินีแห่งท้องทะเลอันกว้างใหญ่ เคลื่อนไหวในกระแสน้ำได้รวดเร็วและเรียกคลื่นซัดศัตรู' },
     'พระฤๅษี': { basePower: 300, skill_name: 'น้ำทิพย์เกาะแก้วพิสดาร', effect_type: 'heal_aoe', activeSkillVal: 1, activeCost: 450, activeCooldown: 3, bio: 'มหาฤๅษีผู้ทรงศีลแห่งเกาะแก้วพิสดาร เปี่ยมด้วยเมตตาและศาสตร์แห่งการปรุงยาโอสถวิเศษ' },
-    'ผีเสื้อสมุทร': { basePower: 350, skillVal: 1, skill_name: 'ม่านหมอกอสูรทะเล', effect_type: 'invis', activeCost: 350, activeCooldown: 3, bio: 'ยักษีผู้พิทักษ์ท้องสมุทร สามารถซ่อนกายาในเกลียวคลื่นและกู่ก้องพลังอาคมแห่งห้วงน้ำ' },
+    'ผีเสื้อสมุทร': { basePower: 350, skillType: 'tax_exempt', skillVal: 150, skill_name: 'ม่านหมอกอสูรทะเล', effect_type: 'invis', activeCost: 350, activeCooldown: 3, bio: 'ยักษีเจ้าแห่งท้องสมุทร ไม่ตกเป็นเป้าภาษีจันทรุปราคา ซ่อนกายาในม่านหมอกและอาศัยแรงคลื่นพลิกศึก' },
     'ม้านิลมังกร': { basePower: 300, skill_name: 'เขี้ยวเพชรสลับมิติ', effect_type: 'swap_pos', activeCost: 400, activeCooldown: 3, bio: 'สัตว์วิเศษคู่กายสุดสาคร เกล็ดนิลฟันเพชร กินแต่หินผา วิ่งทะยานข้ามมิติสลับที่ได้ดังใจนึก' },
     'พระอิศวร': { basePower: 250, skill_name: 'เนตรอัคคีบรรลัยกัลป์', effect_type: 'burn_area', activeSkillVal: 1, activeCost: 550, activeCooldown: 3, bio: 'มหาเทพผู้สร้างและทำลาย แวดล้อมด้วยเปลวเพลิงอมตะ ไม่มีมนต์ดำหรือไอเท็มใดกล้ำกรายได้' },
     'พระนารายณ์': { basePower: 300, skill_name: 'จักรนารายณ์สะท้อนเวทย์', effect_type: 'reflect', activeCost: 500, activeCooldown: 3, bio: 'มหาเทพผู้พิทักษ์จักรวาล มีสังข์ จักร คทา ตรีศูล ป้องกันภัยพิบัติโลกและสะท้อนการโจมตี' },
@@ -942,18 +966,32 @@ function syncAllUpdatesToSheet() {
   };
 
   const itemBalance = {
-    it01: { val: 100, price: 50 },
-    it03: { price: 100 },
-    it04: { price: 100 },
-    it05: { val: 300, price: 150 },
-    it12: { val: 500, price: 300 },
-    it14: { val: 500, price: 800 },
-    it16: { val: 700, price: 500 },
-    it22: { val: 800, price: 600 },
-    it24: { val: 1000, price: 800 },
-    it25: { price: 800 },
-    it27: { price: 1000 },
-    it33: { price: 2000 }
+    it01: { type: 'power_up', val: 150, price: 80 },
+    it03: { type: 'silence', val: 0, price: 120 },
+    it04: { type: 'skip_turn', val: 0, price: 120 },
+    it05: { type: 'power_down_single', val: 300, price: 150 },
+    it11: { type: 'move_boost_buff', val: 4, price: 250 },
+    it12: { type: 'snare_bind', val: 400, price: 350 },
+    it14: { type: 'power_down_all', val: 500, price: 800 },
+    it16: { type: 'burn_strike', val: 1, price: 550 },
+    it22: { type: 'pierce_shield', val: 0, price: 450 },
+    it24: { type: 'power_surge_combat', val: 600, price: 750 },
+    it25: { type: 'max_heal', val: 0, price: 850 },
+    it27: { type: 'heal', val: 1, price: 750 },
+    it28: { type: 'pierce_damage', val: 1, price: 1600 },
+    it31: { type: 'attack', val: 1, price: 1400 },
+    it32: { type: 'execute_low_hp', val: 2, price: 1650 },
+    it33: { type: 'double_power', val: 0, price: 2000 },
+    it34: { type: 'reveal_heal_buff', val: 350, price: 300 },
+    it35: { type: 'heal_shield', val: 1, price: 900 },
+    it36: { type: 'shield_all', val: 1, price: 650 },
+    it37: { type: 'lullaby_slow', val: 200, price: 250 },
+    it38: { type: 'dash_and_power', val: 4, price: 320 },
+    it39: { type: 'steal_power', val: 500, price: 550 },
+    it40: { type: 'x3_power', val: 0, price: 1600 },
+    it41: { type: 'random_jackpot', val: 0, price: 320 },
+    it42: { type: 'half_op_power', val: 0, price: 950 },
+    it43: { type: 'phoenix_bell', val: 300, price: 950 }
   };
 
   const sheetC = ss.getSheetByName('Characters') || ss.getSheetByName('Charaters') || ss.getSheetByName('ตัวละคร');
@@ -964,6 +1002,7 @@ function syncAllUpdatesToSheet() {
       const name = dataC[i][0] ? dataC[i][0].toString().trim() : '';
       const patch = charBalance[name];
       if (!patch) continue;
+      if (patch.skillType !== undefined) sheetC.getRange(i + 1, 3).setValue(patch.skillType);
       if (patch.skillVal !== undefined) sheetC.getRange(i + 1, 4).setValue(patch.skillVal);
       if (patch.basePower !== undefined) sheetC.getRange(i + 1, 5).setValue(patch.basePower);
       if (patch.bio !== undefined) sheetC.getRange(i + 1, 12).setValue(patch.bio);
@@ -989,16 +1028,16 @@ function syncAllUpdatesToSheet() {
 
   const sheetI = ss.getSheetByName('Items');
   const newItems = [
-    ['it34', 'แว่นแก้ววิเศษ', 'power_up', 350, '🦚', 200],
-    ['it35', 'สังข์ทองมนต์ขลัง', 'heal', 1, '🐚', 750],
+    ['it34', 'แว่นแก้ววิเศษ', 'reveal_heal_buff', 350, '🦚', 300],
+    ['it35', 'สังข์ทองมนต์ขลัง', 'heal_shield', 1, '🐚', 900],
     ['it36', 'เกราะสังข์เพชร', 'shield_all', 1, '🛡️', 650],
-    ['it37', 'ขลุ่ยพระอภัย', 'silence', 0, '🪈', 180],
-    ['it38', 'อาชาสีหมอก', 'move', 4, '🐎', 220],
-    ['it39', 'กริชอาคม', 'vampire', 0, '🗡️', 700],
+    ['it37', 'ขลุ่ยพระอภัย', 'lullaby_slow', 200, '🪈', 250],
+    ['it38', 'อาชาสีหมอก', 'dash_and_power', 4, '🐎', 320],
+    ['it39', 'กริชอาคม', 'steal_power', 500, '🗡️', 550],
     ['it40', 'ตรีศูลพระศิวะ', 'x3_power', 0, '🔱', 1600],
-    ['it41', 'พวงมาลัยเสี่ยงทาย', 'random_buff', 0, '🌸', 240],
+    ['it41', 'พวงมาลัยเสี่ยงทาย', 'random_jackpot', 0, '🌸', 320],
     ['it42', 'แก้วมณีโชติ', 'half_op_power', 0, '💎', 950],
-    ['it43', 'ระฆังปลุกชีพ', 'revive', 0, '🔔', 950]
+    ['it43', 'ระฆังปลุกชีพ', 'phoenix_bell', 300, '🔔', 950]
   ];
   if (sheetI) {
     const dataI = sheetI.getDataRange().getValues();
@@ -1008,6 +1047,7 @@ function syncAllUpdatesToSheet() {
       if (id) existingItemIds[id] = true;
       const patch = itemBalance[id];
       if (!patch) continue;
+      if (patch.type !== undefined) sheetI.getRange(i + 1, 3).setValue(patch.type);
       if (patch.val !== undefined) sheetI.getRange(i + 1, 4).setValue(patch.val);
       if (patch.price !== undefined) sheetI.getRange(i + 1, 6).setValue(patch.price);
     }
@@ -1092,7 +1132,7 @@ function syncAllUpdatesToSheet() {
     ['Passive', 'last_stand', 500, 0, 0, 'ฮึดสู้คืน 1 ดวงพร้อมพลังเพิ่มเมื่อใกล้ตาย 1 ครั้ง'],
     ['Passive', 'shop_investor', 500, 0, 0, 'รับพลังเพิ่มทุกครั้งที่ตกช่องร้านค้า'],
     ['Passive (ใหม่)', 'critical_pvp', 25, 0, 0, 'มีโอกาส % (เช่น 25%) สร้างความเสียหาย PvP เป็น 2 เท่า'],
-    ['Passive (ใหม่)', 'regen_turn', 4, 0, 0, 'ฟื้นพลังชีวิต +1 ดวงอัตโนมัติทุกๆ 4 รอบเมื่อเริ่มตา'],
+    ['Passive (ใหม่)', 'regen_turn', 1, 0, 0, 'ฟื้นฟูพลังชีวิต +1 ดวงอัตโนมัติเมื่อเริ่มเทิร์นหากเลือดไม่เต็ม'],
     ['Passive (ใหม่)', 'tax_exempt', 150, 0, 0, 'ยกเว้นภาษีจันทรุปราคา 10% และรับโบนัสพลังแทน'],
     ['Passive (ใหม่)', 'chest_gold', 300, 0, 0, 'ได้รับพลังเวทย์เพิ่มเมื่อเปิดหีบสมบัติ'],
     ['Passive (ใหม่)', 'skill_discount', 30, 0, 0, 'ลดค่าร่ายสกิลพิเศษ (Active) ลงตาม % (ค่าแนะนำ 30%)'],
@@ -1111,6 +1151,7 @@ function syncAllUpdatesToSheet() {
     ['Active', 'swap_pos', 0, 400, 3, 'สลับตำแหน่งกับเป้าหมาย'],
     ['Active', 'reduce_dice', 1, 250, 2, 'ลดระยะเดินเป้าหมายลง 2 ช่อง'],
     ['Active', 'break_buff', 0, 350, 2, 'ล้างโล่/อมตะ/หลบ/สะท้อนของเป้าหมาย'],
+    ['Active', 'half_op_power', 0, 650, 4, 'ทอนพลังเวทย์ของเป้าหมายลงครึ่งหนึ่ง (หารสอง)'],
     ['Active', 'steal_buff', 0, 450, 3, 'ขโมยโล่/อมตะ/หลบ/สะท้อนของเป้าหมาย'],
     ['Active', 'shield_hp', 1, 450, 3, 'กางโล่ป้องกัน 1 ครั้ง'],
     ['Active', 'evade', 0, 300, 3, 'ซ่อนตัวหลบการปะทะ 1 ครั้ง'],
@@ -1125,12 +1166,256 @@ function syncAllUpdatesToSheet() {
     ['Active', 'reveal_map', 850, 500, 3, 'หลบหลีกพร้อมเพิ่มพลังให้ตัวเอง'],
     ['Active (ใหม่)', 'heal_self', 2, 450, 3, 'ฟื้นฟูพลังชีวิตให้ตัวเองเท่านั้น +2 ดวง'],
     ['Active (ใหม่)', 'steal_life', 1, 750, 4, 'ดูดพลังชีวิตเป้าหมาย 1 ดวงมาเพิ่มให้ตัวเอง'],
-    ['Active (ใหม่)', 'power_burst_aoe', 400, 500, 3, 'ลดพลังเวทย์คู่แข่งทุกคนบนกระดาน 400✨'],
+    ['Active (ใหม่)', 'power_burst_aoe', 450, 500, 3, 'เพิ่มพลังตัวเอง +450✨ และลดพลังคู่แข่งทุกคน 250✨'],
     ['Active (ใหม่)', 'dash_double', 150, 350, 3, 'รับสิทธิ์ทอยเต๋า 2 ลูกในเทิร์นนี้ + พลัง 150✨'],
-    ['Active (ใหม่)', 'curse_silence', 2, 400, 3, 'ทำให้เป้าหมายติดใบ้ 2 เทิร์น และลดพลัง 200✨']
+    ['Active (ใหม่)', 'curse_silence', 2, 400, 3, 'ทำให้เป้าหมายติดใบ้ 2 เทิร์น และหยุดเดิน 1 เทิร์น']
   ];
   libSheet.getRange(1, 1, libRows.length, 6).setValues(libRows);
 
+  getOrCreateUsersSheet(ss);
   CacheService.getScriptCache().remove('wow_game_config');
-  return { success: true, msg: 'อัปเดตสมดุล ชื่อสกิล คอลัมน์ Bio และชีต SkillLibrary เรียบร้อย!' };
+  return { success: true, msg: 'อัปเดตสมดุล สกิล/ไอเท็มไม่ซ้ำ คอลัมน์ Bio และชีต Users/SkillLibrary เรียบร้อย!' };
+}
+
+function getOrCreateUsersSheet(ss) {
+  let sheet = ss.getSheetByName(USERS_SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(USERS_SHEET_NAME);
+    sheet.appendRow(['UserID', 'Name', 'Class', 'GamesPlayed', 'Wins', 'PvPKills', 'GameScore', 'Avatar', 'LastUpdated', 'LastMatchId']);
+  } else if (sheet.getLastRow() === 0) {
+    sheet.appendRow(['UserID', 'Name', 'Class', 'GamesPlayed', 'Wins', 'PvPKills', 'GameScore', 'Avatar', 'LastUpdated', 'LastMatchId']);
+  }
+  return sheet;
+}
+
+function findStudentInLibrarySheet(userId) {
+  const code = String(userId || '').trim();
+  if (!code) return { ok: false, error: 'กรุณากรอกรหัสผู้ใช้งาน' };
+  let libSS = null;
+  try {
+    libSS = SpreadsheetApp.openById(LIBRARY_SHEET_ID);
+  } catch (e) {
+    return { ok: false, error: 'ไม่สามารถเชื่อมต่อ Google Sheet ห้องสมุดได้ (' + e.message + ')' };
+  }
+  if (!libSS) return { ok: false, error: 'ไม่พบไฟล์ Google Sheet ห้องสมุด' };
+  const sheet = libSS.getSheetByName(LIBRARY_TAB_NAME);
+  if (!sheet) return { ok: false, error: 'ไม่พบแท็บชื่อ "' + LIBRARY_TAB_NAME + '" ในชีตห้องสมุด' };
+
+  const values = sheet.getDataRange().getValues();
+  const norm = code.toLowerCase();
+  for (let i = 1; i < values.length; i++) {
+    const cellId = String(values[i][0] !== undefined ? values[i][0] : '').trim();
+    if (cellId && cellId.toLowerCase() === norm) {
+      return {
+        ok: true,
+        sheet: sheet,
+        rowIndex: i + 1,
+        id: cellId,
+        name: String(values[i][1] || '').trim(),
+        className: String(values[i][2] || '').trim(),
+        score: Number(values[i][3]) || 0
+      };
+    }
+  }
+  return { ok: false, error: 'ไม่พบรหัสผู้ใช้งาน "' + code + '" ในระบบห้องสมุด' };
+}
+
+function findOrCreateGameUserRow(usersSheet, studentInfo) {
+  const data = usersSheet.getDataRange().getValues();
+  const norm = String(studentInfo.id).trim().toLowerCase();
+  for (let i = 1; i < data.length; i++) {
+    const rowId = String(data[i][0] !== undefined ? data[i][0] : '').trim();
+    if (rowId && rowId.toLowerCase() === norm) {
+      const rowNum = i + 1;
+      if (studentInfo.name && String(data[i][1] || '').trim() !== studentInfo.name) {
+        usersSheet.getRange(rowNum, 2).setValue(studentInfo.name);
+      }
+      if (studentInfo.className && String(data[i][2] || '').trim() !== studentInfo.className) {
+        usersSheet.getRange(rowNum, 3).setValue(studentInfo.className);
+      }
+      return {
+        rowIndex: rowNum,
+        id: rowId,
+        name: studentInfo.name || String(data[i][1] || '').trim(),
+        className: studentInfo.className || String(data[i][2] || '').trim(),
+        gamesPlayed: Number(data[i][3]) || 0,
+        wins: Number(data[i][4]) || 0,
+        kills: Number(data[i][5]) || 0,
+        gameScore: Number(data[i][6]) || 0,
+        avatar: String(data[i][7] || '').trim(),
+        lastMatchId: String(data[i][9] || '').trim()
+      };
+    }
+  }
+
+  usersSheet.appendRow([
+    studentInfo.id,
+    studentInfo.name || '',
+    studentInfo.className || '',
+    0,
+    0,
+    0,
+    0,
+    '',
+    new Date(),
+    ''
+  ]);
+  const newRowIdx = usersSheet.getLastRow();
+  return {
+    rowIndex: newRowIdx,
+    id: studentInfo.id,
+    name: studentInfo.name || '',
+    className: studentInfo.className || '',
+    gamesPlayed: 0,
+    wins: 0,
+    kills: 0,
+    gameScore: 0,
+    avatar: '',
+    lastMatchId: ''
+  };
+}
+
+function loginUser(userId) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(8000)) return { success: false, msg: 'เซิร์ฟเวอร์กำลังยุ่ง กรุณาลองใหม่' };
+  try {
+    const stu = findStudentInLibrarySheet(userId);
+    if (!stu.ok) return { success: false, msg: stu.error };
+    const ss = getSS();
+    if (!ss) return { success: false, msg: 'เชื่อมต่อฐานข้อมูลเกมไม่ได้' };
+    const usersSheet = getOrCreateUsersSheet(ss);
+    const uRow = findOrCreateGameUserRow(usersSheet, stu);
+    return {
+      success: true,
+      user: {
+        id: uRow.id,
+        name: uRow.name,
+        className: uRow.className,
+        libraryScore: stu.score,
+        gamesPlayed: uRow.gamesPlayed,
+        wins: uRow.wins,
+        kills: uRow.kills,
+        gameScore: uRow.gameScore,
+        avatar: uRow.avatar
+      }
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function getUserProfile(userId) {
+  const stu = findStudentInLibrarySheet(userId);
+  if (!stu.ok) return { success: false, msg: stu.error };
+  const ss = getSS();
+  if (!ss) return { success: false, msg: 'เชื่อมต่อฐานข้อมูลเกมไม่ได้' };
+  const usersSheet = getOrCreateUsersSheet(ss);
+  const uRow = findOrCreateGameUserRow(usersSheet, stu);
+  return {
+    success: true,
+    user: {
+      id: uRow.id,
+      name: uRow.name,
+      className: uRow.className,
+      libraryScore: stu.score,
+      gamesPlayed: uRow.gamesPlayed,
+      wins: uRow.wins,
+      kills: uRow.kills,
+      gameScore: uRow.gameScore,
+      avatar: uRow.avatar
+    }
+  };
+}
+
+function updateUserAvatar(userId, avatarUrl) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(8000)) return { success: false, msg: 'เซิร์ฟเวอร์กำลังยุ่ง กรุณาลองใหม่' };
+  try {
+    const stu = findStudentInLibrarySheet(userId);
+    if (!stu.ok) return { success: false, msg: stu.error };
+    const ss = getSS();
+    if (!ss) return { success: false, msg: 'เชื่อมต่อฐานข้อมูลเกมไม่ได้' };
+    const usersSheet = getOrCreateUsersSheet(ss);
+    const uRow = findOrCreateGameUserRow(usersSheet, stu);
+    const nextAvatar = String(avatarUrl || '').trim();
+    usersSheet.getRange(uRow.rowIndex, 8, 1, 2).setValues([[nextAvatar, new Date()]]);
+    return { success: true, avatar: nextAvatar };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function recordUserMatchResult(userId, matchId, rank, pvpKills, isOfflineMode) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return { success: false, msg: 'เซิร์ฟเวอร์กำลังยุ่ง กรุณาลองใหม่' };
+  try {
+    const code = String(userId || '').trim();
+    const mId = String(matchId || '').trim();
+    if (!code) return { success: false, msg: 'ไม่พบรหัสผู้ใช้' };
+
+    const recKey = mId ? ('wow_rec_' + mId + '_' + code.toLowerCase()) : '';
+    const cache = CacheService.getScriptCache();
+    if (recKey && cache.get(recKey)) {
+      return { success: true, alreadyRecorded: true, pointsEarned: 0 };
+    }
+
+    const stu = findStudentInLibrarySheet(code);
+    if (!stu.ok) return { success: false, msg: stu.error };
+    const ss = getSS();
+    if (!ss) return { success: false, msg: 'เชื่อมต่อฐานข้อมูลเกมไม่ได้' };
+    const usersSheet = getOrCreateUsersSheet(ss);
+    const uRow = findOrCreateGameUserRow(usersSheet, stu);
+
+    if (mId && uRow.lastMatchId === mId) {
+      if (recKey) cache.put(recKey, '1', 21600);
+      return { success: true, alreadyRecorded: true, pointsEarned: 0 };
+    }
+
+    const rankNum = parseInt(rank, 10) || 4;
+    const rankTable = { 1: 50, 2: 30, 3: 10, 4: 0 };
+    let pts = rankTable[rankNum] !== undefined ? rankTable[rankNum] : 0;
+    if (isOfflineMode) pts = Math.floor(pts / 2);
+
+    const addKills = Math.max(0, parseInt(pvpKills, 10) || 0);
+    const nextPlayed = uRow.gamesPlayed + 1;
+    const nextWins = uRow.wins + (rankNum === 1 ? 1 : 0);
+    const nextKills = uRow.kills + addKills;
+    const nextGameScore = uRow.gameScore + pts;
+    const nextLibScore = (Number(stu.score) || 0) + pts;
+
+    usersSheet.getRange(uRow.rowIndex, 4, 1, 7).setValues([[
+      nextPlayed,
+      nextWins,
+      nextKills,
+      nextGameScore,
+      uRow.avatar,
+      new Date(),
+      mId
+    ]]);
+
+    if (pts > 0) {
+      stu.sheet.getRange(stu.rowIndex, 4).setValue(nextLibScore);
+    }
+
+    if (recKey) cache.put(recKey, '1', 21600);
+    return {
+      success: true,
+      alreadyRecorded: false,
+      pointsEarned: pts,
+      libraryScore: nextLibScore,
+      user: {
+        id: uRow.id,
+        name: uRow.name,
+        className: uRow.className,
+        libraryScore: nextLibScore,
+        gamesPlayed: nextPlayed,
+        wins: nextWins,
+        kills: nextKills,
+        gameScore: nextGameScore,
+        avatar: uRow.avatar
+      }
+    };
+  } finally {
+    lock.releaseLock();
+  }
 }
