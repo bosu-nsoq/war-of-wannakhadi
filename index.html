@@ -148,8 +148,10 @@
       #pvp-cutscene.pvp-active .fighter-cut-r { animation: slideR 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
       
       .cutscene-aura { position: absolute; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, var(--vfx-glow, rgba(255, 213, 79, 0.72)) 0%, var(--vfx-c2, rgba(255, 167, 38, 0.35)) 40%, transparent 72%); animation: auraBurst 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; pointer-events: none; z-index: 1; }
-      .action-box { position: relative; z-index: 2; width: 340px; height: 340px; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
-      .action-box #ac-title, .action-box #ac-desc { display: none !important; }
+      .action-box { position: relative; z-index: 2; width: min(440px, 92vw); min-height: 310px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; pointer-events: none; }
+      .action-box #ac-title { display: inline-block; margin: 0; padding: 7px 18px; border-radius: 999px; background: linear-gradient(135deg, rgba(28, 22, 62, 0.94), rgba(56, 32, 92, 0.94)); border: 2px solid var(--vfx-c1, #ffd54f); color: #fffdf5 !important; font-size: 17px !important; line-height: 1.35; text-shadow: 0 2px 6px rgba(0,0,0,0.65); box-shadow: 0 8px 22px rgba(0,0,0,0.45), 0 0 18px var(--vfx-glow, rgba(255,213,79,0.5)); z-index: 7; max-width: 88vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; word-break: keep-all; animation: modalPopIn 0.28s ease-out forwards; }
+      .action-box #ac-desc { display: inline-block; margin: 0; padding: 6px 18px; border-radius: 18px; background: linear-gradient(135deg, #fffdf7, #fff3e0); color: #3e2723; border: 2px solid var(--vfx-c1, #ffd54f); font-size: 16px; font-weight: bold; line-height: 1.4; box-shadow: 0 8px 22px rgba(0,0,0,0.36); z-index: 7; max-width: 86vw; text-align: center; word-break: keep-all; overflow-wrap: break-word; animation: modalPopIn 0.34s ease-out forwards; }
+      .action-box #ac-title:empty, .action-box #ac-desc:empty { display: none !important; }
       .vfx-rune-outer { position: absolute; width: 310px; height: 310px; border-radius: 50%; border: 3px double var(--vfx-c1, #ffd54f); box-shadow: 0 0 36px var(--vfx-glow, rgba(255,213,79,0.85)), inset 0 0 30px var(--vfx-glow, rgba(255,213,79,0.5)); opacity: 0; pointer-events: none; animation: vfxSpinCW 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
       .vfx-beams { position: absolute; width: 360px; height: 360px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, var(--vfx-glow, rgba(255,213,79,0.34)) 0deg 8deg, transparent 8deg 30deg); mask-image: radial-gradient(circle, rgba(0,0,0,0.95) 18%, transparent 70%); -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,0.95) 18%, transparent 70%); opacity: 0; pointer-events: none; z-index: 2; animation: vfxSpinCCW 1.45s ease-out forwards; }
       .vfx-orb { position: absolute; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.92) 0%, var(--vfx-c1, #ffd54f) 38%, transparent 74%); box-shadow: 0 0 44px var(--vfx-c1, #ffd54f); opacity: 0; pointer-events: none; z-index: 3; animation: auraBurst 1.35s ease-out forwards; }
@@ -226,8 +228,15 @@
       #game-container { position: relative; width: 540px; height: 540px; transform: translate(var(--cam-pan-x), var(--cam-pan-y)) scale(calc(var(--board-scale) * var(--cam-focus-scale))) rotateX(55deg) rotateZ(var(--board-rot)); transform-style: preserve-3d; transition: transform 0.36s cubic-bezier(0.25, 0.8, 0.25, 1); transform-origin: center center;}
       #board-inner, #tokens-container, #bosses-container, #anim-layer { position: absolute; top: 5px; left: 5px; width: 530px; height: 530px; transform-style: preserve-3d; pointer-events: none; }
 
-      .center-dragon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) translateZ(30px) rotateZ(var(--inv-rot)) rotateX(-55deg); width: 300px; transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1); pointer-events: none; z-index: 50; animation: floatDragon 5s ease-in-out infinite; will-change: transform; }
+      .center-dragon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) translateZ(30px) rotateZ(var(--inv-rot)) rotateX(-55deg); width: 300px; transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.35s ease; pointer-events: none; z-index: 50; animation: floatDragon 5s ease-in-out infinite; will-change: transform; }
       @keyframes floatDragon { 0%, 100% { transform: translate(-50%, -50%) translateZ(30px) rotateZ(var(--inv-rot)) rotateX(-55deg); } 50% { transform: translate(-50%, -50%) translateZ(48px) rotateZ(var(--inv-rot)) rotateX(-55deg); } }
+      .center-dragon.naga-start { animation: nagaStartSurge 1.25s cubic-bezier(0.22, 1, 0.36, 1) !important; filter: drop-shadow(0 0 28px #ffd54f) drop-shadow(0 0 54px #ffab00) brightness(1.18); }
+      .center-dragon.naga-world { animation: nagaWorldSurge 1.45s cubic-bezier(0.22, 1, 0.36, 1) !important; filter: drop-shadow(0 0 32px #e040fb) drop-shadow(0 0 60px #00e5ff) hue-rotate(14deg) brightness(1.2); }
+      @keyframes nagaStartSurge { 0% { transform: translate(-50%, -50%) translateZ(30px) rotateZ(var(--inv-rot)) rotateX(-55deg) scale(1); } 35% { transform: translate(-50%, -50%) translateZ(92px) rotateZ(var(--inv-rot)) rotateX(-55deg) scale(1.22); } 100% { transform: translate(-50%, -50%) translateZ(30px) rotateZ(var(--inv-rot)) rotateX(-55deg) scale(1); } }
+      @keyframes nagaWorldSurge { 0% { transform: translate(-50%, -50%) translateZ(30px) rotateZ(var(--inv-rot)) rotateX(-55deg) scale(1); } 30% { transform: translate(-50%, -50%) translateZ(105px) rotateZ(calc(var(--inv-rot) - 8deg)) rotateX(-55deg) scale(1.26); } 65% { transform: translate(-50%, -50%) translateZ(90px) rotateZ(calc(var(--inv-rot) + 6deg)) rotateX(-55deg) scale(1.18); } 100% { transform: translate(-50%, -50%) translateZ(30px) rotateZ(var(--inv-rot)) rotateX(-55deg) scale(1); } }
+      .naga-shock-ring { position: absolute; top: 50%; left: 50%; width: 140px; height: 140px; border-radius: 50%; border: 6px solid #ffd54f; box-shadow: 0 0 30px rgba(255, 213, 79, 0.85); transform: translate(-50%, -50%) translateZ(34px) scale(0.35); pointer-events: none; z-index: 48; animation: nagaRingBurst 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+      .naga-shock-ring.world { border-color: #00e5ff; box-shadow: 0 0 34px rgba(224, 64, 251, 0.9), inset 0 0 22px rgba(0, 229, 255, 0.65); }
+      @keyframes nagaRingBurst { 0% { transform: translate(-50%, -50%) translateZ(34px) scale(0.35); opacity: 0.98; } 100% { transform: translate(-50%, -50%) translateZ(34px) scale(2.85); opacity: 0; } }
 
       .cell { position: absolute; width: 50px; height: 50px; transform-style: preserve-3d; transform: translateZ(20px); cursor: pointer; pointer-events: auto; background-color: #4db682; background-image: linear-gradient(145deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.04) 55%, rgba(0,0,0,0.16) 100%); border: 1.5px solid rgba(255,255,255,0.52); border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
       .cell:hover { z-index: 3000; }
@@ -321,14 +330,18 @@
       .combat-fighter img { width: 76px; height: 76px; border-radius: 50%; object-fit: contain; background: rgba(255,255,255,0.95); box-shadow: 0 5px 12px rgba(0,0,0,0.18); margin-bottom: 8px; }
       .combat-dice-slot { font-size: 50px; color: #e53935; line-height: 50px; height: 50px; margin-top: 10px; display: none;}
 
-      #toast { visibility: hidden; pointer-events: none; min-width: 260px; max-width: min(410px, 88vw); background: linear-gradient(145deg, #211842 0%, #3a236b 55%, #1d1538 100%); color: #fffdf5; text-align: center; border-radius: 24px; padding: 15px 24px; position: fixed; z-index: 8200; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.84); font-weight: bold; font-size: 16.5px; box-shadow: 0 18px 46px rgba(10,12,32,0.62), 0 0 28px rgba(255, 213, 79, 0.48), inset 0 1px 0 rgba(255,255,255,0.24); transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1); border: 2.5px solid #ffd54f; box-sizing: border-box; line-height: 1.48; opacity: 0; display: flex; align-items: center; justify-content: center; gap: 10px; }
-      #toast.show { visibility: visible; transform: translate(-50%, -50%) scale(1); opacity: 1; }
-      #toast.tone-reward { background: linear-gradient(145deg, #1b5e20 0%, #2e7d32 60%, #1b4332 100%); border-color: #69f0ae; box-shadow: 0 14px 36px rgba(0,40,18,0.5), 0 0 22px rgba(105,240,174,0.45); }
-      #toast.tone-skill { background: linear-gradient(145deg, #4a148c 0%, #6a1b9a 58%, #311b92 100%); border-color: #ea80fc; box-shadow: 0 14px 36px rgba(32,0,64,0.52), 0 0 24px rgba(224,64,251,0.48); }
-      #toast.tone-item { background: linear-gradient(145deg, #004d40 0%, #00796b 58%, #003d33 100%); border-color: #80cbc4; box-shadow: 0 14px 36px rgba(0,30,28,0.5), 0 0 22px rgba(100,255,218,0.42); }
-      #toast.tone-combat { background: linear-gradient(145deg, #7f0000 0%, #b71c1c 58%, #4a0e17 100%); border-color: #ffd54f; box-shadow: 0 14px 36px rgba(55,0,0,0.58), 0 0 26px rgba(255,82,82,0.55); }
-      #toast.tone-danger { background: linear-gradient(145deg, #5d101d 0%, #880e4f 60%, #3b0817 100%); border-color: #ff8a80; }
-      #toast .toast-badge { font-size: 22px; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.45)); flex-shrink: 0; }
+      #toast-stack { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 8200; display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none; width: min(390px, 88vw); }
+      .toast-card { pointer-events: none; width: 100%; background: linear-gradient(145deg, #fffdf8 0%, #fff3d6 100%); color: #3e2723; text-align: left; border-radius: 26px; padding: 12px 18px; font-weight: bold; font-size: 15.5px; box-shadow: 0 14px 36px rgba(28, 18, 54, 0.36), 0 0 0 3px rgba(255, 255, 255, 0.92), 0 0 22px rgba(255, 213, 79, 0.55); border: 2.5px solid #ffca28; box-sizing: border-box; line-height: 1.42; display: flex; align-items: center; gap: 12px; position: relative; overflow: hidden; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease; animation: toastCardIn 0.3s cubic-bezier(0.22, 1, 0.36, 1); word-break: keep-all; }
+      .toast-card::after { content: '✦'; position: absolute; top: 5px; right: 11px; font-size: 13px; color: #ffab00; opacity: 0.75; }
+      .toast-card.leaving { opacity: 0; transform: translateY(-16px) scale(0.92); }
+      .toast-card.tone-reward { background: linear-gradient(145deg, #f1fff5 0%, #c8f7d6 100%); border-color: #2e7d32; color: #1b4332; }
+      .toast-card.tone-skill { background: linear-gradient(145deg, #fbf2ff 0%, #efd2ff 100%); border-color: #9c27b0; color: #4a148c; }
+      .toast-card.tone-item { background: linear-gradient(145deg, #f0fffd 0%, #ccf4ef 100%); border-color: #00897b; color: #004d40; }
+      .toast-card.tone-combat { background: linear-gradient(145deg, #fff4f4 0%, #ffd6d6 100%); border-color: #e53935; color: #7f0000; }
+      .toast-card.tone-danger { background: linear-gradient(145deg, #fff5f7 0%, #ffdbe5 100%); border-color: #d81b60; color: #6a0f32; }
+      .toast-card .toast-badge { width: 38px; height: 38px; border-radius: 50%; background: rgba(255, 255, 255, 0.88); border: 2px solid rgba(255, 193, 7, 0.7); box-shadow: 0 3px 10px rgba(0,0,0,0.12); display: inline-flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+      .toast-card .toast-msg { flex: 1; min-width: 0; }
+      @keyframes toastCardIn { 0% { opacity: 0; transform: translateY(16px) scale(0.86); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
       .dice-score-pop { display: inline-block; margin-top: 6px; padding: 8px 20px; border-radius: 20px; background: linear-gradient(135deg, #ffd54f, #ffab00); color: #3e2723; font-size: 23px; font-weight: bold; border: 2.5px solid #fff; box-shadow: 0 8px 24px rgba(255, 171, 0, 0.55); animation: modalPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
 
       /* Dead Player Card, Spectator & Sticker UI */
@@ -449,7 +462,8 @@
         #settings-menu { top: calc(env(safe-area-inset-top, 0px) + 8px); left: 10px; right: auto; justify-content: flex-start; pointer-events: auto; }
         .gear-btn { width: 38px; height: 38px; font-size: 17px; flex-shrink: 0; }
         #settings-panel { max-width: 88vw; max-height: 75dvh; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
-        #toast { font-size: 15px; padding: 12px 18px; max-width: 86vw; }
+        #toast-stack { width: 88vw; }
+        .toast-card { font-size: 14px; padding: 10px 14px; }
 
         #init-screen, #char-select-screen {
             margin-top: calc(env(safe-area-inset-top, 0px) + 68px);
@@ -776,7 +790,7 @@
 
     <div id="pvp-cutscene"><div class="pvp-arena-bg"></div><div class="pvp-arena-floor"></div><div class="pvp-panel-l"></div><div class="pvp-panel-r"></div><div class="pvp-speedlines"></div><div class="pvp-shockwave w1"></div><div class="pvp-shockwave w2"></div><div class="pvp-clash-star"></div><div class="pvp-slash s1"></div><div class="pvp-slash s2"></div><div class="pvp-boom-fx b1">💥</div><div class="pvp-boom-fx b2">⚡</div><div class="pvp-boom-fx b3">🔥</div><div class="pvp-boom-fx b4">⚔️</div><div class="pvp-boom-fx b5">✨</div><div class="pvp-boom-fx b6">💢</div><img id="cut-l-img" class="fighter-cut-l" src=""><div class="vs-text">VS</div><img id="cut-r-img" class="fighter-cut-r" src=""><div id="pvp-outcome-banner" class="pvp-outcome-banner"></div></div>
     <div id="action-cutscene"><div class="cutscene-aura" id="ac-aura"></div><div class="action-box" id="ac-box"><div class="vfx-rune-outer"></div><div class="vfx-beams"></div><div class="vfx-orb"></div><div class="vfx-ring r1"></div><div class="vfx-ring r2"></div><div class="vfx-wave"></div><div class="vfx-slash"></div><span class="cut-spark sp1">✦</span><span class="cut-spark sp2">✨</span><span class="cut-spark sp3">✧</span><span class="cut-spark sp4">⭐</span><span class="cut-spark sp5">✨</span><span class="cut-spark sp6">✦</span><h1 id="ac-title"></h1><div id="ac-icon" class="ac-icon-anim">✨</div><p id="ac-desc"></p></div></div>
-    <div id="flash-overlay"></div><div id="toast"><span class="toast-badge">✨</span><span class="toast-msg">แจ้งเตือน</span></div>
+    <div id="flash-overlay"></div><div id="toast-stack" aria-live="polite"></div>
 
     <div id="init-screen" class="glass" style="display:none;">
       <div style="text-align: center; margin-top: 0; margin-bottom: 15px;">
@@ -802,59 +816,36 @@
     </div>
 
     <div id="rules-modal" class="modal-bg">
-      <div class="dice-box glass" style="width: 95%; max-width: 600px; text-align: left; max-height: 80vh; overflow-y: auto;">
-        <h2 style="color:#0288d1; margin-top:0; text-align: center;">📜 กติกามหาศึกวรรณคดี</h2>
-        <div style="font-size: 14px; line-height: 1.6;">
+      <div class="dice-box glass" style="width: 95%; max-width: 560px; text-align: left; max-height: 82vh; overflow-y: auto;">
+        <h2 style="color:#0288d1; margin-top:0; text-align: center;">📜 กติกาการเล่น (ฉบับเข้าใจง่าย)</h2>
+        <div style="font-size: 14px; line-height: 1.55;">
           
-          <h3 style="color:#e53935;">🎯 การเล่นและการชนะ</h3>
+          <h3 style="color:#e53935; margin-bottom:4px;">🎯 การเดินและวิธีชนะ</h3>
           <ul style="margin-top:0;">
-            <li><b>การทอยเต๋า &amp; เดินหมาก:</b> ผลัดกันทอยลูกเต๋า (ทอยได้ <b>6</b> รับโบนัส <b>+100 ✨</b>, ทอยลูกเดียวได้ <b>1</b> หัก <b>-50 ✨</b>) เดินผ่าน <b>ช่อง 1 (จุดเริ่มต้น)</b> รับ <b>+500 ✨</b> และหาก <b>ตกช่อง 1</b> จะเปิดร้านค้าซื้อ/ขายไอเท็ม</li>
-            <li><b>ช่องคำถาม &amp; เหตุการณ์:</b> ช่อง <b>9, 17, 25</b> เป็นช่องตอบคำถาม (ถูก <b>+500 ✨</b>, ผิด/หมดเวลา 15 วิ <b>-200 ✨</b>) ส่วนช่องทั่วไปมีโอกาสสุ่มเจอเหตุการณ์ (35%) หรือพบฤๅษี/ยักษ์ดักทำร้ายระหว่างทาง (15%)</li>
-            <li><b>ชีวิต เกราะ &amp; AFK:</b> มีชีวิต (❤️) 3 ดวง (บางตัวละครมี 4 ดวง) หากมีโล่ (🛡️) จะกันความเสียหาย 1 ครั้ง ถ้า <b>ชีวิตเหลือ 0 จะตกรอบทันที</b> (ไม่เดินในตาของตัวเองเกิน <b>30 วินาที</b> โดนเตือน AFK 1/2 ครบ 2 ครั้งตกรอบเช่นกัน)</li>
-            <li><b>วิธีชนะ:</b> สะสมพลังเวทย์ให้ถึง <b>10,000 ✨</b> เป็นคนแรก หรือเป็น <b>ผู้รอดชีวิตคนสุดท้าย</b> บนกระดาน!</li>
+            <li><b>ทอยเต๋า &amp; เดิน:</b> ผลัดกันทอยเต๋า (ทอยได้ <b>6</b> รับโบนัส <b>+100 ✨</b>)</li>
+            <li><b>ช่อง 1 (จุดเริ่มต้น):</b> เดินผ่านรับ <b>+500 ✨</b> • ตกพอดีเปิด <b>ร้านค้า (ซื้อ/ขาย 50%)</b></li>
+            <li><b>ช่องคำถาม &amp; สุ่ม:</b> ช่อง <b>9, 17, 25</b> ตอบถูก <b>+500 ✨</b> (ผิด/หมดเวลา <b>-200 ✨</b>) ช่องอื่นอาจเจอหีบ, เหตุการณ์สุ่ม หรือมอนสเตอร์</li>
+            <li><b>ชีวิต &amp; โหมดผู้ชม:</b> เริ่ม 3 ❤️ (มีโล่ 🛡️ กันได้ 1 ครั้ง) หากเลือดหมดจะตกรอบเป็น <b>👁️ ผู้ชม</b> และส่งสติ๊กเกอร์ป่วนเพื่อนได้</li>
+            <li><b>ชนะเกม:</b> สะสมพลังเวทย์ถึง <b>10,000 ✨</b> หรือเหลือรอดเป็น <b>คนสุดท้าย</b>!</li>
           </ul>
 
-          <h3 style="color:#f57f17;">⚔️ การต่อสู้ (PvP &amp; สู้บอส) &amp; จันทรุปราคา</h3>
+          <h3 style="color:#f57f17; margin-bottom:4px;">⚔️ การต่อสู้ &amp; จันทรุปราคา</h3>
           <ul style="margin-top:0;">
-            <li><b>สู้ผู้เล่น (PvP):</b> เมื่อเดินตกช่องเดียวกับคู่แข่ง (ยกเว้นช่อง 1) จะวัด <b>พลังเวทย์</b> ใครน้อยกว่า <b>เสีย 1 ❤️</b> และผู้ชนะชิงพลัง <b>10%</b> (100–350 ✨; หากเป็นผู้นำค่าหัว 👑 ≥3,000✨ ชิง <b>15%</b> สูงสุด 600 ✨)</li>
-            <li><b>สู้บอส (PvE):</b> เมื่อตกช่องบอส ทอยเต๋า 1 ลูกคูณ <b>×100</b> (หรือ <b>×200</b> สำหรับสกิลนักฆ่าบอส) บวกเข้าพลังเวทย์สู้กับบอส+ลูกเต๋า ชนะได้ <b>+100 ✨ + สุ่มไอเท็ม 1 ชิ้น</b> และบอสจะฟื้นตัวพลังเพิ่ม <b>×2</b>!</li>
-            <li><b>จันทรุปราคา:</b> ทุกๆ <b>5 รอบ</b> บอสทั้งกระดานเก่งขึ้น <b>+200 ✨</b> และผู้ที่มีพลังมากกว่า <b>1,000 ✨</b> จะถูกเก็บภาษีเวทย์ <b>10%</b></li>
+            <li><b>PvP:</b> ตกช่องเดียวกับผู้เล่นอื่น (ยกเว้นช่อง 1) วัดพลังเวทย์ คนแพ้เสีย <b>1 ❤️</b> และเสียพลัง <b>10–15%</b></li>
+            <li><b>บอส (PvE):</b> ทอยเต๋า <b>×100</b> (นักฆ่าบอส ×200) บวกพลังแข่งกับบอส ชนะได้ <b>+100 ✨ + ไอเท็มสุ่ม</b> และบอสเก่งขึ้น <b>×2</b></li>
+            <li><b>จันทรุปราคา:</b> ทุก <b>5 รอบ</b> บอสทั้งกระดานเก่งขึ้น <b>+200 ✨</b> และเก็บภาษี <b>10%</b> (ผู้มีพลัง &gt; 1,000 ✨)</li>
           </ul>
 
-          <h3 style="color:#4caf50;">🎒 กระเป๋า ร้านค้า และประเภทไอเท็ม</h3>
+          <h3 style="color:#4caf50; margin-bottom:4px;">🎒 ไอเท็ม สกิล สติ๊กเกอร์ และเหตุการณ์โลก</h3>
           <ul style="margin-top:0;">
-            <li><b>การถือ &amp; ขาย/ทิ้งไอเท็ม:</b> พกได้สูงสุด <b>3 ชิ้น</b> (หรือ 4 ชิ้นด้วยสกิลกระเป๋าใหญ่) กดไอเท็มในกระเป๋าเพื่อใช้งานหรือ <b>ทิ้งไอเท็ม</b> ได้ และที่ <b>ร้านค้า (ช่อง 1)</b> สามารถซื้อไอเท็มหรือ <b>ขายไอเท็มคืนในราคา 50%</b></li>
-            <li><b>ฟื้นฟูและป้องกัน:</b> เพิ่มเลือด, ฮีลเต็มหลอด, ชุบชีวิตอัตโนมัติเมื่อตาย, กางโล่, สะท้อน, หลบหนี หรือรับสถานะอมตะ 1 เทิร์น</li>
-            <li><b>บัฟและเคลื่อนย้าย:</b> เพิ่มพลังเวทย์, พลัง ×2 / ×3, ล็อกแต้มเต๋า, ทอยเต๋าคู่, เดินเพิ่ม, วาร์ป หรือสลับตำแหน่ง</li>
-            <li><b>ก่อกวนเป้าหมาย:</b> ยิงลดชีวิต, ดูดเลือด, ลดพลัง, หารครึ่งพลัง, ขโมย/ทำลายไอเท็ม, ติดใบ้ หรือสาปหยุดเดิน</li>
-          </ul>
-
-          <h3 style="color:#9c27b0;">🌟 สกิลตัวละคร (Passive & Active)</h3>
-          <ul style="margin-top:0;">
-            <li><b>Passive (ติดตัว):</b> เช่น รับของฟรีเมื่อผ่านจุดเริ่มต้น, เพิ่มช่องกระเป๋า, สะท้อนดาเมจ, กันสถานะผิดปกติ, โบนัสทอยเต๋า, หรือคืนชีพฟรี</li>
-            <li><b>Active (กดใช้):</b> จ่ายพลังเวทย์เพื่อร่ายสกิลสุดโกง เช่น โจมตีทะลุโล่, ขโมยทรัพยากร, สลับร่าง, กางกำแพง (มีคูลดาวน์)</li>
-          </ul>
-
-          <h3 style="color:#00acc1;">🌍 เหตุการณ์โลก (World Events)</h3>
-          <ul style="margin-top:0;">
-            <li><b>เหตุการณ์ด้านบวก:</b> ทุกคนได้พลังเพิ่ม, ได้ฮีลเลือด, โล่ศักดิ์สิทธิ์ปกป้อง, สายรุ้งสุ่มบัฟ</li>
-            <li><b>เหตุการณ์ปั่นป่วน:</b> โดนพายุพัดถอยหลัง, มิติผันผวนวาร์ปสุ่มทุกคน, พลังโดนหารครึ่ง, ไอเท็มตกหล่นหาย</li>
-          </ul>
-
-          <h3 style="color:#5d4037;">🏷️ สัญลักษณ์สถานะบนตัวละคร</h3>
-          <ul style="margin-top:0;">
-            <li><b>👑 ผู้นำค่าหัว:</b> ผู้เล่นที่มีพลังเวทย์สูงสุด (ตั้งแต่ 3,000✨ ขึ้นไป)</li>
-            <li><b>🛡️ โล่ป้องกัน:</b> ป้องกันความเสียหายจากการโจมตีได้ 1 ครั้ง</li>
-            <li><b>🥷 ซ่อนตัว / พรางตัว:</b> หลบการปะทะ PvP/บอส หรือไม่ถูกเล็งเป้าหมาย</li>
-            <li><b>🌟 อมตะ:</b> ป้องกันสกิลและไอเท็มก่อกวนจากผู้เล่นอื่น 1 เทิร์น</li>
-            <li><b>🪞 สะท้อนดาเมจ:</b> สะท้อนความเสียหายกลับไปหาผู้โจมตี 1 ครั้ง</li>
-            <li><b>🤐 ติดใบ้:</b> ไม่สามารถกดใช้งานไอเท็มชั่วคราว</li>
-            <li><b>🔥 เผาไหม้ / ☠️ ติดพิษ:</b> เสียพลังชีวิต 1 ดวงเมื่อจบเทิร์น</li>
-            <li><b>🛑 พักเทิร์น / 👼 คืนชีพ:</b> หยุดเดินในตาถัดไป / ฟื้นคืนชีพอัตโนมัติ</li>
+            <li><b>กระเป๋า:</b> พกได้ 3 ชิ้น (4 ชิ้นถ้ามีสกิล) กดใช้งานหรือกดปุ่ม <b>🗑️</b> เพื่อทิ้งได้</li>
+            <li><b>สกิลตัวละคร:</b> มี <b>Passive</b> ติดตัว และ <b>Active</b> กดจ่ายพลังร่าย (มีคูลดาวน์)</li>
+            <li><b>เหตุการณ์โลก:</b> มีเหตุการณ์ 25 แบบ ทั้งเสริมพลัง แจกของ ฮีล หรือก่อกวนทั้งกระดาน</li>
+            <li><b>สติ๊กเกอร์ (💬):</b> กดข้างปุ่มทอยเต๋าเพื่อส่งป่วนจอ (เสียพลัง <b>10 ✨</b>/ครั้ง)</li>
           </ul>
 
         </div>
-        <button class="btn" style="background:#e0e0e0; margin-top:15px; color:#333; width:100%;" onclick="closeRules()">เข้าใจแล้ว พร้อมลุย!</button>
+        <button class="btn" style="background:#e0e0e0; margin-top:12px; color:#333; width:100%;" onclick="closeRules()">เข้าใจแล้ว พร้อมลุย!</button>
       </div>
     </div>
 
@@ -1915,6 +1906,27 @@
         if (emoji) showFloatingAnim(emoji, color, posId);
       }
 
+      function triggerCenterNagaEffect(mode = 'start') {
+        const naga = document.querySelector('.center-dragon');
+        if (naga) {
+          naga.classList.remove('naga-start', 'naga-world');
+          void naga.offsetWidth;
+          naga.classList.add(mode === 'world' ? 'naga-world' : 'naga-start');
+          setTimeout(() => { naga.classList.remove('naga-start', 'naga-world'); }, mode === 'world' ? 1500 : 1300);
+        }
+        const layer = document.getElementById('anim-layer');
+        if (layer) {
+          for (let r = 0; r < 2; r++) {
+            setTimeout(() => {
+              const ring = document.createElement('div');
+              ring.className = 'naga-shock-ring' + (mode === 'world' ? ' world' : '');
+              layer.appendChild(ring);
+              setTimeout(() => ring.remove(), 1200);
+            }, r * 220);
+          }
+        }
+      }
+
       function addGameLog(msg) {
           if (!gameData.logs) gameData.logs = [];
           gameData.logs.unshift(`<div class="log-entry">${msg}</div>`);
@@ -2490,6 +2502,8 @@
         lastSeenRollId = 0; lastBroadcastId = 0; lastSeenCombatId = 0; lastSeenDeathId = 0; lastSeenStickerId = 0;
         lastDeathPromise = null;
         popupQueue.length = 0; isPopupShowing = false;
+        const tStack = document.getElementById('toast-stack');
+        if (tStack) tStack.innerHTML = '';
         const swarmEl = document.getElementById('sticker-swarm-layer');
         if (swarmEl) swarmEl.innerHTML = '';
         const pop = document.getElementById('sticker-popover');
@@ -2578,26 +2592,23 @@
         if (/ได้รับ|\+\d+|🎉|💰|✨/.test(s)) return { tone: 'reward', badge: '🎉' };
         return { tone: '', badge: '✨' };
       }
-      function renderPopupNow(msg, holdMs = 2400) {
+      function renderPopupNow(msg, holdMs = 2200) {
         return new Promise(resolve => {
-          const toast = document.getElementById("toast");
-          if (!toast) return resolve();
+          const stack = document.getElementById("toast-stack");
+          if (!stack) return resolve();
           const { tone, badge } = classifyToastPopup(msg);
-          toast.className = tone ? `tone-${tone}` : '';
-          const msgEl = toast.querySelector('.toast-msg');
-          const badgeEl = toast.querySelector('.toast-badge');
-          if (msgEl && badgeEl) {
-            badgeEl.innerText = badge;
-            msgEl.innerText = msg;
-          } else {
-            toast.innerText = msg;
+          const card = document.createElement('div');
+          card.className = 'toast-card' + (tone ? ` tone-${tone}` : '');
+          card.innerHTML = `<span class="toast-badge">${badge}</span><span class="toast-msg"></span>`;
+          const msgEl = card.querySelector('.toast-msg');
+          if (msgEl) msgEl.innerText = msg;
+          while (stack.children.length >= 3) {
+            stack.firstChild.remove();
           }
-          void toast.offsetWidth;
-          toast.classList.add("show");
-          clearTimeout(toastHideTimer);
-          toastHideTimer = setTimeout(() => {
-            toast.classList.remove("show");
-            setTimeout(resolve, 180);
+          stack.appendChild(card);
+          setTimeout(() => {
+            card.classList.add('leaving');
+            setTimeout(() => { card.remove(); resolve(); }, 220);
           }, holdMs);
         });
       }
@@ -2611,8 +2622,13 @@
           drainPopupQueue();
         });
       }
-      function showToast(msg, holdMs = 2200) {
-        popupQueue.push({ msg: String(msg || ''), holdMs: Math.min(2600, Math.max(900, holdMs)) });
+      function showToast(msg, holdMs = 2000) {
+        const stack = document.getElementById("toast-stack");
+        if (stack && stack.children.length > 0 && stack.children.length < 3 && !isPopupShowing) {
+          renderPopupNow(String(msg || ''), Math.min(2400, Math.max(900, holdMs)));
+          return;
+        }
+        popupQueue.push({ msg: String(msg || ''), holdMs: Math.min(2400, Math.max(900, holdMs)) });
         drainPopupQueue();
       }
       function showStepPopup(msg, holdMs = 1550) {
@@ -3143,10 +3159,9 @@
                     isMyTurnProcessing = true;
                     document.getElementById('rollBtn').disabled = true;
                     document.getElementById('rollBtn').style.display = 'none';
+                    if (inferActionCategory(gameData.broadcast) === 'world') triggerCenterNagaEffect('world');
                     await playBroadcastCutscene(gameData.broadcast);
-                    const bMsg = gameData.broadcast.desc ? `${gameData.broadcast.title} (${gameData.broadcast.desc})` : gameData.broadcast.title;
-                    if (bMsg) await showStepPopup(bMsg, 1300);
-                    await delay(320);
+                    await delay(300);
                     isMyTurnProcessing = false;
                 }
             }
@@ -3180,6 +3195,9 @@
                 let anyStatIcon = false;
                 gameData.players.forEach((p) => {
                     let op = oldData.players.find(x => x.id === p.id);
+                    if (op && p.lives > 0 && op.lives > 0 && p.pos < op.pos && (op.pos - p.pos) >= 18) {
+                        triggerCenterNagaEffect('start');
+                    }
                     if(op && p.lives > 0 && (p.power !== op.power || p.lives !== op.lives)) {
                         anyStatIcon = true;
                         if(p.power > op.power) showFloatingAnim(`+${p.power - op.power}✨`, '#00e676', p.pos);
@@ -3530,13 +3548,12 @@
           let bcast = { 
               id: Date.now(), 
               pId: myPlayerId, 
-              title: `⚡ ${me.name} ใช้สกิล${targetName}!`, 
+              title: `⚡ ${me.name} ใช้สกิล${targetName}`, 
               desc: `${me.skill_name}`, 
               img: '✨',
               fxType: effectType
           };
           lastBroadcastId = bcast.id;
-          showToast(`⚡ กำลังใช้สกิล ${me.skill_name}...`);
 
           if (isLocalSoloMode) {
               me.power = Math.max(0, me.power - getEffectiveSkillCost(me));
@@ -3552,7 +3569,6 @@
               clearTimeout(watchdogTimer);
               isMyTurnProcessing = false;
               updateUI();
-              showToast("ใช้สกิลสำเร็จ!");
               if (!(await waitDeathThenCheckWin())) dispatchCurrentTurn();
               return;
           }
@@ -3574,7 +3590,6 @@
                     showVictoryScreen(gameData.winner);
                     return;
                   }
-                  showToast("ใช้สกิลสำเร็จ!");
                   if(!checkWinCondition()) dispatchCurrentTurn();
               } else {
                   clearTimeout(watchdogTimer);
@@ -3834,7 +3849,6 @@
         let bcast = { id: Date.now(), pId: myPlayerId, title: `🪄 ${me.name} ใช้ไอเท็ม${targetName}`, desc: `${item.name}`, img: item.icon, fxType: item.type };
         gameData.broadcast = bcast; lastBroadcastId = bcast.id;
         await playBroadcastCutscene(bcast);
-        await showStepPopup(`🪄 ${me.name} ใช้ไอเท็ม ${item.name}${targetName}!`, 1350);
 
         try {
             if (item.type === 'loaded_dice') { forcedDiceRoll = chosenDice; showToast(`ล็อกแต้ม: ${chosenDice}`); }
@@ -4250,8 +4264,8 @@
               let keys = Object.keys(eventsConfig); if(keys.length === 0) return; let ev = eventsConfig[getRandomEventKey()];
               document.getElementById('flash-overlay').style.background = '#ce93d8'; document.getElementById('flash-overlay').classList.add('flash-anim'); setTimeout(() => { document.getElementById('flash-overlay').classList.remove('flash-anim'); document.getElementById('flash-overlay').style.background = '#fff59d'; }, 600);
               let bcast = { id: Date.now(), pId: myPlayerId, title: `🌍 เหตุการณ์โลก: ${ev.name}`, desc: `${getEventDesc(ev)}`, img: '🌀' }; gameData.broadcast = bcast; lastBroadcastId = bcast.id;
+              triggerCenterNagaEffect('world');
               await playBroadcastCutscene(bcast);
-              await showStepPopup(`🌍 ${ev.name}: ${getEventDesc(ev)}`, 1850);
               gameData.players.forEach(p => {
                   if(p.lives <= 0 || p.skillType === 'world_event_immune') return; 
                   
@@ -4354,8 +4368,7 @@
                               else me.items.splice(pendingItm.idx, 1);
                               me.itemsUsed = (me.itemsUsed||0) + 1; updateUI();
                               
-                              let bcast = { id: Date.now(), pId: myPlayerId, title: `🪄 ${me.name} ใช้ไอเท็มใส่ ${targetOp.name}!`, desc: `${itm.name}`, img: itm.icon, fxType: itm.type }; gameData.broadcast = bcast; lastBroadcastId = bcast.id;
-                              await showStepPopup(`${bcast.title} (${itm.name})`, 1150);
+                              let bcast = { id: Date.now(), pId: myPlayerId, title: `🪄 ${me.name} ใช้ไอเท็มใส่ ${targetOp.name}`, desc: `${itm.name}`, img: itm.icon, fxType: itm.type }; gameData.broadcast = bcast; lastBroadcastId = bcast.id;
                               await playBroadcastCutscene(bcast);
 
                               await applyCombatItemEffect(me, targetOp, itm, null);
@@ -4508,8 +4521,7 @@
                       if(actualIdx !== -1) me.items.splice(actualIdx, 1);
                       else me.items.splice(pendingItm.idx, 1);
                       me.itemsUsed = (me.itemsUsed||0) + 1; updateUI();
-                      let bcast = { id: Date.now(), pId: myPlayerId, title: `🪄 ${me.name} สาดไอเท็มใส่บอส!`, desc: `${itm.name}`, img: itm.icon, fxType: itm.type }; gameData.broadcast = bcast; lastBroadcastId = bcast.id;
-                      await showStepPopup(`${bcast.title} (${itm.name})`, 1150);
+                      let bcast = { id: Date.now(), pId: myPlayerId, title: `🪄 ${me.name} สาดไอเท็มใส่บอส`, desc: `${itm.name}`, img: itm.icon, fxType: itm.type }; gameData.broadcast = bcast; lastBroadcastId = bcast.id;
                       await playBroadcastCutscene(bcast);
 
                       if (['attack','damage','ลดชีวิต'].includes(itm.type)) { 
@@ -4686,6 +4698,7 @@
           setTimeout(() => document.getElementById('flash-overlay').classList.remove('flash-anim'), 600);
           playSound('levelup');
         }
+        triggerCenterNagaEffect('start');
         spawnBoardEffect(p.pos, '#ffd54f');
         showFloatingAnim(`+${500 + loopBonus}✨`, '#ffea00', p.pos);
       }
@@ -4967,7 +4980,6 @@
         gameData.broadcast = bcast;
         lastBroadcastId = bcast.id;
         addGameLog(`⚡ <b>${botDisp}</b> ใช้สกิล ${bot.skill_name}${targetLabel}`);
-        await showStepPopup(`⚡ ${botDisp} ใช้สกิล ${bot.skill_name}${targetLabel}!`, 1250);
         await playBroadcastCutscene(bcast);
         await executeClientActiveSkill(eff, bot, target);
         spawnBoardEffect(target ? target.pos : bot.pos, '#d500f9', '⚡');
@@ -5024,7 +5036,6 @@
         gameData.broadcast = bcast;
         lastBroadcastId = bcast.id;
         addGameLog(`🪄 <b>${botDisp}</b> ใช้ไอเท็ม ${itm.name}${targetLabel}`);
-        await showStepPopup(`🪄 ${botDisp} ใช้ไอเท็ม ${itm.name}${targetLabel}!`, 1250);
         await playBroadcastCutscene(bcast);
 
         if (itm.type === 'double_dice') {
