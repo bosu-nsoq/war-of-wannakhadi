@@ -317,7 +317,7 @@ function cleanupExpiredRooms(sheet) {
 
 function createRoom(playerName, characterObj) {
   const lock = LockService.getScriptLock();
-  if (!lock.tryLock(5000)) return { success: false, msg: 'เซิร์ฟเวอร์กำลังยุ่ง กรุณาลองใหม่' };
+  if (!lock.tryLock(8000)) return { success: false, msg: 'เซิร์ฟเวอร์กำลังยุ่ง กรุณาลองใหม่' };
   try {
     const ss = getSS();
     if (!ss) return { success: false, msg: 'เชื่อมต่อ Sheet ไม่ได้' };
@@ -357,7 +357,7 @@ function createRoom(playerName, characterObj) {
 
 function joinRoom(roomCode, playerName, characterObj) {
   const lock = LockService.getScriptLock();
-  if (!lock.tryLock(5000)) return { success: false, msg: 'เซิร์ฟเวอร์กำลังยุ่ง กรุณาลองใหม่' };
+  if (!lock.tryLock(8000)) return { success: false, msg: 'เซิร์ฟเวอร์กำลังยุ่ง กรุณาลองใหม่' };
   try {
     const ss = getSS();
     if (!ss) return { success: false, msg: 'เชื่อมต่อ Sheet ไม่ได้' };
@@ -424,7 +424,7 @@ function addBot(roomCode) {
 
 function startGame(roomCode) {
   const lock = LockService.getScriptLock();
-  if (!lock.tryLock(5000)) return false;
+  if (!lock.tryLock(8000)) return false;
   try {
     const ss = getSS();
     if (!ss) return false;
@@ -434,6 +434,18 @@ function startGame(roomCode) {
     if (!found) return false;
 
     const gameData = JSON.parse(found.rawData);
+    const cfg = getGameConfig(false);
+    const itemKeys = Object.keys((cfg && cfg.items) || {});
+    (gameData.players || []).forEach(p => {
+      if (!p.buffsInitialized) {
+        p.buffsInitialized = true;
+        if (p.skillType === 'start_shield') p.shield = true;
+        if (p.skillType === 'start_item' && itemKeys.length > 0) {
+          const randKey = itemKeys[Math.floor(Math.random() * itemKeys.length)];
+          if (randKey) p.items.push(randKey);
+        }
+      }
+    });
     pushGameLog(gameData, '🚀 เกมเริ่มแล้ว! ขอให้โชคดี');
     saveRoomState(sheet, found.rowIndex, roomCode, 'Playing', gameData);
     return true;
@@ -476,7 +488,7 @@ function getGameState(roomCode, clientVersion) {
 
 function updateGameState(roomCode, gameDataStr) {
   const lock = LockService.getScriptLock();
-  if (!lock.tryLock(5000)) return false;
+  if (!lock.tryLock(8000)) return false;
   try {
     const ss = getSS();
     if (!ss) return false;
@@ -485,7 +497,15 @@ function updateGameState(roomCode, gameDataStr) {
     const found = findRoomRow(sheet, roomCode);
     if (!found) return false;
 
+    const existing = JSON.parse(found.rawData || '{}');
     const gd = JSON.parse(gameDataStr);
+    if (existing && existing.lastStickerEvent && existing.lastStickerEvent.id) {
+      if (!gd.lastStickerEvent || existing.lastStickerEvent.id > gd.lastStickerEvent.id) {
+        gd.lastStickerEvent = existing.lastStickerEvent;
+      }
+    }
+    const baseV = Number(existing && existing.v ? existing.v : 0);
+    gd.v = Math.max(baseV + 1, Number(gd.v || 0));
     const status = gd.status === 'Finished' ? 'Finished' : (found.status || gd.status || 'Playing');
     const saved = saveRoomState(sheet, found.rowIndex, roomCode, status, gd);
     return { success: true, v: saved.v };

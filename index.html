@@ -334,10 +334,11 @@
       .corner-card.dead-card { opacity: 0.78; filter: grayscale(42%); border: 2px dashed rgba(255, 82, 82, 0.55) !important; }
       .corner-card.dead-card b { color: #9e9e9e; }
       .spectator-pill { display: none; margin: 0 auto 6px; padding: 5px 14px; border-radius: 16px; background: linear-gradient(135deg, rgba(26, 35, 126, 0.92), rgba(74, 20, 140, 0.92)); color: #fff8e1; font-size: 12.5px; font-weight: bold; border: 1.5px solid #ffd54f; box-shadow: 0 4px 12px rgba(0,0,0,0.3); width: fit-content; max-width: 92%; }
-      .sticker-bar-row { display: none; justify-content: center; gap: 8px; margin-bottom: 6px; position: relative; }
-      #stickerBtn { padding: 7px 14px; border-radius: 20px; border: 2px solid #fff; background: linear-gradient(135deg, #ffca28, #ff8f00); color: #3e2723; font-family: 'Mali', sans-serif; font-weight: bold; font-size: 13px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.22); transition: 0.15s; }
-      #stickerBtn:active { transform: scale(0.95); }
-      #sticker-popover { display: none; position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%); background: rgba(255, 255, 255, 0.98); border: 2.5px solid #ffd54f; border-radius: 18px; padding: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.35); z-index: 3200; width: 272px; max-width: 88vw; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+      .controls-main-row { display: none; align-items: center; justify-content: center; gap: 10px; width: 100%; position: relative; margin-bottom: 6px; }
+      #stickerBtn { position: relative; width: 46px; height: 46px; padding: 0; border-radius: 50%; border: 2.5px solid #fff; background: linear-gradient(135deg, #ffca28, #ff8f00); color: #3e2723; font-family: 'Mali', sans-serif; font-weight: bold; font-size: 20px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.28); transition: 0.15s; }
+      #stickerBtn:active { transform: scale(0.92); }
+      #stickerBtn .sticker-cost-tag { position: absolute; bottom: -5px; right: -5px; background: #4a148c; color: #ffd54f; font-size: 9px; font-weight: bold; padding: 1px 4px; border-radius: 8px; border: 1px solid #fff; line-height: 1.2; pointer-events: none; }
+      #sticker-popover { display: none; position: absolute; bottom: 54px; left: 50%; transform: translateX(-50%); background: rgba(255, 255, 255, 0.98); border: 2.5px solid #ffd54f; border-radius: 18px; padding: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.35); z-index: 3200; width: 272px; max-width: 88vw; grid-template-columns: repeat(4, 1fr); gap: 6px; }
       #sticker-popover.open { display: grid; animation: modalPopIn 0.2s ease-out; }
       .sticker-choice { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 4px; border-radius: 12px; border: 1.5px solid #ffe082; background: #fffdf5; cursor: pointer; font-family: 'Mali', sans-serif; font-size: 10px; font-weight: bold; color: #4e342e; transition: 0.15s; }
       .sticker-choice span { font-size: 24px; line-height: 1.1; }
@@ -569,14 +570,17 @@
             border-top-right-radius: 22px;
             box-shadow: 0 -6px 20px rgba(0,0,0,0.2);
         }
+        .controls-main-row { margin-bottom: 6px; gap: 8px; }
         #rollBtn { 
-            margin-bottom: 6px !important; 
+            margin-bottom: 0 !important; 
             font-size: 18px !important; 
-            padding: 11px 18px !important; 
+            padding: 11px 16px !important; 
             border-radius: 18px; 
-            width: 100%; 
+            flex: 1;
+            width: auto !important; 
             box-sizing: border-box;
         }
+        #stickerBtn { width: 42px; height: 42px; font-size: 18px; }
         #sys-log { font-size: 12px; padding: 7px 10px; height: 46px; margin-top: 0; border-radius: 12px; }
         
         .dice-box { width: 92vw !important; max-width: 420px !important; padding: 20px 16px !important; box-sizing: border-box; max-height: 85dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; border-radius: 22px; touch-action: pan-y; }
@@ -866,7 +870,7 @@
 
       <div class="controls">
         <div id="spectator-banner" class="spectator-pill">👁️ โหมดผู้ชม — ส่งสติ๊กเกอร์เชียร์เพื่อนได้เลย!</div>
-        <div id="sticker-bar-row" class="sticker-bar-row">
+        <div id="sticker-bar-row" class="controls-main-row">
           <div id="sticker-popover">
             <button type="button" class="sticker-choice" onclick="sendGameSticker('😂','ฮาลั่น')"><span>😂</span>ฮาลั่น</button>
             <button type="button" class="sticker-choice" onclick="sendGameSticker('😭','ร้องไห้')"><span>😭</span>ร้องไห้</button>
@@ -877,10 +881,10 @@
             <button type="button" class="sticker-choice" onclick="sendGameSticker('👏','สุดยอด')"><span>👏</span>สุดยอด</button>
             <button type="button" class="sticker-choice" onclick="sendGameSticker('💢','แค้น!')"><span>💢</span>แค้น!</button>
           </div>
-          <button type="button" id="stickerBtn" onclick="toggleStickerTray()">💬 สติ๊กเกอร์ (-10✨)</button>
+          <button id="rollBtn" class="btn btn-create glass" style="display: none; width: auto; padding: 15px 50px; font-size: 26px; border-radius: 30px; border: 4px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.2);" onclick="rollDice()" disabled>🎲 ทอยลูกเต๋า</button>
+          <button type="button" id="stickerBtn" title="ส่งสติ๊กเกอร์ (-10✨)" onclick="toggleStickerTray()"><span id="stickerBtnIcon">💬</span><span class="sticker-cost-tag" id="stickerBtnCost">-10</span></button>
         </div>
-        <button id="rollBtn" class="btn btn-create glass" style="display: none; width: auto; padding: 15px 50px; font-size: 26px; border-radius: 30px; border: 4px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.2);" onclick="rollDice()" disabled>🎲 ทอยลูกเต๋า</button>
-        <div id="sys-log" style="margin-top: 10px; color: #5d4037; font-size: 14px; background: rgba(255,255,255,0.9); padding: 5px 15px; border-radius: 10px; font-weight:bold; height: 60px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; text-align: left;"></div>
+        <div id="sys-log" style="margin-top: 4px; color: #5d4037; font-size: 14px; background: rgba(255,255,255,0.9); padding: 5px 15px; border-radius: 10px; font-weight:bold; height: 60px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; text-align: left;"></div>
       </div>
     </div>
 
@@ -1024,17 +1028,16 @@
             if (prop in target) return target[prop];
             return function(...args) {
               const gasUrl = getGasUrl();
-              let reqPromise;
-              if (GAS_READ_ACTIONS[prop]) {
-                const url = `${gasUrl}?action=${encodeURIComponent(prop)}&args=${encodeURIComponent(JSON.stringify(args))}`;
-                reqPromise = fetch(url, { method: 'GET', cache: 'no-store' });
-              } else {
-                reqPromise = fetch(gasUrl, {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                  body: JSON.stringify({ action: prop, args: args })
-                });
-              }
+              const isRead = Boolean(GAS_READ_ACTIONS[prop]);
+              const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+              const reqTimer = ctrl ? setTimeout(() => ctrl.abort(), isRead ? 12000 : 16000) : null;
+              const opts = isRead
+                ? { method: 'GET', cache: 'no-store' }
+                : { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: prop, args: args }) };
+              if (ctrl) opts.signal = ctrl.signal;
+              const reqPromise = isRead
+                ? fetch(`${gasUrl}?action=${encodeURIComponent(prop)}&args=${encodeURIComponent(JSON.stringify(args))}`, opts)
+                : fetch(gasUrl, opts);
 
               reqPromise
                 .then(res => {
@@ -1042,10 +1045,14 @@
                   return res.json();
                 })
                 .then(data => {
+                  if (reqTimer) clearTimeout(reqTimer);
                   if (data && data.error) target.failureFn(new Error(data.error));
                   else target.successFn(data);
                 })
-                .catch(err => target.failureFn(err));
+                .catch(err => {
+                  if (reqTimer) clearTimeout(reqTimer);
+                  target.failureFn(err);
+                });
             };
           }
         });
@@ -1755,15 +1762,8 @@
               applyClothSkinToElement(rEl, imgRight, filterRight);
               if (outEl) {
                 outEl.classList.remove('show');
-                if (outcomeText) {
-                  outEl.innerHTML = outcomeText;
-                  outEl.style.display = 'block';
-                  void outEl.offsetWidth;
-                  outEl.classList.add('show');
-                } else {
-                  outEl.innerHTML = '';
-                  outEl.style.display = 'none';
-                }
+                outEl.innerHTML = '';
+                outEl.style.display = 'none';
               }
               cut.classList.remove('pvp-active');
               cut.style.display = 'flex';
@@ -1772,7 +1772,15 @@
               playSound('hit');
               setTimeout(() => { triggerShake(); playSound('jump'); }, 420);
               setTimeout(() => { triggerShake(); playSound('hit'); }, 780);
-              const holdMs = outcomeText ? 2050 : 1700;
+              if (outEl && outcomeText) {
+                setTimeout(() => {
+                  outEl.innerHTML = outcomeText;
+                  outEl.style.display = 'block';
+                  void outEl.offsetWidth;
+                  outEl.classList.add('show');
+                }, 1020);
+              }
+              const holdMs = outcomeText ? 2250 : 1650;
               setTimeout(() => {
                 cut.style.display = 'none';
                 cut.classList.remove('pvp-active');
@@ -1922,7 +1930,7 @@
       let watchdogTimer = null;
       function resetWatchdog() {
           clearTimeout(watchdogTimer);
-          watchdogTimer = setTimeout(() => { if (isMyTurnProcessing) { showToast("⚠️ ระบบพบการค้าง รีเซ็ตตัวเองอัตโนมัติ..."); emergencyUnstuck(false); } }, 45000); 
+          watchdogTimer = setTimeout(() => { if (isMyTurnProcessing) { showToast("⚠️ ระบบพบการค้าง รีเซ็ตตัวเองอัตโนมัติ..."); emergencyUnstuck(false); } }, 120000); 
       }
 
       function handleAfkTimeout() {
@@ -1964,7 +1972,7 @@
               }
               return;
           }
-          showToast("🔄 รีเฟรชข้อมูล..."); isMyTurnProcessing = false; isPollInFlight = false; lastStateVersion = null;
+          showToast("🔄 รีเฟรชข้อมูล..."); isMyTurnProcessing = false; isAnnouncingTurn = false; isPollInFlight = false; pollStartedAt = 0; lastStateVersion = null;
           document.querySelectorAll('.modal-bg').forEach(m => m.style.display = 'none');
         const vicScreen = document.getElementById('victory-screen');
         if (vicScreen) vicScreen.style.display = 'none';
@@ -1975,8 +1983,8 @@
       const totalCells = 32; const CELL_SIZE = 60; 
       let cellEvents = {}; let itemsConfig = {}; let eventsConfig = {}; let loadedCharacters = []; let selectedCharObj = null; let loadedQuestions = []; 
       let myRoomCode = "", myPlayerId = -1, gameData = null; let prevDataStr = "";
-      let pollingTimer = null, isMyTurnProcessing = false;
-      let isPollInFlight = false, lastStateVersion = null;
+      let pollingTimer = null, isMyTurnProcessing = false, isAnnouncingTurn = false;
+      let isPollInFlight = false, pollStartedAt = 0, lastStateVersion = null;
       let lobbyMode = ''; let forcedDiceRoll = 0; const diceFaces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
       let isLocalSoloMode = false;
 
@@ -2423,7 +2431,7 @@
         if (quizTimerInterval) { clearInterval(quizTimerInterval); quizTimerInterval = null; }
         isLocalSoloMode = false;
         myRoomCode = ''; myPlayerId = -1; gameData = null; prevDataStr = '';
-        isMyTurnProcessing = false; isPollInFlight = false; lastStateVersion = null; activeTurnId = -1;
+        isMyTurnProcessing = false; isAnnouncingTurn = false; isPollInFlight = false; pollStartedAt = 0; lastStateVersion = null; activeTurnId = -1;
         lastSeenRollId = 0; lastBroadcastId = 0; lastSeenCombatId = 0; lastSeenDeathId = 0; lastSeenStickerId = 0;
         const pop = document.getElementById('sticker-popover');
         if (pop) pop.classList.remove('open');
@@ -2795,35 +2803,45 @@
           gameData.v = (gameData.v || 0) + 1;
           lastStateVersion = gameData.v;
           isMyTurnProcessing = false;
+          clearTimeout(watchdogTimer);
           updateUI();
           dispatchCurrentTurn();
           return;
         }
         if (showLoader) showLoadingPopup();
+        resetWatchdog();
         google.script.run.withSuccessHandler(res => {
           if (showLoader) hideLoadingPopup();
           if (res && res.success) {
             if (res.v) lastStateVersion = res.v;
+            clearTimeout(watchdogTimer);
             isMyTurnProcessing = false;
             updateUI();
             dispatchCurrentTurn();
-          } else if (retryCount < 1) {
-            setTimeout(() => saveStateAndContinue(showLoader, retryCount + 1), 450);
+          } else if (retryCount < 3) {
+            setTimeout(() => saveStateAndContinue(showLoader, retryCount + 1), 550 * (retryCount + 1));
           } else {
+            clearTimeout(watchdogTimer);
             isMyTurnProcessing = false;
             lastStateVersion = null;
             fetchGameState();
           }
         }).withFailureHandler(() => {
           if (showLoader) hideLoadingPopup();
+          if (retryCount < 3) {
+            setTimeout(() => saveStateAndContinue(showLoader, retryCount + 1), 650 * (retryCount + 1));
+            return;
+          }
+          clearTimeout(watchdogTimer);
           isMyTurnProcessing = false;
           updateUI();
-          scheduleNextPoll(1400);
+          scheduleNextPoll(1500);
         }).updateGameState(myRoomCode, JSON.stringify(gameData));
       }
 
       async function dispatchCurrentTurn() {
         if (!gameData) return;
+        if (isAnnouncingTurn) return;
         if (gameData.status === 'Finished' || (gameData.status === 'Playing' && checkWinCondition())) {
           if (gameData.status === 'Finished') showVictoryScreen(gameData.winner);
           return;
@@ -2859,12 +2877,17 @@
         startTurnCountdown(gameData.turn);
 
         if (activeTurnId !== gameData.turn && !isMyTurnProcessing) {
-          activeTurnId = gameData.turn;
-          document.getElementById('rollBtn').disabled = true;
-          document.getElementById('rollBtn').style.display = 'none';
-          clearTimeout(afkTimerId);
-          await announceTurn(gameData.turn);
-          await delay(280);
+          isAnnouncingTurn = true;
+          try {
+            activeTurnId = gameData.turn;
+            document.getElementById('rollBtn').disabled = true;
+            document.getElementById('rollBtn').style.display = 'none';
+            clearTimeout(afkTimerId);
+            await announceTurn(gameData.turn);
+            await delay(280);
+          } finally {
+            isAnnouncingTurn = false;
+          }
           if (!gameData || gameData.status !== 'Playing') return;
         }
 
@@ -2896,7 +2919,7 @@
           document.getElementById('rollBtn').disabled = false;
           document.getElementById('rollBtn').style.display = 'inline-block';
           afkTimerId = setTimeout(handleAfkTimeout, 30000);
-          if (hasOtherAliveHumans()) scheduleNextPoll(5000);
+          if (hasOtherAliveHumans()) scheduleNextPoll(3800);
           return;
         }
 
@@ -2926,19 +2949,33 @@
           dispatchCurrentTurn();
           return;
         }
-        if (isMyTurnProcessing || isPollInFlight) return;
+        if (isPollInFlight && (Date.now() - pollStartedAt) > 16000) {
+          isPollInFlight = false;
+        }
+        if (isMyTurnProcessing || isPollInFlight || isAnnouncingTurn) {
+          if (!document.hidden) scheduleNextPoll(2000);
+          return;
+        }
         clearTimeout(pollingTimer);
         isPollInFlight = true;
+        pollStartedAt = Date.now();
         const showInitialLoader = (lastStateVersion === null && !gameData);
         if (showInitialLoader) showLoadingPopup();
 
         google.script.run.withSuccessHandler(async res => {
           isPollInFlight = false;
           if (showInitialLoader) hideLoadingPopup();
-          if (!res || isMyTurnProcessing) return;
+          if (!res) {
+            scheduleNextPoll(2000);
+            return;
+          }
+          if (isMyTurnProcessing || isAnnouncingTurn) {
+            scheduleNextPoll(2000);
+            return;
+          }
 
           if (res.unchanged) {
-            const idleDelay = (gameData && gameData.status === 'Playing' && gameData.turn === myPlayerId) ? 5000 : 1800;
+            const idleDelay = (gameData && gameData.status === 'Playing' && gameData.turn === myPlayerId) ? 3800 : 1800;
             scheduleNextPoll(idleDelay);
             return;
           }
@@ -2987,10 +3024,10 @@
                     isMyTurnProcessing = true;
                     document.getElementById('rollBtn').disabled = true;
                     document.getElementById('rollBtn').style.display = 'none';
-                    const bMsg = gameData.broadcast.desc ? `${gameData.broadcast.title} (${gameData.broadcast.desc})` : gameData.broadcast.title;
-                    if (bMsg) await showStepPopup(bMsg, 1350);
                     await playBroadcastCutscene(gameData.broadcast);
-                    await delay(350);
+                    const bMsg = gameData.broadcast.desc ? `${gameData.broadcast.title} (${gameData.broadcast.desc})` : gameData.broadcast.title;
+                    if (bMsg) await showStepPopup(bMsg, 1300);
+                    await delay(320);
                     isMyTurnProcessing = false;
                 }
             }
@@ -3003,9 +3040,9 @@
                     isMyTurnProcessing = true;
                     document.getElementById('rollBtn').disabled = true;
                     document.getElementById('rollBtn').style.display = 'none';
-                    if (ce.summary) await showStepPopup(ce.summary, 1500);
-                    await playPvPCutscene(ce.leftIcon, ce.rightIcon, ce.leftSkin || '', ce.rightSkin || '', ce.summary || '');
-                    await delay(350);
+                    await playPvPCutscene(ce.leftIcon, ce.rightIcon, ce.leftSkin || '', ce.rightSkin || '', '');
+                    if (ce.summary) await showStepPopup(ce.summary, 1600);
+                    await delay(320);
                     isMyTurnProcessing = false;
                 }
             }
@@ -3035,14 +3072,11 @@
                 if (anyStatIcon) await delay(320);
             }
             prevDataStr = JSON.stringify(gameData);
-            
+
             let me = gameData.players[myPlayerId];
             if (me && !me.buffsInitialized && gameData.status === 'Playing') {
-                me.buffsInitialized = true; 
+                me.buffsInitialized = true;
                 if (me.skillType === 'start_shield') { me.shield = true; }
-                if (me.skillType === 'start_item') { let ri = getRandomItemKey(); if(ri) { me.items.push(ri); } }
-                prevDataStr = JSON.stringify(gameData);
-                google.script.run.updateGameState(myRoomCode, JSON.stringify(gameData));
             }
 
             updateUI();
@@ -3050,12 +3084,13 @@
           } catch (err) {
             console.error('fetchGameState error:', err);
             isMyTurnProcessing = false;
+            isAnnouncingTurn = false;
             scheduleNextPoll(2000);
           }
         }).withFailureHandler(() => {
           isPollInFlight = false;
           if (showInitialLoader) hideLoadingPopup();
-          if (!isMyTurnProcessing) scheduleNextPoll(2500);
+          scheduleNextPoll(2500);
         }).getGameState(myRoomCode, lastStateVersion);
       }
 
@@ -3255,10 +3290,10 @@
         const meUi = (gameData && gameData.players && myPlayerId >= 0) ? gameData.players[myPlayerId] : null;
         if (stickRow) stickRow.style.display = (gameData && gameData.status === 'Playing') ? 'flex' : 'none';
         if (specBanner) specBanner.style.display = (gameData && gameData.status === 'Playing' && meUi && meUi.lives <= 0) ? 'block' : 'none';
-        const stickBtn = document.getElementById('stickerBtn');
-        if (stickBtn && meUi) {
-          stickBtn.innerText = meUi.lives <= 0 ? '👁️ ส่งสติ๊กเกอร์เชียร์' : '💬 สติ๊กเกอร์ (-10✨)';
-        }
+        const stickIconEl = document.getElementById('stickerBtnIcon');
+        const stickCostEl = document.getElementById('stickerBtnCost');
+        if (stickIconEl && meUi) stickIconEl.innerText = meUi.lives <= 0 ? '👁️' : '💬';
+        if (stickCostEl && meUi) stickCostEl.style.display = (meUi.lives <= 0 && (meUi.power || 0) < 10) ? 'none' : 'block';
         if (gameData.status === 'Playing' && turnCountdownTimer) renderTurnCountdownVisual();
 
         const bloodBonus = gameData.bloodMoonBonus || 0;
@@ -3397,6 +3432,7 @@
               spawnBoardEffect(targetObj ? targetObj.pos : me.pos, '#d500f9', '⚡');
               updateUI();
               await playBroadcastCutscene(bcast);
+              clearTimeout(watchdogTimer);
               isMyTurnProcessing = false;
               updateUI();
               showToast("ใช้สกิลสำเร็จ!");
@@ -3414,6 +3450,7 @@
                     updateUI();
                   }
                   await playBroadcastCutscene(bcast);
+                  clearTimeout(watchdogTimer);
                   isMyTurnProcessing = false;
                   updateUI();
                   if(gameData && gameData.status === 'Finished') {
@@ -3423,12 +3460,14 @@
                   showToast("ใช้สกิลสำเร็จ!");
                   if(!checkWinCondition()) dispatchCurrentTurn();
               } else {
+                  clearTimeout(watchdogTimer);
                   isMyTurnProcessing = false;
                   updateUI();
                   showToast("❌ ล้มเหลว: " + ((res && res.msg) || 'ไม่ทราบสาเหตุ'));
                   dispatchCurrentTurn();
               }
           }).withFailureHandler(() => {
+              clearTimeout(watchdogTimer);
               isMyTurnProcessing = false;
               updateUI();
               showToast("❌ เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์");
@@ -4989,8 +5028,8 @@
                     const botBossCe = { id: Date.now(), pId: bot.id, leftIcon: bot.icon, rightIcon: evt.bossImg, leftSkin: bot.skinFilter || '', rightSkin: '', summary: botBossOutcome };
                     gameData.lastCombatEvent = botBossCe;
                     lastSeenCombatId = botBossCe.id;
-                    await showStepPopup(botBossOutcome, 1450);
-                    await playPvPCutscene(bot.icon, evt.bossImg, bot.skinFilter, '', botBossOutcome);
+                    await playPvPCutscene(bot.icon, evt.bossImg, bot.skinFilter, '', '');
+                    await showStepPopup(botBossOutcome, 1550);
                     if (botWonBoss) {
                       bot.power += 100;
                       bot.bossKills = (bot.bossKills || 0) + 1;
@@ -5029,8 +5068,8 @@
                     const botPvpCe = { id: Date.now(), pId: bot.id, leftIcon: bot.icon, rightIcon: op.icon, leftSkin: bot.skinFilter || '', rightSkin: op.skinFilter || '', summary: botPvpOutcome };
                     gameData.lastCombatEvent = botPvpCe;
                     lastSeenCombatId = botPvpCe.id;
-                    await showStepPopup(botPvpOutcome, 1450);
-                    await playPvPCutscene(bot.icon, op.icon, bot.skinFilter, op.skinFilter, botPvpOutcome);
+                    await playPvPCutscene(bot.icon, op.icon, bot.skinFilter, op.skinFilter, '');
+                    await showStepPopup(botPvpOutcome, 1550);
                     if (bot.power > op.power) {
                       const bountyId = getBountyLeaderId();
                       const ratio = (op.id === bountyId) ? 0.15 : 0.10;
@@ -5119,7 +5158,7 @@
         
         if (me.currentCooldown && me.currentCooldown > 0) { me.currentCooldown--; }
         
-        if(checkWinCondition()) { isMyTurnProcessing = false; return; }
+        if(checkWinCondition()) { isMyTurnProcessing = false; clearTimeout(watchdogTimer); return; }
         
         advanceTurnAndRound();
         updateUI(); clearTimeout(pollingTimer); clearTimeout(watchdogTimer); clearTimeout(afkTimerId);
