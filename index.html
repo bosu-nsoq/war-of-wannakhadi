@@ -790,9 +790,6 @@
                 <button class="settings-btn" onclick="emergencyUnstuck(true)" title="รีเฟรชข้อมูล" style="background:#ffca28; color:#5d4037; border-color:#ffb300;">🔄 รีเฟรช / ข้ามตา</button>
             </div>
             <div class="settings-row">
-                <button id="profileMenuBtn" class="settings-btn" onclick="toggleSettings(); openUserProfileModal();" title="โปรไฟล์และสถิติ" style="background:#fff3e0; color:#e65100; border-color:#ffb74d; width:100%; display:none;">👤 โปรไฟล์ &amp; คะแนน</button>
-            </div>
-            <div class="settings-row">
                 <button class="settings-btn" onclick="toggleSettings(); openRules();" title="กติกา" style="background:#f3e5f5; color:#6a1b9a; border-color:#ce93d8; width:100%;">📜 กติกา</button>
             </div>
             <div class="settings-row">
@@ -818,6 +815,7 @@
       
       <div id="status-board" style="display:none;"></div>
       <div id="user-session-badge" style="display:none; background:#fff8e1; border:1.5px solid #ffd54f; color:#4e342e; border-radius:12px; padding:7px 10px; margin-bottom:10px; font-size:13px; font-weight:bold;"></div>
+      <button id="initProfileBtn" class="btn" style="background: linear-gradient(135deg, #ffb74d, #fb8c00); color: white; display: none;" onclick="openUserProfileModal()">👤 โปรไฟล์</button>
       <button class="btn btn-create" onclick="requestEntryAction('create')">⚔️ เริ่มเกม</button>
       <button class="btn btn-join" onclick="requestEntryAction('join')">🛡️ เข้าร่วมห้อง</button>
       <button class="btn" style="background: linear-gradient(135deg, #ce93d8, #ab47bc); color: white;" onclick="requestEntryAction('solo')">🤖 โหมดออฟไลน์</button>
@@ -825,32 +823,32 @@
     </div>
 
     <div id="auth-choice-modal" class="modal-bg">
-      <div class="dice-box glass" style="width: 380px;">
-        <h2 style="color:#0288d1; margin-top:0;">🔑 ยืนยันตัวตนผู้เล่น</h2>
-        <p style="font-size:13.5px; color:#4e342e; margin:4px 0 10px; line-height:1.45;">
-          กรอกรหัสใช้งานห้องสมุดเพื่อบันทึกสถิติและรับคะแนนสะสม หรือเลือกเข้าเล่นแบบผู้มาเยือน
-        </p>
-        <input type="text" id="authUserIdInput" placeholder="กรอกรหัสใช้งาน (ID)" maxlength="32" onkeydown="if(event.key==='Enter') submitUserLoginCode()">
-        <div id="auth-login-error" style="display:none; color:#c62828; background:#ffebee; border:1px solid #ef9a9a; border-radius:10px; padding:7px 10px; font-size:12.5px; font-weight:bold; margin:6px 0;"></div>
-        <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
-          <button id="authLoginSubmitBtn" type="button" class="btn btn-create" onclick="submitUserLoginCode()">✅ เข้าสู่ระบบด้วยรหัสใช้งาน</button>
-          <button type="button" class="btn" style="background:linear-gradient(135deg,#90a4ae,#607d8b); color:white;" onclick="proceedAsGuest()">👤 เข้าเล่นแบบผู้มาเยือน</button>
+      <div class="dice-box glass" style="width: 320px;">
+        <h2 style="color:#0288d1; margin-top:0; margin-bottom:10px;">🔑 รหัสผู้ใช้ 4 หลัก</h2>
+        <input type="text" id="authUserIdInput" placeholder="••••" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off" oninput="onAuthIdInput(this)" onkeydown="if(event.key==='Enter') submitUserLoginCode()" style="text-align:center; font-size:26px; letter-spacing:8px; font-weight:bold;">
+        <div id="auth-login-status" style="display:none; color:#0288d1; font-size:13px; font-weight:bold; margin:4px 0;">⏳ กำลังตรวจสอบ...</div>
+        <div id="auth-login-error" style="display:none; color:#c62828; background:#ffebee; border:1px solid #ef9a9a; border-radius:10px; padding:6px 10px; font-size:12.5px; font-weight:bold; margin:6px 0;"></div>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+          <button type="button" class="btn" style="background:linear-gradient(135deg,#90a4ae,#607d8b); color:white;" onclick="proceedAsGuest()">👤 ผู้มาเยือน</button>
           <button type="button" class="btn" style="background:#e0e0e0; color:#333; padding:8px;" onclick="closeAuthChoiceModal()">❌ ยกเลิก</button>
         </div>
       </div>
     </div>
 
     <div id="profile-modal" class="modal-bg">
-      <div class="dice-box glass" style="width: 430px; max-height: 84vh; overflow-y: auto;">
-        <h2 style="color:#e65100; margin-top:0;">👤 โปรไฟล์ผู้ใช้งาน</h2>
+      <div class="dice-box glass" style="width: 410px; max-height: 84vh; overflow-y: auto;">
+        <h2 style="color:#e65100; margin-top:0;">👤 โปรไฟล์</h2>
         <div style="display:flex; flex-direction:column; align-items:center; gap:6px; margin-bottom:10px;">
-          <img id="profile-avatar-img" src="" style="width:86px; height:86px; border-radius:50%; object-fit:contain; border:3px solid #ffb300; background:#fff; box-shadow:0 4px 12px rgba(0,0,0,0.12);">
+          <div onclick="openAvatarPickerModal()" title="แตะเพื่อเปลี่ยนอวตาร์" style="cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px;">
+            <img id="profile-avatar-img" src="" style="width:90px; height:90px; border-radius:50%; object-fit:contain; border:3.5px solid #ffb300; background:#fff; box-shadow:0 4px 12px rgba(0,0,0,0.14);">
+            <span style="font-size:11.5px; font-weight:bold; color:#e65100; background:#fff8e1; border:1px solid #ffcc80; border-radius:10px; padding:2px 9px;">📷 เปลี่ยนอวตาร์</span>
+          </div>
           <div id="profile-user-name" style="font-size:18px; font-weight:bold; color:#0288d1;">-</div>
           <div id="profile-user-meta" style="font-size:13px; color:#555;">รหัส: - | ชั้น: -</div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; text-align:center; margin:10px 0;">
           <div style="background:#e3f2fd; border-radius:12px; padding:8px;">
-            <div style="font-size:11.5px; color:#1565c0;">🎮 เล่นทั้งหมด</div>
+            <div style="font-size:11.5px; color:#1565c0;">🎮 เล่น</div>
             <div id="stat-played" style="font-size:18px; font-weight:bold; color:#0d47a1;">0</div>
           </div>
           <div style="background:#e8f5e9; border-radius:12px; padding:8px;">
@@ -858,7 +856,7 @@
             <div id="stat-wins" style="font-size:18px; font-weight:bold; color:#1b5e20;">0</div>
           </div>
           <div style="background:#ffebee; border-radius:12px; padding:8px;">
-            <div style="font-size:11.5px; color:#c62828;">⚔️ สังหาร (PvP)</div>
+            <div style="font-size:11.5px; color:#c62828;">⚔️ สังหาร</div>
             <div id="stat-kills" style="font-size:18px; font-weight:bold; color:#b71c1c;">0</div>
           </div>
           <div style="background:#fff8e1; border-radius:12px; padding:8px;">
@@ -866,12 +864,21 @@
             <div id="stat-lib-score" style="font-size:18px; font-weight:bold; color:#e65100;">0</div>
           </div>
         </div>
-        <div id="stat-game-score" style="font-size:12.5px; font-weight:bold; color:#6a1b9a; background:#f3e5f5; border-radius:10px; padding:6px; margin-bottom:10px;">⭐ คะแนนสะสมจากเกม: 0</div>
-        <div style="text-align:left; font-size:13px; font-weight:bold; color:#4e342e;">🎭 เลือกอวตาร์โปรไฟล์ (ใช้เป็นรูปโปรไฟล์):</div>
-        <div id="profile-avatar-grid" class="avatar-pick-grid"></div>
-        <div style="display:flex; gap:8px; margin-top:12px;">
+        <div id="stat-game-score" style="font-size:12.5px; font-weight:bold; color:#6a1b9a; background:#f3e5f5; border-radius:10px; padding:6px; margin-bottom:10px;">⭐ คะแนนจากเกม: 0</div>
+        <div style="display:flex; gap:8px; margin-top:10px;">
           <button type="button" class="btn" style="background:#eceff1; color:#37474f; flex:1; font-size:13px;" onclick="switchAuthAccount()">🔄 เปลี่ยนบัญชี</button>
-          <button type="button" class="btn btn-create" style="flex:1;" onclick="closeUserProfileModal()">✅ ปิดหน้าต่าง</button>
+          <button type="button" class="btn btn-create" style="flex:1;" onclick="closeUserProfileModal()">✅ ปิด</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="avatar-picker-modal" class="modal-bg">
+      <div class="dice-box glass" style="width: 410px; max-height: 82vh; overflow-y: auto;">
+        <h2 style="color:#e65100; margin-top:0;">🎭 เลือกอวตาร์</h2>
+        <div id="avatar-picker-grid" class="avatar-pick-grid"></div>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button id="saveAvatarBtn" type="button" class="btn btn-create" style="flex:1;" onclick="saveSelectedAvatar()">✅ บันทึก</button>
+          <button type="button" class="btn" style="background:#e0e0e0; color:#333; flex:1;" onclick="closeAvatarPickerModal()">❌ ยกเลิก</button>
         </div>
       </div>
     </div>
@@ -1215,12 +1222,15 @@
         }
       }
       let loadingSwitchInterval = null;
+      let loadingFailSafeTimer = null;
       function showLoadingPopup() {
         loadingPopupCount++;
         updateLoadingCharacterSprite();
         if (!loadingSwitchInterval) {
           loadingSwitchInterval = setInterval(updateLoadingCharacterSprite, 2000);
         }
+        clearTimeout(loadingFailSafeTimer);
+        loadingFailSafeTimer = setTimeout(() => hideLoadingPopup(true), 9000);
         document.body.classList.add('loading-active');
         const el = document.getElementById('loading-modal');
         if (el) el.style.display = 'flex';
@@ -1228,6 +1238,7 @@
       function hideLoadingPopup(force = false) {
         loadingPopupCount = force ? 0 : Math.max(0, loadingPopupCount - 1);
         if (loadingPopupCount === 0) {
+          clearTimeout(loadingFailSafeTimer); loadingFailSafeTimer = null;
           if (loadingSwitchInterval) { clearInterval(loadingSwitchInterval); loadingSwitchInterval = null; }
           document.body.classList.remove('loading-active');
           const el = document.getElementById('loading-modal');
@@ -1239,7 +1250,7 @@
       function enterInitScreen() {
           document.getElementById('splash-screen').style.display = 'none';
           document.getElementById('init-screen').style.display = 'block';
-          if (isConfigLoading) showLoadingPopup();
+          if (isConfigLoading && (!loadedCharacters || loadedCharacters.length === 0)) showLoadingPopup();
           toggleBgm(true);
       }
 
@@ -2267,6 +2278,9 @@
       }
 
       window.onload = function() {
+        try { localStorage.removeItem('wow_last_user_id'); } catch (e) {}
+        const authInp = document.getElementById('authUserIdInput');
+        if (authInp) authInp.value = '';
         const roomParam = new URLSearchParams(window.location.search).get('room');
         if (roomParam) {
           document.getElementById('roomCodeInput').value = roomParam.trim();
@@ -2274,8 +2288,15 @@
         const statusBoard = document.getElementById('status-board');
         if (window.OFFLINE_GAME_CONFIG && window.OFFLINE_GAME_CONFIG.characters && window.OFFLINE_GAME_CONFIG.characters.length > 0) {
           applyLoadedGameConfig(window.OFFLINE_GAME_CONFIG);
+          isConfigLoading = false;
         }
-        isConfigLoading = true;
+        let cachedStart = null;
+        try { cachedStart = JSON.parse(localStorage.getItem('wow_cached_config') || 'null'); } catch(e) {}
+        if (cachedStart && cachedStart.characters && cachedStart.characters.length > 0) {
+          applyLoadedGameConfig(cachedStart);
+          isConfigLoading = false;
+        }
+        if (!loadedCharacters || loadedCharacters.length === 0) isConfigLoading = true;
         google.script.run.withSuccessHandler(res => { 
           isConfigLoading = false;
           hideLoadingPopup(true);
@@ -2473,13 +2494,18 @@
       let currentAuthUser = null;
       let authSessionDecided = false;
       let pendingEntryAction = null;
+      let isAuthSubmitting = false;
+      let pendingAvatarUrl = '';
       const recordedMatchIds = new Set();
 
       function syncAuthUiState() {
-        const profBtn = document.getElementById('profileMenuBtn');
+        const initProfBtn = document.getElementById('initProfileBtn');
         const badge = document.getElementById('user-session-badge');
         const isRegistered = Boolean(currentAuthUser && !currentAuthUser.isGuest && currentAuthUser.id);
-        if (profBtn) profBtn.style.display = isRegistered ? 'block' : 'none';
+        if (initProfBtn) {
+          initProfBtn.style.display = isRegistered ? 'block' : 'none';
+          if (isRegistered) initProfBtn.innerText = `👤 โปรไฟล์ (${currentAuthUser.name || currentAuthUser.id})`;
+        }
         if (badge) {
           if (!authSessionDecided) {
             badge.style.display = 'none';
@@ -2488,7 +2514,7 @@
             badge.innerHTML = `👤 ${currentAuthUser.name || currentAuthUser.id} (${currentAuthUser.id}) • 📚 ห้องสมุด: <span style="color:#e65100;">${currentAuthUser.libraryScore || 0}</span> คะแนน`;
           } else {
             badge.style.display = 'block';
-            badge.innerHTML = `👤 โหมดผู้มาเยือน (ไม่บันทึกคะแนน) <a href="javascript:void(0)" onclick="switchAuthAccount()" style="color:#0288d1; margin-left:6px;">เปลี่ยนบัญชี</a>`;
+            badge.innerHTML = `👤 โหมดผู้มาเยือน <a href="javascript:void(0)" onclick="switchAuthAccount()" style="color:#0288d1; margin-left:6px;">เปลี่ยนบัญชี</a>`;
           }
         }
       }
@@ -2499,19 +2525,24 @@
         else if (action === 'solo') goToCharSelect('solo');
       }
 
+      function clearAuthLoginInput() {
+        const inp = document.getElementById('authUserIdInput');
+        if (inp) inp.value = '';
+        const st = document.getElementById('auth-login-status');
+        if (st) st.style.display = 'none';
+        const err = document.getElementById('auth-login-error');
+        if (err) { err.style.display = 'none'; err.innerText = ''; }
+      }
+
       function requestEntryAction(action) {
         if (authSessionDecided) {
           executeEntryAction(action);
           return;
         }
         pendingEntryAction = action;
+        clearAuthLoginInput();
         const m = document.getElementById('auth-choice-modal');
-        const err = document.getElementById('auth-login-error');
         const inp = document.getElementById('authUserIdInput');
-        if (err) { err.style.display = 'none'; err.innerText = ''; }
-        if (inp) {
-          try { inp.value = inp.value || localStorage.getItem('wow_last_user_id') || ''; } catch (e) {}
-        }
         if (m) m.style.display = 'flex';
         if (inp) setTimeout(() => inp.focus(), 80);
       }
@@ -2519,6 +2550,7 @@
       function closeAuthChoiceModal() {
         const m = document.getElementById('auth-choice-modal');
         if (m) m.style.display = 'none';
+        clearAuthLoginInput();
         pendingEntryAction = null;
       }
 
@@ -2528,45 +2560,67 @@
         syncAuthUiState();
         const act = pendingEntryAction;
         pendingEntryAction = null;
+        clearAuthLoginInput();
         const m = document.getElementById('auth-choice-modal');
         if (m) m.style.display = 'none';
         if (act) executeEntryAction(act);
       }
 
+      function onAuthIdInput(inp) {
+        if (!inp) return;
+        const cleaned = String(inp.value || '').replace(/\D/g, '').slice(0, 4);
+        if (inp.value !== cleaned) inp.value = cleaned;
+        const err = document.getElementById('auth-login-error');
+        if (err) { err.style.display = 'none'; err.innerText = ''; }
+        if (cleaned.length === 4 && !isAuthSubmitting) {
+          submitUserLoginCode();
+        }
+      }
+
       function submitUserLoginCode() {
+        if (isAuthSubmitting) return;
         const inp = document.getElementById('authUserIdInput');
         const err = document.getElementById('auth-login-error');
-        const btn = document.getElementById('authLoginSubmitBtn');
-        const code = inp ? inp.value.trim() : '';
-        if (!code) {
-          if (err) { err.style.display = 'block'; err.innerText = '⚠️ กรุณากรอกรหัสใช้งานก่อนครับ'; }
+        const st = document.getElementById('auth-login-status');
+        const code = inp ? String(inp.value || '').replace(/\D/g, '').slice(0, 4) : '';
+        if (inp) inp.value = code;
+        if (code.length !== 4) {
+          if (err) { err.style.display = 'block'; err.innerText = '⚠️ กรุณากรอกตัวเลข 4 หลัก'; }
           return;
         }
         if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-          if (err) { err.style.display = 'block'; err.innerText = '📡 ไม่ได้เชื่อมต่ออินเทอร์เน็ต จึงไม่สามารถตรวจสอบรหัสใช้งานได้ (สามารถกด "เข้าเล่นแบบผู้มาเยือน" แทนได้)'; }
+          if (err) { err.style.display = 'block'; err.innerText = '📡 ไม่มีอินเทอร์เน็ต (เลือก "ผู้มาเยือน" แทนได้)'; }
           return;
         }
+        isAuthSubmitting = true;
         if (err) err.style.display = 'none';
-        if (btn) { btn.disabled = true; btn.innerText = '⏳ กำลังตรวจสอบรหัส...'; }
+        if (st) st.style.display = 'block';
+        if (inp) inp.disabled = true;
         google.script.run.withSuccessHandler(res => {
-          if (btn) { btn.disabled = false; btn.innerText = '✅ เข้าสู่ระบบด้วยรหัสใช้งาน'; }
+          isAuthSubmitting = false;
+          if (st) st.style.display = 'none';
+          if (inp) inp.disabled = false;
           if (res && res.success && res.user) {
             currentAuthUser = Object.assign({ isGuest: false }, res.user);
             authSessionDecided = true;
-            try { localStorage.setItem('wow_last_user_id', currentAuthUser.id); } catch (e) {}
             syncAuthUiState();
             const act = pendingEntryAction;
             pendingEntryAction = null;
+            clearAuthLoginInput();
             const m = document.getElementById('auth-choice-modal');
             if (m) m.style.display = 'none';
             showToast(`✅ ยินดีต้อนรับ\n${currentAuthUser.name || currentAuthUser.id}`, 1600);
             if (act) executeEntryAction(act);
           } else {
-            if (err) { err.style.display = 'block'; err.innerText = '❌ ' + ((res && res.msg) || 'ไม่พบรหัสผู้ใช้งานในระบบ'); }
+            if (err) { err.style.display = 'block'; err.innerText = '❌ ' + ((res && res.msg) || 'ไม่พบรหัสผู้ใช้'); }
+            if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 50); }
           }
         }).withFailureHandler(() => {
-          if (btn) { btn.disabled = false; btn.innerText = '✅ เข้าสู่ระบบด้วยรหัสใช้งาน'; }
-          if (err) { err.style.display = 'block'; err.innerText = '📡 เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ไม่สามารถตรวจรหัส (สามารถกด "เข้าเล่นแบบผู้มาเยือน" แทนได้)'; }
+          isAuthSubmitting = false;
+          if (st) st.style.display = 'none';
+          if (inp) inp.disabled = false;
+          if (err) { err.style.display = 'block'; err.innerText = '📡 เชื่อมต่อไม่ได้ (เลือก "ผู้มาเยือน" แทนได้)'; }
+          if (inp) setTimeout(() => inp.focus(), 50);
         }).loginUser(code);
       }
 
@@ -2585,22 +2639,7 @@
         setTxt('stat-kills', currentAuthUser.kills || 0);
         setTxt('stat-lib-score', currentAuthUser.libraryScore || 0);
         const gsEl = document.getElementById('stat-game-score');
-        if (gsEl) gsEl.innerText = `⭐ คะแนนสะสมจากเกมนี้: ${currentAuthUser.gameScore || 0} คะแนน`;
-
-        const grid = document.getElementById('profile-avatar-grid');
-        if (grid) {
-          const chars = (loadedCharacters && loadedCharacters.length > 0) ? loadedCharacters : ((window.OFFLINE_GAME_CONFIG && window.OFFLINE_GAME_CONFIG.characters) || []);
-          grid.innerHTML = '';
-          chars.forEach(c => {
-            if (!c || !c.img) return;
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'avatar-pick-item' + ((currentAuthUser.avatar === c.img) ? ' selected' : '');
-            btn.innerHTML = `<img src="${c.img}" alt="${c.name}"><span>${c.name}</span>`;
-            btn.onclick = () => selectUserAvatar(c.img);
-            grid.appendChild(btn);
-          });
-        }
+        if (gsEl) gsEl.innerText = `⭐ คะแนนจากเกมนี้: ${currentAuthUser.gameScore || 0} คะแนน`;
       }
 
       function openUserProfileModal() {
@@ -2624,27 +2663,75 @@
         if (m) m.style.display = 'none';
       }
 
-      function selectUserAvatar(avatarUrl) {
+      function renderAvatarPickerGrid() {
+        const grid = document.getElementById('avatar-picker-grid');
+        if (!grid) return;
+        const chars = (loadedCharacters && loadedCharacters.length > 0) ? loadedCharacters : ((window.OFFLINE_GAME_CONFIG && window.OFFLINE_GAME_CONFIG.characters) || []);
+        grid.innerHTML = '';
+        chars.forEach(c => {
+          if (!c || !c.img) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'avatar-pick-item' + ((pendingAvatarUrl === c.img) ? ' selected' : '');
+          btn.innerHTML = `<img src="${c.img}" alt="${c.name}"><span>${c.name}</span>`;
+          btn.onclick = () => {
+            pendingAvatarUrl = c.img;
+            renderAvatarPickerGrid();
+          };
+          grid.appendChild(btn);
+        });
+      }
+
+      function openAvatarPickerModal() {
         if (!currentAuthUser || currentAuthUser.isGuest) return;
-        currentAuthUser.avatar = avatarUrl;
-        renderUserProfileModal();
+        pendingAvatarUrl = currentAuthUser.avatar || '';
+        renderAvatarPickerGrid();
+        const m = document.getElementById('avatar-picker-modal');
+        if (m) m.style.display = 'flex';
+      }
+
+      function closeAvatarPickerModal() {
+        const m = document.getElementById('avatar-picker-modal');
+        if (m) m.style.display = 'none';
+      }
+
+      function saveSelectedAvatar() {
+        if (!currentAuthUser || currentAuthUser.isGuest) return;
+        if (!pendingAvatarUrl) { closeAvatarPickerModal(); return; }
+        const btn = document.getElementById('saveAvatarBtn');
+        if (btn) { btn.disabled = true; btn.innerText = '⏳ กำลังบันทึก...'; }
+        const chosenUrl = pendingAvatarUrl;
         google.script.run.withSuccessHandler(res => {
-          if (res && res.success) showToast('✅ บันทึกอวตาร์โปรไฟล์แล้ว', 1400);
+          if (btn) { btn.disabled = false; btn.innerText = '✅ บันทึก'; }
+          if (res && res.success) {
+            currentAuthUser.avatar = chosenUrl;
+            renderUserProfileModal();
+            closeAvatarPickerModal();
+            showToast('✅ บันทึกอวตาร์เรียบร้อย', 1400);
+          } else {
+            showToast('⚠️ บันทึกไม่สำเร็จ', 1400);
+          }
         }).withFailureHandler(() => {
-          showToast('⚠️ บันทึกอวตาร์ชั่วคราว (ออฟไลน์)', 1400);
-        }).updateUserAvatar(currentAuthUser.id, avatarUrl);
+          if (btn) { btn.disabled = false; btn.innerText = '✅ บันทึก'; }
+          currentAuthUser.avatar = chosenUrl;
+          renderUserProfileModal();
+          closeAvatarPickerModal();
+          showToast('⚠️ ออฟไลน์: เปลี่ยนรูปชั่วคราว', 1400);
+        }).updateUserAvatar(currentAuthUser.id, chosenUrl);
       }
 
       function switchAuthAccount() {
+        closeAvatarPickerModal();
         closeUserProfileModal();
         authSessionDecided = false;
         currentAuthUser = null;
         syncAuthUiState();
         pendingEntryAction = null;
+        clearAuthLoginInput();
         const m = document.getElementById('auth-choice-modal');
-        const err = document.getElementById('auth-login-error');
-        if (err) { err.style.display = 'none'; err.innerText = ''; }
+        const inp = document.getElementById('authUserIdInput');
         if (m) m.style.display = 'flex';
+        if (inp) setTimeout(() => inp.focus(), 80);
       }
 
       function closeCharModal() { document.getElementById('char-detail-modal').style.display = 'none'; }
@@ -2843,9 +2930,7 @@
           return;
         }
         if (btn) { btn.disabled = true; btn.innerText = '🤖 ...'; }
-        showLoadingPopup();
         google.script.run.withSuccessHandler(res => {
-          hideLoadingPopup();
           if (btn) { btn.disabled = false; btn.innerText = '🤖 เพิ่มบอท (+1)'; }
           if (res && res.success) {
             showToast('🤖 เพิ่มบอทเข้าร่วมห้องแล้ว!');
@@ -2855,7 +2940,6 @@
             showToast((res && res.msg) || 'เพิ่มบอทไม่สำเร็จ');
           }
         }).withFailureHandler(() => {
-          hideLoadingPopup();
           if (btn) { btn.disabled = false; btn.innerText = '🤖 เพิ่มบอท (+1)'; }
           showToast('❌ ติดต่อเซิร์ฟเวอร์ไม่ได้');
         }).addBot(myRoomCode);
@@ -3446,12 +3530,9 @@
         clearTimeout(pollingTimer);
         isPollInFlight = true;
         pollStartedAt = Date.now();
-        const showInitialLoader = (lastStateVersion === null && !gameData);
-        if (showInitialLoader) showLoadingPopup();
 
         google.script.run.withSuccessHandler(async res => {
           isPollInFlight = false;
-          if (showInitialLoader) hideLoadingPopup();
           if (!res) {
             scheduleNextPoll(2000);
             return;
@@ -3590,7 +3671,6 @@
           }
         }).withFailureHandler(() => {
           isPollInFlight = false;
-          if (showInitialLoader) hideLoadingPopup();
           scheduleNextPoll(2500);
         }).getGameState(myRoomCode, lastStateVersion);
       }
