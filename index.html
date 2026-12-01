@@ -102,7 +102,7 @@
       @keyframes flashEffect { 0% { opacity: 0; } 20% { opacity: 0.7; } 100% { opacity: 0; } }
 
       /* Cutscenes */
-      #pvp-cutscene, #action-cutscene { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 12, 28, 0.88); z-index: 9999; display: none; align-items: center; justify-content: center; overflow: hidden; pointer-events:none;}
+      #pvp-cutscene, #action-cutscene { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 12, 28, 0.88); z-index: 9200; display: none; align-items: center; justify-content: center; overflow: hidden; pointer-events:none;}
       /* Epic Anime / Fighting Battle Cutscene */
       .pvp-arena-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(circle at center, rgba(255, 111, 0, 0.42) 0%, rgba(74, 20, 140, 0.78) 46%, rgba(10, 12, 28, 0.96) 100%); opacity: 0; }
       #pvp-cutscene.pvp-active .pvp-arena-bg { animation: arenaFlashIn 0.4s ease-out forwards; }
@@ -207,7 +207,7 @@
       @keyframes clashR { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-45px) scale(1.1); } }
 
       /* Winner Effects */
-      #victory-screen { z-index: 9600 !important; touch-action: auto !important; pointer-events: auto !important; }
+      #victory-screen { z-index: 9800 !important; touch-action: auto !important; pointer-events: auto !important; }
       #victory-confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
       .confetti-piece { position: absolute; top: -24px; opacity: 0.95; pointer-events: none; animation: confettiFall var(--dur, 3.2s) cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--del, 0s) forwards; }
       @keyframes confettiFall { 0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(105vh) rotate(540deg) scale(0.9); opacity: 0; } }
@@ -276,6 +276,7 @@
       #item-confirm-modal { z-index: 2500 !important; }
       #skill-confirm-modal { z-index: 2600 !important; }
       #target-modal, #dice-chooser-modal { z-index: 2700 !important; }
+      #drop-confirm-modal { z-index: 2800 !important; }
       
       @keyframes modalPopIn {
         0% { transform: scale(0.9) translateY(10px); opacity: 0; }
@@ -320,8 +321,8 @@
       .combat-fighter img { width: 76px; height: 76px; border-radius: 50%; object-fit: contain; background: rgba(255,255,255,0.95); box-shadow: 0 5px 12px rgba(0,0,0,0.18); margin-bottom: 8px; }
       .combat-dice-slot { font-size: 50px; color: #e53935; line-height: 50px; height: 50px; margin-top: 10px; display: none;}
 
-      #toast { visibility: hidden; pointer-events: none; min-width: 260px; max-width: 90vw; background: linear-gradient(145deg, #211842 0%, #3a236b 55%, #1d1538 100%); color: #fffdf5; text-align: center; border-radius: 22px; padding: 13px 22px; position: fixed; z-index: 7500; top: 82px; left: 50%; transform: translate(-50%, -22px) scale(0.92); font-weight: bold; font-size: 16px; box-shadow: 0 14px 36px rgba(10,12,32,0.52), 0 0 24px rgba(255, 213, 79, 0.42), inset 0 1px 0 rgba(255,255,255,0.22); transition: 0.34s cubic-bezier(0.22, 1, 0.36, 1); border: 2.5px solid #ffd54f; box-sizing: border-box; line-height: 1.45; opacity: 0; display: flex; align-items: center; justify-content: center; gap: 10px; }
-      #toast.show { visibility: visible; transform: translate(-50%, 0) scale(1); opacity: 1; }
+      #toast { visibility: hidden; pointer-events: none; min-width: 260px; max-width: min(410px, 88vw); background: linear-gradient(145deg, #211842 0%, #3a236b 55%, #1d1538 100%); color: #fffdf5; text-align: center; border-radius: 24px; padding: 15px 24px; position: fixed; z-index: 8200; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.84); font-weight: bold; font-size: 16.5px; box-shadow: 0 18px 46px rgba(10,12,32,0.62), 0 0 28px rgba(255, 213, 79, 0.48), inset 0 1px 0 rgba(255,255,255,0.24); transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1); border: 2.5px solid #ffd54f; box-sizing: border-box; line-height: 1.48; opacity: 0; display: flex; align-items: center; justify-content: center; gap: 10px; }
+      #toast.show { visibility: visible; transform: translate(-50%, -50%) scale(1); opacity: 1; }
       #toast.tone-reward { background: linear-gradient(145deg, #1b5e20 0%, #2e7d32 60%, #1b4332 100%); border-color: #69f0ae; box-shadow: 0 14px 36px rgba(0,40,18,0.5), 0 0 22px rgba(105,240,174,0.45); }
       #toast.tone-skill { background: linear-gradient(145deg, #4a148c 0%, #6a1b9a 58%, #311b92 100%); border-color: #ea80fc; box-shadow: 0 14px 36px rgba(32,0,64,0.52), 0 0 24px rgba(224,64,251,0.48); }
       #toast.tone-item { background: linear-gradient(145deg, #004d40 0%, #00796b 58%, #003d33 100%); border-color: #80cbc4; box-shadow: 0 14px 36px rgba(0,30,28,0.5), 0 0 22px rgba(100,255,218,0.42); }
@@ -334,10 +335,12 @@
       .corner-card.dead-card { opacity: 0.78; filter: grayscale(42%); border: 2px dashed rgba(255, 82, 82, 0.55) !important; }
       .corner-card.dead-card b { color: #9e9e9e; }
       .spectator-pill { display: none; margin: 0 auto 6px; padding: 5px 14px; border-radius: 16px; background: linear-gradient(135deg, rgba(26, 35, 126, 0.92), rgba(74, 20, 140, 0.92)); color: #fff8e1; font-size: 12.5px; font-weight: bold; border: 1.5px solid #ffd54f; box-shadow: 0 4px 12px rgba(0,0,0,0.3); width: fit-content; max-width: 92%; }
-      .controls-main-row { display: none; align-items: center; justify-content: center; gap: 10px; width: 100%; position: relative; margin-bottom: 6px; }
+      .controls-main-row { display: none; align-items: center; justify-content: center; gap: 10px; width: 100%; position: relative; margin-bottom: 4px; }
       #stickerBtn { position: relative; width: 46px; height: 46px; padding: 0; border-radius: 50%; border: 2.5px solid #fff; background: linear-gradient(135deg, #ffca28, #ff8f00); color: #3e2723; font-family: 'Mali', sans-serif; font-weight: bold; font-size: 20px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.28); transition: 0.15s; }
       #stickerBtn:active { transform: scale(0.92); }
-      #stickerBtn .sticker-cost-tag { position: absolute; bottom: -5px; right: -5px; background: #4a148c; color: #ffd54f; font-size: 9px; font-weight: bold; padding: 1px 4px; border-radius: 8px; border: 1px solid #fff; line-height: 1.2; pointer-events: none; }
+      #sticker-swarm-layer { position: fixed; inset: 0; pointer-events: none; z-index: 8600; overflow: hidden; }
+      .sticker-swarm-item { position: absolute; pointer-events: none; user-select: none; line-height: 1; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.36)); animation: stickerSwarmAnim 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; opacity: 0; }
+      @keyframes stickerSwarmAnim { 0% { transform: scale(0.2) rotate(var(--srot, 0deg)) translateY(24px); opacity: 0; } 18% { transform: scale(1.18) rotate(calc(var(--srot, 0deg) * -0.5)) translateY(-6px); opacity: 1; } 55% { transform: scale(0.98) rotate(var(--srot, 0deg)) translateY(-16px); opacity: 1; } 100% { transform: scale(1.06) rotate(calc(var(--srot, 0deg) * 0.4)) translateY(-42px); opacity: 0; } }
       #sticker-popover { display: none; position: absolute; bottom: 54px; left: 50%; transform: translateX(-50%); background: rgba(255, 255, 255, 0.98); border: 2.5px solid #ffd54f; border-radius: 18px; padding: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.35); z-index: 3200; width: 272px; max-width: 88vw; grid-template-columns: repeat(4, 1fr); gap: 6px; }
       #sticker-popover.open { display: grid; animation: modalPopIn 0.2s ease-out; }
       .sticker-choice { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 4px; border-radius: 12px; border: 1.5px solid #ffe082; background: #fffdf5; cursor: pointer; font-family: 'Mali', sans-serif; font-size: 10px; font-weight: bold; color: #4e342e; transition: 0.15s; }
@@ -446,7 +449,7 @@
         #settings-menu { top: calc(env(safe-area-inset-top, 0px) + 8px); left: 10px; right: auto; justify-content: flex-start; pointer-events: auto; }
         .gear-btn { width: 38px; height: 38px; font-size: 17px; flex-shrink: 0; }
         #settings-panel { max-width: 88vw; max-height: 75dvh; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
-        #toast { top: calc(env(safe-area-inset-top, 0px) + 122px); font-size: 14px; padding: 9px 14px; }
+        #toast { font-size: 15px; padding: 12px 18px; max-width: 86vw; }
 
         #init-screen, #char-select-screen {
             margin-top: calc(env(safe-area-inset-top, 0px) + 68px);
@@ -690,6 +693,41 @@
         .scene { top: calc(env(safe-area-inset-top, 0px) + 126px); bottom: calc(env(safe-area-inset-bottom, 0px) + 106px); padding-top: 0; }
         .splash-subtitle { font-size: 20px; }
       }
+
+      /* ========================================================= */
+      /* ส่วนที่ 4: หน้าจอมือถือแนวนอน (Landscape 16:9)           */
+      /* ========================================================= */
+      @media (max-width: 1080px) and (orientation: landscape), (orientation: landscape) and (max-height: 540px) {
+        :root { --board-scale: 0.48; }
+        .scene { top: 28px; bottom: 52px; padding-top: 0; padding-bottom: 0; }
+        #center-turn-display { top: 6px !important; bottom: auto !important; font-size: 11.5px; padding: 4px 12px; max-width: 44vw; border-radius: 12px; }
+        #settings-menu { top: 6px; left: calc(50% + 120px); right: auto; }
+        .gear-btn { width: 34px; height: 34px; font-size: 15px; }
+        #corner-ui { display: block; pointer-events: none; position: fixed; inset: 0; z-index: 400; }
+        .corner-card { position: fixed !important; width: 156px !important; padding: 6px 8px !important; border-radius: 13px !important; font-size: 10.5px !important; line-height: 1.2; box-sizing: border-box; }
+        .corner-card.pos-0 { top: 6px !important; left: max(8px, env(safe-area-inset-left, 8px)) !important; right: auto !important; bottom: auto !important; }
+        .corner-card.pos-1 { top: 6px !important; right: max(8px, env(safe-area-inset-right, 8px)) !important; left: auto !important; bottom: auto !important; }
+        .corner-card.pos-2 { bottom: 6px !important; left: max(8px, env(safe-area-inset-left, 8px)) !important; top: auto !important; right: auto !important; }
+        .corner-card.pos-3 { bottom: 6px !important; right: max(8px, env(safe-area-inset-right, 8px)) !important; top: auto !important; left: auto !important; }
+        .corner-card .avatar-ring-wrap { width: 36px; height: 36px; margin-bottom: 1px; }
+        .corner-card .avatar-ring-wrap img { width: 28px; height: 28px; }
+        .corner-card b { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; display: block; }
+        .corner-card .item-container { gap: 3px; margin-top: 2px; }
+        .corner-card .item-slot { width: 22px; height: 22px; font-size: 12px; border-radius: 6px; }
+        .corner-card .active-skill-btn { padding: 3px 6px; font-size: 10px; margin-top: 3px; border-radius: 8px; }
+        .controls { position: fixed; bottom: 6px !important; left: 50%; transform: translateX(-50%); width: auto !important; min-width: 220px; max-width: 340px !important; padding: 5px 10px !important; border-radius: 20px !important; background: rgba(255,255,255,0.92); box-shadow: 0 4px 16px rgba(0,0,0,0.28); }
+        .controls-main-row { margin-bottom: 0; gap: 8px; }
+        #rollBtn { padding: 7px 16px !important; font-size: 14px !important; border-radius: 16px !important; margin-bottom: 0 !important; }
+        #stickerBtn { width: 36px; height: 36px; font-size: 16px; }
+        .spectator-pill { font-size: 10.5px; padding: 3px 10px; margin-bottom: 4px; }
+        .dice-box { max-width: 78vw !important; max-height: 88dvh !important; padding: 14px 16px !important; }
+        #init-screen { max-height: 90dvh; overflow-y: auto; padding: 16px 20px; }
+        #init-screen img { height: 96px !important; }
+        #char-select-screen { max-height: 92dvh; }
+        .char-grid { grid-template-columns: repeat(3, 1fr) !important; max-height: 52dvh; }
+        .victory-card { max-height: 90dvh !important; padding: 14px 16px !important; }
+        #winner-avatar-img { width: 64px !important; height: 64px !important; }
+      }
     </style>
   </head>
   <body>
@@ -855,7 +893,7 @@
         </div>
     </div>
     
-    <div id="start-overlay"><h1 style="font-size: 46px; margin: 0; color: #ffca28; text-shadow: 2px 2px 10px rgba(0,0,0,0.5);">🎲 ห้องรอล็อบบี้</h1><p style="font-size: 24px; margin-bottom: 8px;">รหัสห้อง: <span id="lobby-room-code" style="color: #69f0ae; font-weight: bold; font-size: 36px;">----</span></p><div class="lobby-copy-row"><button type="button" class="lobby-copy-btn" onclick="copyRoomCode()">📋 คัดลอกรหัสห้อง</button></div><div id="lobby-players" style="margin: 18px 0; font-size: 19px; line-height: 1.7;">กำลังโหลด...</div><button id="addBotBtn" type="button" class="lobby-copy-btn" style="background: rgba(105, 240, 174, 0.25); border-color: #69f0ae; display: none; margin-bottom: 6px;" onclick="addBotToRoom()">🤖 เพิ่มบอท (+1)</button><button id="giantStartBtn" class="giant-start-btn" onclick="requestStartGame()" style="display: none;">🚀 เริ่มเกมสิ! 🚀</button><p id="waiting-host-msg" style="display: none; color: #ffab00; font-size: 24px; font-weight: bold; margin-top: 30px;">⏳ รอหัวหน้าปาร์ตี้กดเริ่มเกม...</p></div>
+    <div id="start-overlay"><h1 style="font-size: 46px; margin: 0; color: #ffca28; text-shadow: 2px 2px 10px rgba(0,0,0,0.5);">🎲 ห้องรอล็อบบี้</h1><p style="font-size: 24px; margin-bottom: 8px;">รหัสห้อง: <span id="lobby-room-code" style="color: #69f0ae; font-weight: bold; font-size: 36px;">----</span></p><div id="lobby-players" style="margin: 18px 0; font-size: 19px; line-height: 1.7;">กำลังโหลด...</div><button id="addBotBtn" type="button" class="lobby-copy-btn" style="background: rgba(105, 240, 174, 0.25); border-color: #69f0ae; display: none; margin-bottom: 6px;" onclick="addBotToRoom()">🤖 เพิ่มบอท (+1)</button><button id="giantStartBtn" class="giant-start-btn" onclick="requestStartGame()" style="display: none;">🚀 เริ่มเกมสิ! 🚀</button><p id="waiting-host-msg" style="display: none; color: #ffab00; font-size: 24px; font-weight: bold; margin-top: 30px;">⏳ รอหัวหน้าปาร์ตี้กดเริ่มเกม...</p></div>
 
     <div id="game-screen">
       <div id="center-turn-display" class="glass">รอเริ่มเกม...</div>
@@ -882,17 +920,18 @@
             <button type="button" class="sticker-choice" onclick="sendGameSticker('💢','แค้น!')"><span>💢</span>แค้น!</button>
           </div>
           <button id="rollBtn" class="btn btn-create glass" style="display: none; width: auto; padding: 15px 50px; font-size: 26px; border-radius: 30px; border: 4px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.2);" onclick="rollDice()" disabled>🎲 ทอยลูกเต๋า</button>
-          <button type="button" id="stickerBtn" title="ส่งสติ๊กเกอร์ (-10✨)" onclick="toggleStickerTray()"><span id="stickerBtnIcon">💬</span><span class="sticker-cost-tag" id="stickerBtnCost">-10</span></button>
+          <button type="button" id="stickerBtn" title="ส่งสติ๊กเกอร์ (เสียพลัง 10✨)" onclick="toggleStickerTray()"><span id="stickerBtnIcon">💬</span></button>
         </div>
-        <div id="sys-log" style="margin-top: 4px; color: #5d4037; font-size: 14px; background: rgba(255,255,255,0.9); padding: 5px 15px; border-radius: 10px; font-weight:bold; height: 60px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; text-align: left;"></div>
       </div>
     </div>
+    <div id="sticker-swarm-layer"></div>
 
     <div id="dice-modal" class="modal-bg"><div class="dice-box dice-stage-box"><div class="dice-bg-rays"></div><h2 style="margin-top:0; position:relative; z-index:2;">🎲 กำลังเสี่ยงทายแต้ม...</h2><div class="dice-arena-wrap"><div class="dice-land-ring" id="dice-land-ring"></div><div class="dice-cube-scene" id="diceDisplay1"></div><div class="dice-cube-scene" id="diceDisplay2" style="display:none;"></div></div><div id="dice-bonus-display" style="position:relative; z-index:2; color:#ffd54f; font-weight:bold; margin-top:12px; font-size:20px; min-height:28px;"></div></div></div>
     <div id="quiz-modal" class="modal-bg"><div class="dice-box glass" style="width: 450px;"><h2 style="color: #0288d1; margin-top:0;">📜 ตอบคำถามชิงพลัง</h2><div id="quiz-timer" style="font-size:14px; font-weight:bold; color:#e53935; background:#ffebee; display:inline-block; padding:4px 12px; border-radius:12px; margin-bottom:10px;">⏱️ เหลือเวลา 15 วินาที</div><p id="quiz-q" style="font-size: 19px; font-weight: bold; margin-bottom: 18px;">คำถามจะแสดงที่นี่?</p><div id="quiz-choices" style="display:flex; flex-direction:column; gap:10px;"></div></div></div>
     <div id="shop-modal" class="modal-bg"><div class="dice-box glass" style="width: 550px; max-height: 82vh; overflow-y: auto; overflow-x: hidden;"><h2 style="color: #8e24aa; margin-top:0;">⛩️ ร้านค้าเวทมนตร์</h2><p style="margin:6px 0 10px;">พลังของคุณ: <span id="shop-power-display" style="color:#0288d1; font-weight:bold; font-size:20px;">0</span> ✨</p><div id="shop-bag-container" class="shop-bag-box"></div><div id="shop-items-container"></div><button class="btn btn-join" style="background: #e0e0e0; color:#333; margin-top:15px; width:100%;" onclick="closeShop()">❌ ออกจากร้านค้า</button></div></div>
     
-    <div id="item-confirm-modal" class="modal-bg"><div class="dice-box glass"><h2 style="color:#4caf50; margin-top:0;">🪄 ข้อมูลไอเท็ม</h2><div style="font-size: 50px; margin: 10px 0;" id="item-confirm-icon">📦</div><h3 id="item-confirm-name" style="margin:0; color:#333; font-size: 22px;">ชื่อ</h3><div id="item-confirm-desc" style="color:#1a237e; font-size:14px; margin: 15px 0; padding: 10px; background: #e8eaf6; border-radius: 8px; font-weight: bold; line-height:1.5;">คำอธิบาย</div><div style="display:flex; gap:8px; margin-top:20px; flex-wrap:wrap;"><button id="btn-confirm-use" class="btn btn-create" style="background: #4caf50; color:white; flex:1;" onclick="confirmUseItem()">ใช้งาน</button><button id="btn-drop-item" class="btn" style="background: #ff7043; color:white; flex:1; display:none;" onclick="dropBagItem()">🗑️ ทิ้งไอเท็ม</button><button id="btn-cancel-use" class="btn btn-join" style="background: #e0e0e0; color:#333; flex:1;" onclick="cancelUseItem()">ยกเลิก</button></div></div></div>
+    <div id="item-confirm-modal" class="modal-bg"><div class="dice-box glass"><h2 style="color:#4caf50; margin-top:0;">🪄 ข้อมูลไอเท็ม</h2><div style="font-size: 50px; margin: 10px 0;" id="item-confirm-icon">📦</div><h3 id="item-confirm-name" style="margin:0; color:#333; font-size: 22px;">ชื่อ</h3><div id="item-confirm-desc" style="color:#1a237e; font-size:14px; margin: 15px 0; padding: 10px; background: #e8eaf6; border-radius: 8px; font-weight: bold; line-height:1.5;">คำอธิบาย</div><div style="display:flex; gap:8px; margin-top:20px; flex-wrap:wrap; align-items:center;"><button id="btn-confirm-use" class="btn btn-create" style="background: #4caf50; color:white; flex:1;" onclick="confirmUseItem()">ใช้งาน</button><button id="btn-drop-item" class="btn" title="ทิ้งไอเท็ม" style="background: #ff7043; color:white; flex:0 0 54px; padding:12px 0; font-size:20px; display:none;" onclick="dropBagItem()">🗑️</button><button id="btn-cancel-use" class="btn btn-join" style="background: #e0e0e0; color:#333; flex:1;" onclick="cancelUseItem()">ยกเลิก</button></div></div></div>
+    <div id="drop-confirm-modal" class="modal-bg"><div class="dice-box glass" style="width: 340px;"><h2 style="color:#ff7043; margin-top:0;">🗑️ ยืนยันการทิ้งไอเท็ม</h2><div id="drop-confirm-icon" style="font-size:48px; margin:8px 0;">📦</div><div id="drop-confirm-text" style="font-size:15px; font-weight:bold; color:#4e342e; margin-bottom:16px; line-height:1.5;">ต้องการทิ้งไอเท็มนี้หรือไม่?</div><div style="display:flex; gap:10px;"><button type="button" class="btn btn-create" style="background:#e53935; color:white; flex:1;" onclick="confirmDropBagItem()">✅ ยืนยันทิ้ง</button><button type="button" class="btn btn-join" style="background:#e0e0e0; color:#333; flex:1;" onclick="cancelDropBagItem()">ยกเลิก</button></div></div></div>
     
     <div id="skill-confirm-modal" class="modal-bg"><div class="dice-box glass"><h2 style="color:#d500f9; margin-top:0;">⚡ สกิลพิเศษ</h2><div style="font-size: 50px; margin: 10px 0;" id="skill-confirm-icon">✨</div><h3 id="skill-confirm-name" style="margin:0; color:#333; font-size: 22px;">ชื่อ</h3><div id="skill-confirm-desc" style="color:#1a237e; font-size:14px; margin: 15px 0; padding: 10px; background: #e8eaf6; border-radius: 8px; font-weight: bold; line-height:1.5;">คำอธิบาย</div><div style="display:flex; gap:10px; margin-top:20px;"><button id="btn-confirm-skill" class="btn btn-create" style="background: #d500f9; color:white; flex:1;" onclick="confirmUseSkill()">ใช้งาน</button><button id="btn-cancel-skill" class="btn btn-join" style="background: #e0e0e0; color:#333; flex:1;" onclick="cancelUseSkill()">ยกเลิก</button></div></div></div>
     
@@ -1264,16 +1303,19 @@
           if(ev.type === 'damage_all') return `ทุกคนเสียเลือด!`;
           if(ev.type === 'heal_all') return `ทุกคนได้รับการฟื้นฟูเลือด!`;
           if(ev.type === 'drop_item_1') return `ทุกคนทำไอเท็มตกหล่นหาย 1 ชิ้น!`;
-          if(ev.type === 'drop_item_all') return `ทุกคนทำไอเท็มหล่นหายเกลี้ยงกระเป๋า!`;
-          if(ev.type === 'halve_power_all') return `พลังเวทย์ของทุกคนถูกจับหารครึ่ง!`;
-          if(ev.type === 'move_all') return `ทุกคนถูกพัดให้ย้ายตำแหน่ง!`;
-          if(ev.type === 'storm_back') return `พายุพัดพาทุกคนถอยหลัง!`;
-          if(ev.type === 'rainbow_blessing') return `สายรุ้งประทานพร สุ่มรับบัฟ!`;
+          if(ev.type === 'drop_item_all') return `ทุกคนทำไอเท็มหล่น 1 ชิ้น และลดพลัง -150✨!`;
+          if(ev.type === 'halve_power_all') return `พลังเวทย์ของทุกคนถูกลดลง ${ev.val || 25}%!`;
+          if(ev.type === 'move_all') return `ทุกคนถูกพัดเดินหน้า ${ev.val || 2} ช่อง!`;
+          if(ev.type === 'storm_back') return `พายุพัดพาทุกคนถอยหลัง ${ev.val || 2} ช่อง!`;
+          if(ev.type === 'rainbow_blessing') return `สายรุ้งประทานพร เพิ่มพลัง +${ev.val || 400}✨!`;
           if(ev.type === 'divine_shield') return `โล่ศักดิ์สิทธิ์ปกป้องทุกคน!`;
           if(ev.type === 'dimension_rift') return `มิติผันผวน ทุกคนถูกวาร์ปสุ่ม!`;
-          if(ev.type === 'healing_spring') return `น้ำพุแห่งการรักษา ฮีลทุกคนเต็มหลอด!`;
-          if(ev.type === 'black_market') return `ตลาดมืดขโมยไอเท็มทุกคน 1 ชิ้น!`;
+          if(ev.type === 'healing_spring') return `น้ำพุแห่งการรักษา ฮีลทุกคน +${ev.val || 2}❤️!`;
+          if(ev.type === 'black_market') return `ตลาดมืดเก็บค่าคุ้มครอง (เสียไอเท็ม 1 ชิ้นหรือ -150✨)!`;
           if(ev.type === 'silent_curse') return `คำสาปแห่งความเงียบ ทุกคนติดสถานะใบ้!`;
+          if(ev.type === 'gift_item_all') return `เปิดท้องพระคลัง แจกไอเท็มสุ่มให้ทุกคนคนละ 1 ชิ้น!`;
+          if(ev.type === 'power_drain_all') return `เพลิงศรเผาผลาญ ลดพลังเวทย์ทุกคน -${ev.val || 250}✨!`;
+          if(ev.type === 'reduce_dice_all') return `วิชาสะกดทัพ ทุกคนเดินสั้นลง 2 ช่องในตาถัดไป!`;
           return "เกิดผลลัพธ์ลึกลับกับทุกคน!";
       }
 
@@ -1877,7 +1919,8 @@
           if (!gameData.logs) gameData.logs = [];
           gameData.logs.unshift(`<div class="log-entry">${msg}</div>`);
           if(gameData.logs.length > 3) gameData.logs.length = 3;
-          document.getElementById('sys-log').innerHTML = gameData.logs.join('');
+          const sysLogEl = document.getElementById('sys-log');
+          if (sysLogEl) sysLogEl.innerHTML = gameData.logs.join('');
       }
 
       let currentCamRot = 45; 
@@ -2037,6 +2080,18 @@
         cellEvents = res.board || {};
         itemsConfig = res.items || {};
         eventsConfig = res.events || {};
+        if (window.OFFLINE_GAME_CONFIG) {
+          if (window.OFFLINE_GAME_CONFIG.items) {
+            Object.keys(window.OFFLINE_GAME_CONFIG.items).forEach(k => {
+              if (!itemsConfig[k]) itemsConfig[k] = Object.assign({}, window.OFFLINE_GAME_CONFIG.items[k]);
+            });
+          }
+          if (window.OFFLINE_GAME_CONFIG.events) {
+            Object.keys(window.OFFLINE_GAME_CONFIG.events).forEach(k => {
+              eventsConfig[k] = Object.assign({}, window.OFFLINE_GAME_CONFIG.events[k]);
+            });
+          }
+        }
         loadedCharacters = res.characters || [];
         loadedCharacters.forEach(c => { if (c && CLIENT_CHAR_BALANCE[c.name]) Object.assign(c, CLIENT_CHAR_BALANCE[c.name]); });
         Object.keys(CLIENT_ITEM_BALANCE).forEach(k => { if (itemsConfig[k]) Object.assign(itemsConfig[k], CLIENT_ITEM_BALANCE[k]); });
@@ -2433,6 +2488,10 @@
         myRoomCode = ''; myPlayerId = -1; gameData = null; prevDataStr = '';
         isMyTurnProcessing = false; isAnnouncingTurn = false; isPollInFlight = false; pollStartedAt = 0; lastStateVersion = null; activeTurnId = -1;
         lastSeenRollId = 0; lastBroadcastId = 0; lastSeenCombatId = 0; lastSeenDeathId = 0; lastSeenStickerId = 0;
+        lastDeathPromise = null;
+        popupQueue.length = 0; isPopupShowing = false;
+        const swarmEl = document.getElementById('sticker-swarm-layer');
+        if (swarmEl) swarmEl.innerHTML = '';
         const pop = document.getElementById('sticker-popover');
         if (pop) pop.classList.remove('open');
         const specBan = document.getElementById('spectator-banner');
@@ -2506,37 +2565,61 @@
         copyTextWithFallback(inviteUrl, '🔗 คัดลอกลิงก์ชวนเพื่อนแล้ว!');
       }
       let toastHideTimer = null;
+      const popupQueue = [];
+      let isPopupShowing = false;
       function classifyToastPopup(msg) {
         const s = String(msg || '');
         if (/🏆|ชนะ|ปราบบอส/.test(s)) return { tone: 'reward', badge: '🏆' };
         if (/แพ้|💀|เสียพลัง|โดน|💔|❌|🚨|⚠️|หยุด|ใบ้/.test(s)) return { tone: 'danger', badge: '⚠️' };
         if (/ปะทะ|⚔️|👹|บอส/.test(s)) return { tone: 'combat', badge: '⚔️' };
         if (/ใช้สกิล|⚡|สกิล/.test(s)) return { tone: 'skill', badge: '⚡' };
+        if (/🌍|เหตุการณ์โลก/.test(s)) return { tone: 'skill', badge: '🌍' };
         if (/ไอเท็ม|🪄|🎁|⛩️|ซื้อ|ขาย|ทิ้ง/.test(s)) return { tone: 'item', badge: '🪄' };
         if (/ได้รับ|\+\d+|🎉|💰|✨/.test(s)) return { tone: 'reward', badge: '🎉' };
         return { tone: '', badge: '✨' };
       }
-      function showToast(msg, holdMs = 2900) {
-        const toast = document.getElementById("toast");
-        if (!toast) return;
-        const { tone, badge } = classifyToastPopup(msg);
-        toast.className = tone ? `tone-${tone}` : '';
-        const msgEl = toast.querySelector('.toast-msg');
-        const badgeEl = toast.querySelector('.toast-badge');
-        if (msgEl && badgeEl) {
-          badgeEl.innerText = badge;
-          msgEl.innerText = msg;
-        } else {
-          toast.innerText = msg;
-        }
-        void toast.offsetWidth;
-        toast.classList.add("show");
-        clearTimeout(toastHideTimer);
-        toastHideTimer = setTimeout(() => { toast.classList.remove("show"); }, holdMs);
+      function renderPopupNow(msg, holdMs = 2400) {
+        return new Promise(resolve => {
+          const toast = document.getElementById("toast");
+          if (!toast) return resolve();
+          const { tone, badge } = classifyToastPopup(msg);
+          toast.className = tone ? `tone-${tone}` : '';
+          const msgEl = toast.querySelector('.toast-msg');
+          const badgeEl = toast.querySelector('.toast-badge');
+          if (msgEl && badgeEl) {
+            badgeEl.innerText = badge;
+            msgEl.innerText = msg;
+          } else {
+            toast.innerText = msg;
+          }
+          void toast.offsetWidth;
+          toast.classList.add("show");
+          clearTimeout(toastHideTimer);
+          toastHideTimer = setTimeout(() => {
+            toast.classList.remove("show");
+            setTimeout(resolve, 180);
+          }, holdMs);
+        });
       }
-      function showStepPopup(msg, holdMs = 1500) {
-        showToast(msg, holdMs);
-        return new Promise(res => setTimeout(res, holdMs + 150));
+      function drainPopupQueue() {
+        if (isPopupShowing || popupQueue.length === 0) return;
+        isPopupShowing = true;
+        const item = popupQueue.shift();
+        renderPopupNow(item.msg, item.holdMs).then(() => {
+          isPopupShowing = false;
+          if (item.onDone) item.onDone();
+          drainPopupQueue();
+        });
+      }
+      function showToast(msg, holdMs = 2200) {
+        popupQueue.push({ msg: String(msg || ''), holdMs: Math.min(2600, Math.max(900, holdMs)) });
+        drainPopupQueue();
+      }
+      function showStepPopup(msg, holdMs = 1550) {
+        return new Promise(res => {
+          popupQueue.push({ msg: String(msg || ''), holdMs, onDone: res });
+          drainPopupQueue();
+        });
       }
 
       let lastSeenStickerId = 0;
@@ -2544,9 +2627,32 @@
         const pop = document.getElementById('sticker-popover');
         if (pop) pop.classList.toggle('open');
       };
+      function spawnStickerSwarm(emoji) {
+        const layer = document.getElementById('sticker-swarm-layer');
+        if (!layer) return;
+        const count = 14;
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('div');
+          el.className = 'sticker-swarm-item';
+          el.innerText = emoji || '✨';
+          const size = Math.round(28 + Math.random() * 50);
+          const leftPct = 5 + Math.random() * 82;
+          const topPct = 10 + Math.random() * 72;
+          const rot = Math.round(-28 + Math.random() * 56);
+          const delayMs = Math.round(i * 45 + Math.random() * 90);
+          el.style.fontSize = size + 'px';
+          el.style.left = leftPct + '%';
+          el.style.top = topPct + '%';
+          el.style.setProperty('--srot', rot + 'deg');
+          el.style.animationDelay = delayMs + 'ms';
+          layer.appendChild(el);
+          setTimeout(() => { if (el.parentNode) el.remove(); }, 2550 + delayMs);
+        }
+      }
       function showStickerBubble(ev) {
         if (!ev) return;
         if (ev.id) lastSeenStickerId = ev.id;
+        spawnStickerSwarm(ev.emoji || '✨');
         const card = document.querySelector(`.corner-card[data-pid="${ev.pId}"]`);
         if (card) {
           const old = card.querySelector('.sticker-bubble');
@@ -2557,7 +2663,7 @@
           card.appendChild(bub);
           setTimeout(() => bub.remove(), 2450);
         }
-        showToast(`${ev.emoji || '💬'} ${ev.name}: ${ev.label || 'ส่งสติ๊กเกอร์!'}`, 2300);
+        showToast(`${ev.emoji || '💬'} ${ev.name}: ${ev.label || 'ส่งสติ๊กเกอร์!'}`, 1700);
         playSound('coin');
       }
       window.sendGameSticker = function(emoji, label) {
@@ -2938,7 +3044,8 @@
             if (addBotBtn) addBotBtn.style.display = (myPlayerId === 0 && gameData.players.length < 4) ? 'inline-block' : 'none';
           }
           if (!gameData.logs) gameData.logs = [];
-          document.getElementById('sys-log').innerHTML = gameData.logs.length > 0 ? gameData.logs.join('') : '-';
+          const soloLogEl = document.getElementById('sys-log');
+          if (soloLogEl) soloLogEl.innerHTML = gameData.logs.length > 0 ? gameData.logs.join('') : '-';
           let me = gameData.players[myPlayerId];
           if (me && !me.buffsInitialized && gameData.status === 'Playing') {
             me.buffsInitialized = true;
@@ -2990,10 +3097,22 @@
               const addBotBtn = document.getElementById('addBotBtn');
               if (addBotBtn) addBotBtn.style.display = (myPlayerId === 0 && gameData.players.length < 4) ? 'inline-block' : 'none';
             }
-            if(gameData.status === 'Finished') { showVictoryScreen(gameData.winner); return; }
-
             if(!gameData.logs) gameData.logs = [];
-            document.getElementById('sys-log').innerHTML = gameData.logs.length > 0 ? gameData.logs.join('') : '-';
+            const remoteLogEl = document.getElementById('sys-log');
+            if (remoteLogEl) remoteLogEl.innerHTML = gameData.logs.length > 0 ? gameData.logs.join('') : '-';
+
+            if(gameData.status === 'Finished') {
+              if (gameData.lastDeath && gameData.lastDeath.id !== lastSeenDeathId) {
+                isMyTurnProcessing = true;
+                document.getElementById('rollBtn').disabled = true;
+                document.getElementById('rollBtn').style.display = 'none';
+                await showDeathPopup(gameData.lastDeath);
+                await delay(350);
+                isMyTurnProcessing = false;
+              }
+              showVictoryScreen(gameData.winner);
+              return;
+            }
 
             let hasNewSticker = (gameData.lastStickerEvent && gameData.lastStickerEvent.id !== lastSeenStickerId);
             if (hasNewSticker) {
@@ -3291,9 +3410,7 @@
         if (stickRow) stickRow.style.display = (gameData && gameData.status === 'Playing') ? 'flex' : 'none';
         if (specBanner) specBanner.style.display = (gameData && gameData.status === 'Playing' && meUi && meUi.lives <= 0) ? 'block' : 'none';
         const stickIconEl = document.getElementById('stickerBtnIcon');
-        const stickCostEl = document.getElementById('stickerBtnCost');
         if (stickIconEl && meUi) stickIconEl.innerText = meUi.lives <= 0 ? '👁️' : '💬';
-        if (stickCostEl && meUi) stickCostEl.style.display = (meUi.lives <= 0 && (meUi.power || 0) < 10) ? 'none' : 'block';
         if (gameData.status === 'Playing' && turnCountdownTimer) renderTurnCountdownVisual();
 
         const bloodBonus = gameData.bloodMoonBonus || 0;
@@ -3436,7 +3553,7 @@
               isMyTurnProcessing = false;
               updateUI();
               showToast("ใช้สกิลสำเร็จ!");
-              if (!checkWinCondition()) dispatchCurrentTurn();
+              if (!(await waitDeathThenCheckWin())) dispatchCurrentTurn();
               return;
           }
 
@@ -3529,8 +3646,36 @@
       function dropBagItem() {
         document.getElementById('item-confirm-modal').style.display = 'none';
         const info = pendingDropItem;
-        pendingDropItem = null;
         pendingUseItem = null;
+        if (!info || isMyTurnProcessing || !gameData || gameData.turn !== myPlayerId) {
+          pendingDropItem = null;
+          return;
+        }
+        const me = gameData.players[myPlayerId];
+        if (!me || !me.items || me.lives <= 0) {
+          pendingDropItem = null;
+          return;
+        }
+        const itm = itemsConfig[info.id];
+        const dropIconEl = document.getElementById('drop-confirm-icon');
+        const dropTextEl = document.getElementById('drop-confirm-text');
+        if (dropIconEl) dropIconEl.innerText = itm ? itm.icon : '🗑️';
+        if (dropTextEl) dropTextEl.innerText = `ยืนยันการทิ้งไอเท็ม "${itm ? itm.name : 'ไอเท็ม'}" ออกจากกระเป๋าใช่หรือไม่?`;
+        const dcModal = document.getElementById('drop-confirm-modal');
+        if (dcModal) dcModal.style.display = 'flex';
+      }
+
+      window.cancelDropBagItem = function() {
+        const dcModal = document.getElementById('drop-confirm-modal');
+        if (dcModal) dcModal.style.display = 'none';
+        pendingDropItem = null;
+      };
+
+      window.confirmDropBagItem = function() {
+        const dcModal = document.getElementById('drop-confirm-modal');
+        if (dcModal) dcModal.style.display = 'none';
+        const info = pendingDropItem;
+        pendingDropItem = null;
         if (!info || isMyTurnProcessing || !gameData || gameData.turn !== myPlayerId) return;
         const me = gameData.players[myPlayerId];
         if (!me || !me.items || me.lives <= 0) return;
@@ -3552,7 +3697,7 @@
             if (res && res.v) lastStateVersion = res.v;
           }).updateGameState(myRoomCode, JSON.stringify(gameData));
         }
-      }
+      };
 
       function openTargetSelector(me, itemType = '') { 
           return new Promise(res => { 
@@ -3687,7 +3832,9 @@
         
         let targetName = ""; if(targetInfo && targetInfo.type === 'player') targetName = ` ใส่ ${gameData.players.find(x=>x.id===targetInfo.id).name}`; if(targetInfo && targetInfo.type==='boss') targetName = " ใส่บอส!";
         let bcast = { id: Date.now(), pId: myPlayerId, title: `🪄 ${me.name} ใช้ไอเท็ม${targetName}`, desc: `${item.name}`, img: item.icon, fxType: item.type };
-        gameData.broadcast = bcast; lastBroadcastId = bcast.id; await playBroadcastCutscene(bcast);
+        gameData.broadcast = bcast; lastBroadcastId = bcast.id;
+        await playBroadcastCutscene(bcast);
+        await showStepPopup(`🪄 ${me.name} ใช้ไอเท็ม ${item.name}${targetName}!`, 1350);
 
         try {
             if (item.type === 'loaded_dice') { forcedDiceRoll = chosenDice; showToast(`ล็อกแต้ม: ${chosenDice}`); }
@@ -3739,7 +3886,7 @@
                         me.power += 100; showFloatingAnim('+100✨', '#00e676', me.pos); me.bossKills = (me.bossKills || 0) + 1; 
                         if (!gameData.bossLevels) gameData.bossLevels = {}; gameData.bossLevels[me.pos] = (gameData.bossLevels[me.pos] || 1) * 2; if (!gameData.bossNerfs) gameData.bossNerfs = {}; gameData.bossNerfs[me.pos] = 0; 
                         if (me.skillType === 'combat_bonus') { let val = me.skillVal || 0; me.power += val; showFloatingAnim(`+${val}✨`, '#00e676', me.pos); }
-                        grantRandomItemToPlayer(me, '🎉 ได้รับไอเท็มจากบอส!');
+                        grantRandomItemToPlayer(me);
                     }
                 }
             } 
@@ -3788,7 +3935,7 @@
             console.error("Item Error:", error); showToast("⚠️ ขัดข้องระหว่างใช้ไอเท็ม แต่เกมยังเล่นต่อได้");
         } finally {
             resetCameraFocus();
-            if(!checkWinCondition()) {
+            if(!(await waitDeathThenCheckWin())) {
                 prevDataStr = JSON.stringify(gameData);
                 clearTimeout(watchdogTimer);
                 saveStateAndContinue(false);
@@ -3849,7 +3996,7 @@
           let rollCount = 0;
           const maxTicks = quickMode ? 12 : 16;
           const stepMs = quickMode ? 85 : 105;
-          const holdMs = quickMode ? 1600 : 1900;
+          const holdMs = quickMode ? 1350 : 1550;
           const finalTotal = Math.max(1, baseRoll1 + baseRoll2 + bonus - penalty);
 
           let intv = setInterval(() => {
@@ -3870,26 +4017,23 @@
                 const [rx2, ry2] = faceRotations[baseRoll2] || [0, 0];
                 cube2.style.transform = `rotateX(${rx2 + 360}deg) rotateY(${ry2 - 360}deg)`;
               }
-              if (landRing) { landRing.classList.remove('pop'); void landRing.offsetWidth; landRing.classList.add('pop'); }
-              playSound('coin');
-              if (headerEl) headerEl.innerText = '✨ ผลการทอยลูกเต๋า ✨';
-              const extraParts = [];
-              if (penalty > 0) extraParts.push(`<span style="color:#ff8a80;">🕸️ ลดระยะ -${penalty}</span>`);
-              else if (bonus > 0) extraParts.push(`<span style="color:#80d8ff;">⚡ โบนัส +${bonus}</span>`);
-              if (targetPlayer) {
-                if (baseRoll1 === 6) {
+              bonusDisplay.innerHTML = '';
+              setTimeout(() => {
+                if (landRing) { landRing.classList.remove('pop'); void landRing.offsetWidth; landRing.classList.add('pop'); }
+                playSound('coin');
+                if (headerEl) headerEl.innerText = '✨ ผลการทอยลูกเต๋า ✨';
+                const extraParts = [];
+                if (penalty > 0) extraParts.push(`<span style="color:#ff8a80;">🕸️ ลดระยะ -${penalty}</span>`);
+                else if (bonus > 0) extraParts.push(`<span style="color:#80d8ff;">⚡ โบนัส +${bonus}</span>`);
+                if (targetPlayer && baseRoll1 === 6) {
                   targetPlayer.power += 100;
                   extraParts.push('<span style="color:#69f0ae;">🎲 คริติคอล +100✨</span>');
                   showFloatingAnim('+100✨', '#00e676', targetPlayer.pos);
-                } else if (baseRoll1 === 1 && baseRoll2 === 0) {
-                  targetPlayer.power = Math.max(0, targetPlayer.power - 50);
-                  extraParts.push('<span style="color:#ff8a80;">💫 ดวงตก -50✨</span>');
-                  showFloatingAnim('-50✨', '#e53935', targetPlayer.pos);
                 }
-              }
-              const subHtml = extraParts.length > 0 ? `<div style="font-size:14px; margin-top:6px;">${extraParts.join(' • ')}</div>` : '';
-              bonusDisplay.innerHTML = `<div class="dice-score-pop">🎯 ได้ ${finalTotal} แต้ม!</div>${subHtml}`;
-              setTimeout(() => { modal.style.display = 'none'; resolve(); }, holdMs);
+                const subHtml = extraParts.length > 0 ? `<div style="font-size:14px; margin-top:6px;">${extraParts.join(' • ')}</div>` : '';
+                bonusDisplay.innerHTML = `<div class="dice-score-pop">🎯 ได้ ${finalTotal} แต้ม!</div>${subHtml}`;
+                setTimeout(() => { modal.style.display = 'none'; resolve(); }, holdMs);
+              }, 820);
             }
           }, stepMs);
         });
@@ -4105,7 +4249,9 @@
           try {
               let keys = Object.keys(eventsConfig); if(keys.length === 0) return; let ev = eventsConfig[getRandomEventKey()];
               document.getElementById('flash-overlay').style.background = '#ce93d8'; document.getElementById('flash-overlay').classList.add('flash-anim'); setTimeout(() => { document.getElementById('flash-overlay').classList.remove('flash-anim'); document.getElementById('flash-overlay').style.background = '#fff59d'; }, 600);
-              let bcast = { id: Date.now(), pId: myPlayerId, title: `🌍 เหตุการณ์โลก!`, desc: `${ev.name}: ${getEventDesc(ev)}`, img: '🌀' }; gameData.broadcast = bcast; lastBroadcastId = bcast.id; await playBroadcastCutscene(bcast);
+              let bcast = { id: Date.now(), pId: myPlayerId, title: `🌍 เหตุการณ์โลก: ${ev.name}`, desc: `${getEventDesc(ev)}`, img: '🌀' }; gameData.broadcast = bcast; lastBroadcastId = bcast.id;
+              await playBroadcastCutscene(bcast);
+              await showStepPopup(`🌍 ${ev.name}: ${getEventDesc(ev)}`, 1850);
               gameData.players.forEach(p => {
                   if(p.lives <= 0 || p.skillType === 'world_event_immune') return; 
                   
@@ -4117,16 +4263,32 @@
                   else if (ev.type === 'damage_all') { applyClientDamage(p, ev.val || 1); } 
                   else if (ev.type === 'heal_all') { p.lives = Math.min(p.maxLives, p.lives + (ev.val||1)); showFloatingAnim('❤️', '#ff1744', p.pos); }
                   else if (ev.type === 'drop_item_1') { if(p.items.length > 0) { p.items.splice(Math.floor(Math.random() * p.items.length), 1); } }
-                  else if (ev.type === 'drop_item_all') { p.items = []; }
-                  else if (ev.type === 'halve_power_all') { p.power = Math.floor(p.power / 2); showFloatingAnim('/2✨', '#e53935', p.pos); }
+                  else if (ev.type === 'drop_item_all') {
+                    if (p.items.length > 0) p.items.splice(Math.floor(Math.random() * p.items.length), 1);
+                    const loss = Math.min(p.power, 150);
+                    p.power = Math.max(0, p.power - loss);
+                    showFloatingAnim('-150✨', '#e53935', p.pos);
+                  }
+                  else if (ev.type === 'halve_power_all') {
+                    const pct = ev.val > 0 ? Math.min(50, ev.val) : 25;
+                    const cut = Math.floor(p.power * (pct / 100));
+                    p.power = Math.max(0, p.power - cut);
+                    showFloatingAnim(`-${cut}✨`, '#e53935', p.pos);
+                  }
                   else if (ev.type === 'move_all') { p.pos += (ev.val || 0); if(p.pos > totalCells) { p.pos = p.pos % totalCells; if(p.pos===0) p.pos=1; } if(p.pos < 1) p.pos = 1; animateStep(p.id, p.pos); }
                   else if (ev.type === 'storm_back') { p.pos -= (ev.val || 2); if(p.pos < 1) p.pos = 1; animateStep(p.id, p.pos); }
-                  else if (ev.type === 'rainbow_blessing') { p.power += (ev.val || 500); showFloatingAnim(`+${ev.val || 500}✨`, '#00e676', p.pos); }
+                  else if (ev.type === 'rainbow_blessing') { p.power += (ev.val || 400); showFloatingAnim(`+${ev.val || 400}✨`, '#00e676', p.pos); }
                   else if (ev.type === 'divine_shield') { p.shield = true; showFloatingAnim('🛡️', '#4fc3f7', p.pos); }
                   else if (ev.type === 'dimension_rift') { p.pos = Math.floor(Math.random() * totalCells) + 1; animateStep(p.id, p.pos); }
-                  else if (ev.type === 'healing_spring') { p.lives = p.maxLives; showFloatingAnim('❤️MAX', '#ff1744', p.pos); }
-                  else if (ev.type === 'black_market') { if(p.items.length > 0) p.items.splice(Math.floor(Math.random() * p.items.length), 1); showFloatingAnim('🎒-', '#e53935', p.pos); }
+                  else if (ev.type === 'healing_spring') { const hv = ev.val || 2; p.lives = Math.min(p.maxLives, p.lives + hv); showFloatingAnim(`+${hv}❤️`, '#ff1744', p.pos); }
+                  else if (ev.type === 'black_market') {
+                    if (p.items.length > 1) { p.items.splice(Math.floor(Math.random() * p.items.length), 1); showFloatingAnim('🎒-', '#e53935', p.pos); }
+                    else { const fine = Math.min(p.power, ev.val || 150); p.power -= fine; showFloatingAnim(`-${fine}✨`, '#e53935', p.pos); }
+                  }
                   else if (ev.type === 'silent_curse') { p.silenced = (p.silenced || 0) + 1; showFloatingAnim('🤐', '#9e9e9e', p.pos); }
+                  else if (ev.type === 'gift_item_all') { if (grantRandomItemToPlayer(p)) showFloatingAnim('🎁', '#ffd54f', p.pos); }
+                  else if (ev.type === 'power_drain_all') { const dVal = ev.val || 250; p.power = Math.max(0, p.power - dVal); showFloatingAnim(`-${dVal}✨`, '#e53935', p.pos); }
+                  else if (ev.type === 'reduce_dice_all') { p.status = p.status || []; if (!p.status.includes('reduce_dice')) p.status.push('reduce_dice'); showFloatingAnim('🎲-2', '#ff7043', p.pos); }
                   spawnBoardEffect(p.pos, '#ab47bc');
               });
               updateUI(); await delay(500);
@@ -4355,9 +4517,7 @@
                           modal.style.display = 'none'; triggerShake(); playSound('hit'); showToast("⚡ ปลิดชีพบอสสำเร็จ!"); await delay(550); 
                           me.power += 100; showFloatingAnim('+100✨', '#00e676', me.pos);
                           if(!bossConfig.isSpecial) { me.bossKills = (me.bossKills || 0) + 1; if (!gameData.bossLevels) gameData.bossLevels = {}; gameData.bossLevels[me.pos] = (gameData.bossLevels[me.pos] || 1) * 2; if (!gameData.bossNerfs) gameData.bossNerfs = {}; gameData.bossNerfs[me.pos] = 0; }
-                          if (!grantRandomItemToPlayer(me, '🎉 ได้รับไอเท็มจากบอส!')) {
-                            setTimeout(() => showToast('กระเป๋าเต็ม! อดได้ไอเท็มจากบอส'), 600);
-                          }
+                          grantRandomItemToPlayer(me);
                           return resolve(); 
                       }
                       await applyCombatItemEffect(me, null, itm, bossPowerRef);
@@ -4400,9 +4560,7 @@
                         me.power += 100; showFloatingAnim('+100✨', '#00e676', me.pos);
                         if(bossConfig.isSpecial) { me.power += 200; showFloatingAnim('+200✨', '#00e676', me.pos); } 
                         else { me.bossKills = (me.bossKills || 0) + 1; if (!gameData.bossLevels) gameData.bossLevels = {}; gameData.bossLevels[me.pos] = (gameData.bossLevels[me.pos] || 1) * 2; if (!gameData.bossNerfs) gameData.bossNerfs = {}; gameData.bossNerfs[me.pos] = 0; }
-                        if (!grantRandomItemToPlayer(me, '🎉 ได้รับไอเท็มจากบอส!')) {
-                          setTimeout(() => showToast('กระเป๋าเต็ม! อดได้ไอเท็มจากบอส'), 600);
-                        }
+                        grantRandomItemToPlayer(me);
                     } else { 
                         if (applyClientDamage(me, 1)) {
                             playSound('hurt'); 
@@ -4440,7 +4598,17 @@
           p.lives = 0; p.pos = 1; p.power = p.basePower !== undefined ? p.basePower : 200; p.items = []; p.shield = false; p.immune = false; p.reflect = false; p.tempBuff = 0; p.deaths = (p.deaths || 0) + 1; addGameLog(`💀 <b>${p.name}</b> ตาย! (และออกจากเกมถ้า AFK โดนเตะ)`);
           const deathObj = { id: Date.now() + Math.floor(Math.random() * 100), pId: p.id, name: p.isBot ? formatBotDisplayName(p.name) : p.name, icon: p.icon, skinFilter: p.skinFilter || '', reason: 'พลังชีวิตหมดลงแล้ว!' };
           if (gameData) gameData.lastDeath = deathObj;
-          showDeathPopup(deathObj); 
+          lastDeathPromise = showDeathPopup(deathObj); 
+      }
+      let lastDeathPromise = null;
+      async function waitDeathThenCheckWin() {
+          if (lastDeathPromise) {
+              const dp = lastDeathPromise;
+              lastDeathPromise = null;
+              await dp;
+              await delay(300);
+          }
+          return checkWinCondition();
       }
 
       async function triggerCellEffect(me) {
@@ -5124,7 +5292,7 @@
           console.error('Bot Turn Error:', err);
         } finally {
           resetCameraFocus();
-          if (!checkWinCondition()) {
+          if (!(await waitDeathThenCheckWin())) {
             advanceTurnAndRound();
             updateUI();
             clearTimeout(watchdogTimer);
@@ -5137,7 +5305,7 @@
         }
       }
 
-      function finishTurn() {
+      async function finishTurn() {
         let me = gameData.players[myPlayerId];
         me.status = me.status || [];
         
@@ -5158,7 +5326,7 @@
         
         if (me.currentCooldown && me.currentCooldown > 0) { me.currentCooldown--; }
         
-        if(checkWinCondition()) { isMyTurnProcessing = false; clearTimeout(watchdogTimer); return; }
+        if(await waitDeathThenCheckWin()) { isMyTurnProcessing = false; clearTimeout(watchdogTimer); return; }
         
         advanceTurnAndRound();
         updateUI(); clearTimeout(pollingTimer); clearTimeout(watchdogTimer); clearTimeout(afkTimerId);

@@ -712,6 +712,76 @@ window.OFFLINE_GAME_CONFIG = {
       "val": 0,
       "icon": "🪄",
       "price": 2000
+    },
+    "it34": {
+      "name": "แว่นแก้ววิเศษ",
+      "type": "power_up",
+      "val": 350,
+      "icon": "🦚",
+      "price": 200
+    },
+    "it35": {
+      "name": "สังข์ทองมนต์ขลัง",
+      "type": "heal",
+      "val": 1,
+      "icon": "🐚",
+      "price": 750
+    },
+    "it36": {
+      "name": "เกราะสังข์เพชร",
+      "type": "shield_all",
+      "val": 1,
+      "icon": "🛡️",
+      "price": 650
+    },
+    "it37": {
+      "name": "ขลุ่ยพระอภัย",
+      "type": "silence",
+      "val": 0,
+      "icon": "🪈",
+      "price": 180
+    },
+    "it38": {
+      "name": "อาชาสีหมอก",
+      "type": "move",
+      "val": 4,
+      "icon": "🐎",
+      "price": 220
+    },
+    "it39": {
+      "name": "กริชอาคม",
+      "type": "vampire",
+      "val": 0,
+      "icon": "🗡️",
+      "price": 700
+    },
+    "it40": {
+      "name": "ตรีศูลพระศิวะ",
+      "type": "x3_power",
+      "val": 0,
+      "icon": "🔱",
+      "price": 1600
+    },
+    "it41": {
+      "name": "พวงมาลัยเสี่ยงทาย",
+      "type": "random_buff",
+      "val": 0,
+      "icon": "🌸",
+      "price": 240
+    },
+    "it42": {
+      "name": "แก้วมณีโชติ",
+      "type": "half_op_power",
+      "val": 0,
+      "icon": "💎",
+      "price": 950
+    },
+    "it43": {
+      "name": "ระฆังปลุกชีพ",
+      "type": "revive",
+      "val": 0,
+      "icon": "🔔",
+      "price": 950
     }
   },
   "characters": [
@@ -1089,17 +1159,17 @@ window.OFFLINE_GAME_CONFIG = {
     "ev2": {
       "name": "เทพประทานพร",
       "type": "power_all",
-      "val": 300
+      "val": 350
     },
     "ev3": {
       "name": "เทวาพิโรธ",
       "type": "halve_power_all",
-      "val": 0
+      "val": 25
     },
     "ev4": {
       "name": "โลกาวินาศ",
       "type": "drop_item_all",
-      "val": 0
+      "val": 1
     },
     "ev5": {
       "name": "ฝนโบกขรพรรษ",
@@ -1124,12 +1194,12 @@ window.OFFLINE_GAME_CONFIG = {
     "ev9": {
       "name": "พายุพัด",
       "type": "storm_back",
-      "val": 0
+      "val": 2
     },
     "ev10": {
       "name": "สายรุ้งพาดผ่าน",
       "type": "rainbow_blessing",
-      "val": 0
+      "val": 400
     },
     "ev11": {
       "name": "เทวาพิทักษ์",
@@ -1144,16 +1214,66 @@ window.OFFLINE_GAME_CONFIG = {
     "ev13": {
       "name": "บ่อฟื้นฟู",
       "type": "healing_spring",
-      "val": 0
+      "val": 2
     },
     "ev14": {
       "name": "ตลาดมืดเปิด",
       "type": "black_market",
-      "val": 0
+      "val": 150
     },
     "ev15": {
       "name": "คำสาปเงียบ",
       "type": "silent_curse",
+      "val": 0
+    },
+    "ev16": {
+      "name": "จันทร์เพ็ญเมืองอโยธยา",
+      "type": "power_all",
+      "val": 450
+    },
+    "ev17": {
+      "name": "คลื่นยักษ์ผีเสื้อสมุทร",
+      "type": "storm_back",
+      "val": 3
+    },
+    "ev18": {
+      "name": "พระฤๅษีประทานพร",
+      "type": "heal_all",
+      "val": 1
+    },
+    "ev19": {
+      "name": "ม่านเกราะกรุงลงกา",
+      "type": "divine_shield",
+      "val": 0
+    },
+    "ev20": {
+      "name": "ท้องพระคลังสุวรรณภูมิ",
+      "type": "gift_item_all",
+      "val": 0
+    },
+    "ev21": {
+      "name": "พายุพระพายพัดส่ง",
+      "type": "move_all",
+      "val": 3
+    },
+    "ev22": {
+      "name": "อัคคีศรพรหมาสตร์",
+      "type": "power_drain_all",
+      "val": 250
+    },
+    "ev23": {
+      "name": "มนต์จินดามณี",
+      "type": "rainbow_blessing",
+      "val": 350
+    },
+    "ev24": {
+      "name": "วิชาสะกดทัพไมยราพ",
+      "type": "reduce_dice_all",
+      "val": 0
+    },
+    "ev25": {
+      "name": "วังน้ำวนเกาะแก้วพิสดาร",
+      "type": "dimension_rift",
       "val": 0
     }
   },

@@ -988,15 +988,72 @@ function syncAllUpdatesToSheet() {
   }
 
   const sheetI = ss.getSheetByName('Items');
+  const newItems = [
+    ['it34', 'แว่นแก้ววิเศษ', 'power_up', 350, '🦚', 200],
+    ['it35', 'สังข์ทองมนต์ขลัง', 'heal', 1, '🐚', 750],
+    ['it36', 'เกราะสังข์เพชร', 'shield_all', 1, '🛡️', 650],
+    ['it37', 'ขลุ่ยพระอภัย', 'silence', 0, '🪈', 180],
+    ['it38', 'อาชาสีหมอก', 'move', 4, '🐎', 220],
+    ['it39', 'กริชอาคม', 'vampire', 0, '🗡️', 700],
+    ['it40', 'ตรีศูลพระศิวะ', 'x3_power', 0, '🔱', 1600],
+    ['it41', 'พวงมาลัยเสี่ยงทาย', 'random_buff', 0, '🌸', 240],
+    ['it42', 'แก้วมณีโชติ', 'half_op_power', 0, '💎', 950],
+    ['it43', 'ระฆังปลุกชีพ', 'revive', 0, '🔔', 950]
+  ];
   if (sheetI) {
     const dataI = sheetI.getDataRange().getValues();
+    const existingItemIds = {};
     for (let i = 1; i < dataI.length; i++) {
       const id = dataI[i][0] ? dataI[i][0].toString().trim() : '';
+      if (id) existingItemIds[id] = true;
       const patch = itemBalance[id];
       if (!patch) continue;
       if (patch.val !== undefined) sheetI.getRange(i + 1, 4).setValue(patch.val);
       if (patch.price !== undefined) sheetI.getRange(i + 1, 6).setValue(patch.price);
     }
+    newItems.forEach(row => {
+      if (!existingItemIds[row[0]]) sheetI.appendRow(row);
+    });
+  }
+
+  const sheetE = ss.getSheetByName('Events');
+  const eventUpdates = {
+    ev2: { name: 'เทพประทานพร', type: 'power_all', val: 350 },
+    ev3: { name: 'เทวาพิโรธ', type: 'halve_power_all', val: 25 },
+    ev4: { name: 'โลกาวินาศ', type: 'drop_item_all', val: 1 },
+    ev9: { name: 'พายุพัด', type: 'storm_back', val: 2 },
+    ev10: { name: 'สายรุ้งพาดผ่าน', type: 'rainbow_blessing', val: 400 },
+    ev13: { name: 'บ่อฟื้นฟู', type: 'healing_spring', val: 2 },
+    ev14: { name: 'ตลาดมืดเปิด', type: 'black_market', val: 150 }
+  };
+  const newEvents = [
+    ['ev16', 'จันทร์เพ็ญเมืองอโยธยา', 'power_all', 450],
+    ['ev17', 'คลื่นยักษ์ผีเสื้อสมุทร', 'storm_back', 3],
+    ['ev18', 'พระฤๅษีประทานพร', 'heal_all', 1],
+    ['ev19', 'ม่านเกราะกรุงลงกา', 'divine_shield', 0],
+    ['ev20', 'ท้องพระคลังสุวรรณภูมิ', 'gift_item_all', 0],
+    ['ev21', 'พายุพระพายพัดส่ง', 'move_all', 3],
+    ['ev22', 'อัคคีศรพรหมาสตร์', 'power_drain_all', 250],
+    ['ev23', 'มนต์จินดามณี', 'rainbow_blessing', 350],
+    ['ev24', 'วิชาสะกดทัพไมยราพ', 'reduce_dice_all', 0],
+    ['ev25', 'วังน้ำวนเกาะแก้วพิสดาร', 'dimension_rift', 0]
+  ];
+  if (sheetE) {
+    const dataE = sheetE.getDataRange().getValues();
+    const existingEvIds = {};
+    for (let i = 1; i < dataE.length; i++) {
+      const id = dataE[i][0] ? dataE[i][0].toString().trim() : '';
+      if (id) existingEvIds[id] = true;
+      const patch = eventUpdates[id];
+      if (patch) {
+        sheetE.getRange(i + 1, 2).setValue(patch.name);
+        sheetE.getRange(i + 1, 3).setValue(patch.type);
+        sheetE.getRange(i + 1, 4).setValue(patch.val);
+      }
+    }
+    newEvents.forEach(row => {
+      if (!existingEvIds[row[0]]) sheetE.appendRow(row);
+    });
   }
 
   // สร้าง/อัปเดตแท็บ SkillLibrary รวบรวมสกิลทั้งหมด (รวมสกิลใหม่) สำหรับสร้างตัวละครเพิ่มในอนาคต
