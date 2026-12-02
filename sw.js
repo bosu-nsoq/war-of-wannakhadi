@@ -1,4 +1,4 @@
-const CACHE_NAME = 'war-of-wannakhadi-v31';
+const CACHE_NAME = 'war-of-wannakhadi-v32';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -28,7 +28,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = event.request.url;
-  if (url.includes('script.google.com') || url.includes('script.googleusercontent.com')) return;
+  if (url.includes('script.google.com') || url.includes('script.googleusercontent.com') || url.includes('firebasedatabase.app') || url.includes('firebaseio.com')) return;
 
   if (event.request.mode === 'navigate' || event.request.destination === 'document') {
     event.respondWith(
