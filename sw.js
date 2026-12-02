@@ -1,4 +1,4 @@
-const CACHE_NAME = 'war-of-wannakhadi-v29';
+const CACHE_NAME = 'war-of-wannakhadi-v30';
 const STATIC_ASSETS = [
   './',
   './index.html',

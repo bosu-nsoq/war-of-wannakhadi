@@ -925,6 +925,91 @@ function applyDamage(target, damage, caster) {
   }
 }
 
+function describeServerPassiveSkill(code, val) {
+  const v = Number(val) || 0;
+  const map = {
+    item_immunity: 'กันไอเท็มและสกิลก่อกวนจากผู้เล่นอื่นทุกชนิด',
+    world_event_immune: 'ไม่โดนผลกระทบแง่ลบจากเหตุการณ์โลกทุกชนิด',
+    roll_bonus: 'ทอยเต๋าเดินหมากบวกแต้มพิเศษ +' + (v || 1) + ' เสมอ',
+    extra_item_slot: 'กระเป๋าใหญ่ พกไอเท็มได้สูงสุด 4 ชิ้น',
+    combat_power: 'เพิ่มพลังเวทย์ +' + (v || 100) + '✨ ก่อนเข้าต่อสู้ (PvP และบอส)',
+    loop_power: 'รับโบนัสพลังเพิ่ม +' + (v || 150) + '✨ เมื่อผ่านจุดเริ่มต้น',
+    start_item: 'เริ่มเกมพร้อมไอเท็มสุ่มฟรี 1 ชิ้น',
+    revive_once: 'ตายครั้งแรกคืนชีพฟรีทันทีพร้อมพลังชีวิตเต็มหลอด',
+    start_shield: 'เริ่มเกมพร้อมโล่และได้รับโล่เพิ่มทุกครั้งที่ผ่านช่อง 1',
+    loop_item: 'ได้รับไอเท็มสุ่มฟรี 1 ชิ้นทุกครั้งที่ผ่านช่อง 1',
+    combat_bonus: 'เมื่อแพ้ต่อสู้หรือจัดการบอส ได้พลังชดเชย +' + (v || 200) + '✨',
+    extra_life: 'เพิ่มพลังชีวิตเริ่มต้น +' + (v || 1) + ' ดวง',
+    bonus_chest: 'ทุกครั้งที่ได้รับไอเท็ม แถมไอเท็มสุ่มเพิ่มอีก 1 ชิ้น',
+    discount_shop: 'ซื้อไอเท็มในร้านค้าราคาถูกลง 20%',
+    vampire_strike: 'ชนะ PvP ดูดเลือดคืน +1 ดวง',
+    counter_attack: 'แพ้ PvP มีโอกาส 50% สวนกลับ 1 ดาเมจ',
+    double_reward: 'ตอบคำถามวรรณคดีถูกได้รางวัล x2',
+    quiz_master: 'ตอบคำถามถูกได้รางวัล x2 พร้อมไอเท็มสุ่ม 1 ชิ้น',
+    boss_slayer: 'สู้บอสทอยเต๋าคูณ x200 (ปกติ x100)',
+    item_stealer: 'ชนะ PvP ขโมยไอเท็มคู่ต่อสู้ 1 ชิ้น',
+    passive_heal: 'ฟื้นพลังชีวิต +1 ดวงทุกครั้งที่ผ่านช่อง 1',
+    dice_master: 'ทอยลูกเต๋า 2 ลูกเสมอในการเดินหมาก',
+    escape_artist: 'หนีบอสได้ 100% และหลบเหตุการณ์สุ่ม 50%',
+    rich_start: 'รับโบนัสพลังเวทย์เพิ่ม +' + (v || 350) + '✨ ตอนเริ่มเกม',
+    reflect_chance: 'แพ้ต่อสู้มีโอกาส ' + (v || 50) + '% สะท้อน 1 ดาเมจกลับ',
+    power_step: 'รับพลังเวทย์ +' + (v || 10) + '✨ ทุกช่องที่เดิน',
+    event_healer: 'เมื่อเกิดเหตุการณ์โลกฟื้น +' + (v || 1) + ' ดวงทันที',
+    last_stand: 'ฮึดสู้คืน 1 ดวงพร้อมพลัง +' + (v || 500) + '✨ เมื่อใกล้ตาย 1 ครั้ง',
+    shop_investor: 'รับโบนัสพลัง +' + (v || 500) + '✨ ทุกครั้งที่ตกช่องร้านค้า',
+    critical_pvp: 'เข้าสู่ PvP รับพลังโจมตีพุ่งพล่าน +' + (v || 250) + '✨ ชั่วคราว',
+    regen_turn: 'เริ่มเทิร์นฟื้นพลังชีวิต +' + (v || 1) + ' ดวงอัตโนมัติหากเลือดไม่เต็ม',
+    tax_exempt: 'ยกเว้นภาษีสุริยุปราคาและรับพลัง +' + (v || 150) + '✨ แทน',
+    chest_gold: 'เปิดหีบสมบัติรับพลังเพิ่ม +' + (v || 300) + '✨',
+    skill_discount: 'ลดค่าร่าย Active Skill ลง ' + (v || 30) + '%'
+  };
+  return map[code] || '-';
+}
+
+function describeServerActiveSkill(code, val) {
+  const v = (Number(val) || 0) > 0 ? Number(val) : 1;
+  const k = String(code || '').trim().toLowerCase();
+  const map = {
+    stun: 'สาปเป้าหมายหยุดเดิน 1 เทิร์น',
+    damage_pierce: 'โจมตีทะลุโล่ป้องกัน ลดพลังชีวิตเป้าหมาย ' + v + ' ดวง',
+    damage_stun: 'ลดเลือดเป้าหมาย ' + v + ' ดวง และทำให้หยุดเดิน 1 เทิร์น',
+    crit_execute: 'ปลิดชีพเป้าหมายทันทีหากเหลือ 1 ดวง (หรือลด 2 ดวง)',
+    burn_area: 'เป้าหมายติดไฟเผาไหม้ เสีย 1 ดวงในเทิร์นถัดไป',
+    steal_money: 'ขโมยพลังเวทย์จากเป้าหมาย ' + ((Number(val) || 0) > 0 ? Number(val) : 200) + '✨',
+    break_buff: 'ล้างโล่ หลบหลีก สะท้อน และอมตะทั้งหมดของเป้าหมาย',
+    half_op_power: 'ทอนพลังเวทย์ของเป้าหมายลงครึ่งหนึ่ง (หารสอง)',
+    damage_water: 'โจมตีด้วยพลังน้ำ ลดเลือดเป้าหมาย 1 ดวง',
+    evade: 'ซ่อนตัวหลบการปะทะ 1 ครั้ง',
+    immune: 'อมตะป้องกันการโจมตีและสกิลก่อกวน 1 เทิร์น',
+    heal_aoe: 'ฟื้นพลังชีวิต +' + v + ' ดวงให้ตัวเองและทุกคน',
+    shield_hp: 'กางโล่ป้องกัน 1 ครั้ง',
+    reflect: 'สะท้อนความเสียหายกลับ 1 ครั้ง',
+    cleanse_heal: 'ล้างดีบัฟและฟื้นพลังชีวิต +' + v + ' ดวง',
+    revive: 'ตั้งสถานะคืนชีพอัตโนมัติ 1 ดวงเมื่อตาย',
+    pull_target: 'ดึงเป้าหมายมาตกช่องเดียวกับเรา',
+    reduce_dice: 'ลดระยะเดินเป้าหมาย -2 ช่องในตาถัดไป',
+    steal_buff: 'ขโมยโล่ หลบหลีก สะท้อน หรืออมตะจากเป้าหมาย',
+    swap_pos: 'สลับตำแหน่งบนกระดานกับเป้าหมาย',
+    invis: 'พรางตัวไม่ตกเป็นเป้า PvP/สกิล 1 เทิร์น',
+    shuffle_item: 'สุ่มสลับไอเท็มของทุกคนบนกระดาน',
+    poison_blind: 'เป้าหมายติดพิษ เสีย 1 ดวงในเทิร์นถัดไป',
+    discard_item: 'สุ่มทำลายไอเท็มเป้าหมายทิ้ง 1 ชิ้น',
+    buff_stats: 'เพิ่มพลังเวทย์ให้ตัวเองทันที +' + ((Number(val) || 0) > 0 ? Number(val) : 300) + '✨',
+    move_boost: 'เพิ่มระยะเดินพิเศษ +' + v + ' ช่องในตาถัดไป',
+    warp_check: 'วาร์ปเดินหน้า 5 ช่องทันที',
+    summon_tank: 'อัญเชิญตัวแทนรับดาเมจแทน 1 ครั้ง',
+    cancel_combat: 'ยกเลิกการต่อสู้ PvE/PvP เทิร์นนี้',
+    peek_event: 'กางโล่พร้อมเพิ่มพลัง +' + ((Number(val) || 0) > 0 ? Number(val) : 400) + '✨',
+    reveal_map: 'รับสถานะหลบหลีกพร้อมเพิ่มพลัง +' + ((Number(val) || 0) ? Number(val) : 500) + '✨',
+    heal_self: 'ฟื้นฟูพลังชีวิตให้ตนเอง +' + v + ' ดวง และเสริมพลัง +200✨',
+    steal_life: 'ดูดพลังชีวิตเป้าหมาย 1 ดวงมาเพิ่มให้ตัวเอง',
+    power_burst_aoe: 'เพิ่มพลังตัวเอง +' + ((Number(val) || 0) > 0 ? Number(val) : 450) + '✨ และลดพลังคู่แข่งทุกคน 250✨',
+    dash_double: 'ทอยเต๋า 2 ลูกในตาถัดไปพร้อมพลัง +200✨',
+    curse_silence: 'สาปเป้าหมายติดใบ้ 2 เทิร์น และหยุดเดิน 1 เทิร์น'
+  };
+  return map[k] || '-';
+}
+
 // ฟังก์ชันสำหรับแอดมินกด "Run" ใน Apps Script Editor เพื่ออัปเดตสมดุล, ชื่อสกิลวรรณคดี, คอลัมน์ Bio และสร้างชีต SkillLibrary ลง Google Sheets โดยตรง
 function applyBalancedSheetConfig() {
   return syncAllUpdatesToSheet();
@@ -955,7 +1040,7 @@ function syncAllUpdatesToSheet() {
     'สุดสาคร': { basePower: 300, skill_name: 'ไม้เท้ากายสิทธิ์เจรจา', effect_type: 'cancel_combat', activeCost: 300, activeCooldown: 3, bio: 'โอรสแห่งพระอภัยมณี ผู้เติบโตด้วยวิชาจากพระฤๅษี ฉลาดรู้ทันเล่ห์กลและรอดพ้นการปะทะได้' },
     'นางเงือก': { basePower: 300, skillVal: 2, skill_name: 'คลื่นสมุทรบาดาล', effect_type: 'damage_water', activeSkillVal: 1, activeCost: 650, activeCooldown: 3, bio: 'ราชินีแห่งท้องทะเลอันกว้างใหญ่ เคลื่อนไหวในกระแสน้ำได้รวดเร็วและเรียกคลื่นซัดศัตรู' },
     'พระฤๅษี': { basePower: 300, skill_name: 'น้ำทิพย์เกาะแก้วพิสดาร', effect_type: 'heal_aoe', activeSkillVal: 1, activeCost: 450, activeCooldown: 3, bio: 'มหาฤๅษีผู้ทรงศีลแห่งเกาะแก้วพิสดาร เปี่ยมด้วยเมตตาและศาสตร์แห่งการปรุงยาโอสถวิเศษ' },
-    'ผีเสื้อสมุทร': { basePower: 350, skillType: 'tax_exempt', skillVal: 150, skill_name: 'ม่านหมอกอสูรทะเล', effect_type: 'invis', activeCost: 350, activeCooldown: 3, bio: 'ยักษีเจ้าแห่งท้องสมุทร ไม่ตกเป็นเป้าภาษีจันทรุปราคา ซ่อนกายาในม่านหมอกและอาศัยแรงคลื่นพลิกศึก' },
+    'ผีเสื้อสมุทร': { basePower: 350, skillType: 'tax_exempt', skillVal: 150, skill_name: 'ม่านหมอกอสูรทะเล', effect_type: 'invis', activeCost: 350, activeCooldown: 3, bio: 'ยักษีเจ้าแห่งท้องสมุทร ไม่ตกเป็นเป้าภาษีสุริยุปราคา ซ่อนกายาในม่านหมอกและอาศัยแรงคลื่นพลิกศึก' },
     'ม้านิลมังกร': { basePower: 300, skill_name: 'เขี้ยวเพชรสลับมิติ', effect_type: 'swap_pos', activeCost: 400, activeCooldown: 3, bio: 'สัตว์วิเศษคู่กายสุดสาคร เกล็ดนิลฟันเพชร กินแต่หินผา วิ่งทะยานข้ามมิติสลับที่ได้ดังใจนึก' },
     'พระอิศวร': { basePower: 250, skill_name: 'เนตรอัคคีบรรลัยกัลป์', effect_type: 'burn_area', activeSkillVal: 1, activeCost: 550, activeCooldown: 3, bio: 'มหาเทพผู้สร้างและทำลาย แวดล้อมด้วยเปลวเพลิงอมตะ ไม่มีมนต์ดำหรือไอเท็มใดกล้ำกรายได้' },
     'พระนารายณ์': { basePower: 300, skill_name: 'จักรนารายณ์สะท้อนเวทย์', effect_type: 'reflect', activeCost: 500, activeCooldown: 3, bio: 'มหาเทพผู้พิทักษ์จักรวาล มีสังข์ จักร คทา ตรีศูล ป้องกันภัยพิบัติโลกและสะท้อนการโจมตี' },
@@ -997,31 +1082,44 @@ function syncAllUpdatesToSheet() {
   const sheetC = ss.getSheetByName('Characters') || ss.getSheetByName('Charaters') || ss.getSheetByName('ตัวละคร');
   if (sheetC) {
     sheetC.getRange(1, 12).setValue('Bio');
+    sheetC.getRange(1, 13).setValue('คำอธิบายสกิลติดตัว');
+    sheetC.getRange(1, 14).setValue('คำอธิบายสกิลพิเศษ');
     const dataC = sheetC.getDataRange().getValues();
     for (let i = 1; i < dataC.length; i++) {
       const name = dataC[i][0] ? dataC[i][0].toString().trim() : '';
       const patch = charBalance[name];
-      if (!patch) continue;
-      if (patch.skillType !== undefined) sheetC.getRange(i + 1, 3).setValue(patch.skillType);
-      if (patch.skillVal !== undefined) sheetC.getRange(i + 1, 4).setValue(patch.skillVal);
-      if (patch.basePower !== undefined) sheetC.getRange(i + 1, 5).setValue(patch.basePower);
-      if (patch.bio !== undefined) sheetC.getRange(i + 1, 12).setValue(patch.bio);
+      if (patch) {
+        if (patch.skillType !== undefined) sheetC.getRange(i + 1, 3).setValue(patch.skillType);
+        if (patch.skillVal !== undefined) sheetC.getRange(i + 1, 4).setValue(patch.skillVal);
+        if (patch.basePower !== undefined) sheetC.getRange(i + 1, 5).setValue(patch.basePower);
+        if (patch.bio !== undefined) sheetC.getRange(i + 1, 12).setValue(patch.bio);
 
-      const rawActive = dataC[i][5] ? dataC[i][5].toString() : '';
-      if (rawActive.indexOf('//') !== -1) {
-        const parts = rawActive.split('//');
-        const nextName = patch.skill_name || parts[0];
-        const nextEff = patch.effect_type || parts[1];
-        const nextVal = patch.activeSkillVal !== undefined ? patch.activeSkillVal : (parseInt(parts[2], 10) || 0);
-        const nextCost = patch.activeCost !== undefined ? patch.activeCost : (parseInt(parts[3], 10) || 0);
-        const nextCd = patch.activeCooldown !== undefined ? patch.activeCooldown : (parseInt(parts[4], 10) || 0);
-        sheetC.getRange(i + 1, 6).setValue([nextName, nextEff, nextVal, nextCost, nextCd].join('//'));
-      } else {
-        if (patch.skill_name) sheetC.getRange(i + 1, 7).setValue(patch.skill_name);
-        if (patch.effect_type) sheetC.getRange(i + 1, 8).setValue(patch.effect_type);
-        if (patch.activeSkillVal !== undefined) sheetC.getRange(i + 1, 9).setValue(patch.activeSkillVal);
-        if (patch.activeCost !== undefined) sheetC.getRange(i + 1, 10).setValue(patch.activeCost);
-        if (patch.activeCooldown !== undefined) sheetC.getRange(i + 1, 11).setValue(patch.activeCooldown);
+        const rawActive = dataC[i][5] ? dataC[i][5].toString() : '';
+        if (rawActive.indexOf('//') !== -1) {
+          const parts = rawActive.split('//');
+          const nextName = patch.skill_name || parts[0];
+          const nextEff = patch.effect_type || parts[1];
+          const nextVal = patch.activeSkillVal !== undefined ? patch.activeSkillVal : (parseInt(parts[2], 10) || 0);
+          const nextCost = patch.activeCost !== undefined ? patch.activeCost : (parseInt(parts[3], 10) || 0);
+          const nextCd = patch.activeCooldown !== undefined ? patch.activeCooldown : (parseInt(parts[4], 10) || 0);
+          sheetC.getRange(i + 1, 6).setValue([nextName, nextEff, nextVal, nextCost, nextCd].join('//'));
+        } else {
+          if (patch.skill_name) sheetC.getRange(i + 1, 7).setValue(patch.skill_name);
+          if (patch.effect_type) sheetC.getRange(i + 1, 8).setValue(patch.effect_type);
+          if (patch.activeSkillVal !== undefined) sheetC.getRange(i + 1, 9).setValue(patch.activeSkillVal);
+          if (patch.activeCost !== undefined) sheetC.getRange(i + 1, 10).setValue(patch.activeCost);
+          if (patch.activeCooldown !== undefined) sheetC.getRange(i + 1, 11).setValue(patch.activeCooldown);
+        }
+      }
+      if (name) {
+        const curPassive = (patch && patch.skillType) || (dataC[i][2] ? dataC[i][2].toString().trim() : '');
+        const curPassiveVal = (patch && patch.skillVal !== undefined) ? patch.skillVal : (parseInt(dataC[i][3], 10) || 0);
+        const rawActNow = dataC[i][5] ? dataC[i][5].toString() : '';
+        const actPartsNow = rawActNow.indexOf('//') !== -1 ? rawActNow.split('//') : [];
+        const curEff = (patch && patch.effect_type) || (actPartsNow[1] ? actPartsNow[1].trim() : '') || (dataC[i][7] ? dataC[i][7].toString().trim() : '');
+        const curActVal = (patch && patch.activeSkillVal !== undefined) ? patch.activeSkillVal : (parseInt(actPartsNow[2], 10) || parseInt(dataC[i][8], 10) || 0);
+        sheetC.getRange(i + 1, 13).setValue(describeServerPassiveSkill(curPassive, curPassiveVal));
+        sheetC.getRange(i + 1, 14).setValue(describeServerActiveSkill(curEff, curActVal));
       }
     }
   }
@@ -1076,7 +1174,8 @@ function syncAllUpdatesToSheet() {
     ['ev22', 'อัคคีศรพรหมาสตร์', 'power_drain_all', 250],
     ['ev23', 'มนต์จินดามณี', 'rainbow_blessing', 350],
     ['ev24', 'วิชาสะกดทัพไมยราพ', 'reduce_dice_all', 0],
-    ['ev25', 'วังน้ำวนเกาะแก้วพิสดาร', 'dimension_rift', 0]
+    ['ev25', 'วังน้ำวนเกาะแก้วพิสดาร', 'dimension_rift', 0],
+    ['ev26', 'สุริยุปราคา', 'solar_eclipse', 10]
   ];
   if (sheetE) {
     const dataE = sheetE.getDataRange().getValues();
@@ -1103,7 +1202,7 @@ function syncAllUpdatesToSheet() {
   const libRows = [
     ['Category', 'Code', 'RecommendedVal', 'RecommendedCost', 'RecommendedCooldown', 'Description'],
     ['Passive', 'item_immunity', 0, 0, 0, 'กันไอเท็มและสกิลก่อกวนจากผู้เล่นอื่นทุกชนิด'],
-    ['Passive', 'world_event_immune', 0, 0, 0, 'ไม่โดนผลกระทบแง่ลบจากเหตุการณ์โลกและจันทรุปราคา'],
+    ['Passive', 'world_event_immune', 0, 0, 0, 'ไม่โดนผลกระทบแง่ลบจากเหตุการณ์โลกทุกชนิด'],
     ['Passive', 'roll_bonus', 1, 0, 0, 'บวกแต้มเดินพิเศษตอนทอยเต๋า'],
     ['Passive', 'extra_item_slot', 0, 0, 0, 'เพิ่มช่องเก็บไอเท็มเป็น 4 ช่อง'],
     ['Passive', 'combat_power', 100, 0, 0, 'เพิ่มพลังก่อนเข้าสู้ PvP และบอส'],
@@ -1133,7 +1232,7 @@ function syncAllUpdatesToSheet() {
     ['Passive', 'shop_investor', 500, 0, 0, 'รับพลังเพิ่มทุกครั้งที่ตกช่องร้านค้า'],
     ['Passive (ใหม่)', 'critical_pvp', 25, 0, 0, 'มีโอกาส % (เช่น 25%) สร้างความเสียหาย PvP เป็น 2 เท่า'],
     ['Passive (ใหม่)', 'regen_turn', 1, 0, 0, 'ฟื้นฟูพลังชีวิต +1 ดวงอัตโนมัติเมื่อเริ่มเทิร์นหากเลือดไม่เต็ม'],
-    ['Passive (ใหม่)', 'tax_exempt', 150, 0, 0, 'ยกเว้นภาษีจันทรุปราคา 10% และรับโบนัสพลังแทน'],
+    ['Passive (ใหม่)', 'tax_exempt', 150, 0, 0, 'ยกเว้นภาษีเวทย์สุริยุปราคา 10% และรับโบนัสพลังแทน'],
     ['Passive (ใหม่)', 'chest_gold', 300, 0, 0, 'ได้รับพลังเวทย์เพิ่มเมื่อเปิดหีบสมบัติ'],
     ['Passive (ใหม่)', 'skill_discount', 30, 0, 0, 'ลดค่าร่ายสกิลพิเศษ (Active) ลงตาม % (ค่าแนะนำ 30%)'],
     ['Active', 'crit_execute', 2, 950, 4, 'ปลิดชีพเป้าหมายที่เหลือ 1 ดวง หรือลด 2 ดวง'],

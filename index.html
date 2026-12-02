@@ -782,6 +782,9 @@
                 <button class="settings-btn" onclick="rotateCam(-90)">↺ ซ้าย</button>
                 <button class="settings-btn" onclick="rotateCam(90)">ขวา ↻</button>
             </div>
+            <div class="settings-row">
+                <button id="walkZoomToggleBtn" class="settings-btn" onclick="toggleWalkZoom()" title="เปิด/ปิดการซูมขณะเดิน" style="width:100%;">🎥 ซูมเดิน: เปิด</button>
+            </div>
             <div class="settings-row" style="border-top:1px dashed #b3e5fc; padding-top:8px;">
                 <button id="bgmToggleBtn" class="settings-btn" onclick="toggleBgm()" title="เปิด/ปิดเสียง">🔇 เสียง</button>
                 <button id="fsToggleBtn" class="settings-btn" onclick="toggleFullScreen()" title="เต็มจอ">⛶ เต็มจอ</button>
@@ -814,22 +817,32 @@
       </div>
       
       <div id="status-board" style="display:none;"></div>
-      <div id="user-session-badge" style="display:none; background:#fff8e1; border:1.5px solid #ffd54f; color:#4e342e; border-radius:12px; padding:7px 10px; margin-bottom:10px; font-size:13px; font-weight:bold;"></div>
       <button id="initProfileBtn" class="btn" style="background: linear-gradient(135deg, #ffb74d, #fb8c00); color: white; display: none;" onclick="openUserProfileModal()">👤 โปรไฟล์</button>
-      <button class="btn btn-create" onclick="requestEntryAction('create')">⚔️ เริ่มเกม</button>
-      <button class="btn btn-join" onclick="requestEntryAction('join')">🛡️ เข้าร่วมห้อง</button>
-      <button class="btn" style="background: linear-gradient(135deg, #ce93d8, #ab47bc); color: white;" onclick="requestEntryAction('solo')">🤖 โหมดออฟไลน์</button>
+      <button class="btn btn-create" onclick="goToCharSelect('create')">⚔️ เริ่มเกม</button>
+      <button class="btn btn-join" onclick="openJoinRoomModal()">🛡️ เข้าร่วมห้อง</button>
+      <button class="btn" style="background: linear-gradient(135deg, #ce93d8, #ab47bc); color: white;" onclick="goToCharSelect('solo')">🤖 โหมดออฟไลน์</button>
       <button class="btn btn-join" style="background:#81c784; color:white; margin-top:4px;" onclick="openRules()">📜 อ่านกติกาการเล่น</button>
+    </div>
+
+    <div id="auth-gate-modal" class="modal-bg">
+      <div class="dice-box glass" style="width: 340px;">
+        <div style="text-align: center; margin-bottom: 10px;">
+          <img src="https://i.postimg.cc/PqJ18T2g/mhas-k-wrrn-khd.png" alt="โลโก้มหาศึกวรรณคดี" style="max-width: 82%; height: 110px; object-fit: contain; filter: drop-shadow(0px 3px 5px rgba(0,0,0,0.15));">
+        </div>
+        <h2 style="color:#0288d1; margin-top:0; margin-bottom:12px;">⚔️ เข้าสู่ระบบ</h2>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button type="button" class="btn btn-create" onclick="openPinLoginModal()">🔑 ล็อกอิน</button>
+          <button type="button" class="btn" style="background:linear-gradient(135deg,#90a4ae,#607d8b); color:white;" onclick="proceedAsGuest()">👤 ผู้มาเยือน</button>
+        </div>
+      </div>
     </div>
 
     <div id="auth-choice-modal" class="modal-bg">
       <div class="dice-box glass" style="width: 320px;">
         <h2 style="color:#0288d1; margin-top:0; margin-bottom:10px;">🔑 รหัสผู้ใช้ 4 หลัก</h2>
         <input type="text" id="authUserIdInput" placeholder="••••" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off" oninput="onAuthIdInput(this)" onkeydown="if(event.key==='Enter') submitUserLoginCode()" style="text-align:center; font-size:26px; letter-spacing:8px; font-weight:bold;">
-        <div id="auth-login-status" style="display:none; color:#0288d1; font-size:13px; font-weight:bold; margin:4px 0;">⏳ กำลังตรวจสอบ...</div>
         <div id="auth-login-error" style="display:none; color:#c62828; background:#ffebee; border:1px solid #ef9a9a; border-radius:10px; padding:6px 10px; font-size:12.5px; font-weight:bold; margin:6px 0;"></div>
         <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
-          <button type="button" class="btn" style="background:linear-gradient(135deg,#90a4ae,#607d8b); color:white;" onclick="proceedAsGuest()">👤 ผู้มาเยือน</button>
           <button type="button" class="btn" style="background:#e0e0e0; color:#333; padding:8px;" onclick="closeAuthChoiceModal()">❌ ยกเลิก</button>
         </div>
       </div>
@@ -864,9 +877,8 @@
             <div id="stat-lib-score" style="font-size:18px; font-weight:bold; color:#e65100;">0</div>
           </div>
         </div>
-        <div id="stat-game-score" style="font-size:12.5px; font-weight:bold; color:#6a1b9a; background:#f3e5f5; border-radius:10px; padding:6px; margin-bottom:10px;">⭐ คะแนนจากเกม: 0</div>
         <div style="display:flex; gap:8px; margin-top:10px;">
-          <button type="button" class="btn" style="background:#eceff1; color:#37474f; flex:1; font-size:13px;" onclick="switchAuthAccount()">🔄 เปลี่ยนบัญชี</button>
+          <button type="button" class="btn" style="background:#ffebee; color:#c62828; flex:1; font-size:13px;" onclick="logoutUserAccount()">🚪 ล็อกเอาท์</button>
           <button type="button" class="btn btn-create" style="flex:1;" onclick="closeUserProfileModal()">✅ ปิด</button>
         </div>
       </div>
@@ -908,28 +920,57 @@
             <li><b>ชนะเกม:</b> สะสมพลังเวทย์ถึง <b>10,000 ✨</b> หรือเหลือรอดเป็น <b>คนสุดท้าย</b>!</li>
           </ul>
 
-          <h3 style="color:#f57f17; margin-bottom:4px;">⚔️ การต่อสู้ &amp; จันทรุปราคา</h3>
+          <h3 style="color:#f57f17; margin-bottom:4px;">⚔️ การต่อสู้ (PvP &amp; บอส)</h3>
           <ul style="margin-top:0;">
             <li><b>PvP:</b> ตกช่องเดียวกับผู้เล่นอื่น (ยกเว้นช่อง 1) วัดพลังเวทย์ คนแพ้เสีย <b>1 ❤️</b> และเสียพลัง <b>10–15%</b></li>
-            <li><b>บอส (PvE):</b> ทอยเต๋า <b>×100</b> (นักฆ่าบอส ×200) บวกพลังแข่งกับบอส ชนะได้ <b>+100 ✨ + ไอเท็มสุ่ม</b> และบอสเก่งขึ้น <b>×2</b></li>
-            <li><b>จันทรุปราคา:</b> ทุก <b>5 รอบ</b> บอสทั้งกระดานเก่งขึ้น <b>+200 ✨</b> และเก็บภาษี <b>10%</b> (ผู้มีพลัง &gt; 1,000 ✨)</li>
+            <li><b>บอส (PvE):</b> ทอยเต๋า <b>×100</b> (นักฆ่าบอส ×200) บวกพลังแข่งกับตัวละครประจำช่อง ชนะได้ <b>+100 ✨ + ไอเท็มสุ่ม</b> และเก่งขึ้น <b>×2</b></li>
           </ul>
 
           <h3 style="color:#4caf50; margin-bottom:4px;">🎒 ไอเท็ม สกิล สติ๊กเกอร์ และเหตุการณ์โลก</h3>
           <ul style="margin-top:0;">
             <li><b>กระเป๋า:</b> พกได้ 3 ชิ้น (4 ชิ้นถ้ามีสกิล) กดใช้งานหรือกดปุ่ม <b>🗑️</b> เพื่อทิ้งได้</li>
             <li><b>สกิลตัวละคร:</b> มี <b>Passive</b> ติดตัว และ <b>Active</b> กดจ่ายพลังร่าย (มีคูลดาวน์)</li>
-            <li><b>เหตุการณ์โลก:</b> มีเหตุการณ์ 25 แบบ ทั้งเสริมพลัง แจกของ ฮีล หรือก่อกวนทั้งกระดาน</li>
+            <li><b>เหตุการณ์โลก:</b> มีเหตุการณ์ 26 แบบ (รวม 🌑 <b>สุริยุปราคา</b>) ทั้งเสริมพลัง แจกของ ฮีล เก็บภาษี หรือก่อกวนทั้งกระดาน</li>
             <li><b>สติ๊กเกอร์ (💬):</b> กดข้างปุ่มทอยเต๋าเพื่อส่งป่วนจอ (เสียพลัง <b>10 ✨</b>/ครั้ง)</li>
           </ul>
 
-          <h3 style="color:#00897b; margin-bottom:4px;">🏷️ ความหมายไอคอนในเกม</h3>
-          <ul style="margin-top:0; font-size:13px;">
-            <li><b>พลัง &amp; สถานะพื้นฐาน:</b> ❤️ พลังชีวิต • ✨ พลังเวทย์ • 👑 ผู้นำค่าหัว (≥3,000✨) • 👁️ โหมดผู้ชม</li>
-            <li><b>บัฟป้องกัน:</b> 🛡️ โล่กันดาเมจ 1 ครั้ง • 🪞 สะท้อนดาเมจ • ♾️ อมตะ 1 เทิร์น • 🍃 หลบหลีก • 🪽 พรางตัว • 👼 คืนชีพอัตโนมัติ • 🎲x2 ทอยเต๋าคู่</li>
-            <li><b>สถานะผิดปกติ:</b> 🔇 ใบ้ (งดใช้ไอเท็ม) • 🔥 เผาไหม้ / ☠️ ติดพิษ (ลด 1❤️ ตาถัดไป) • 🛑 หยุดเดิน • 🐢/🕸️ ลดระยะเดิน</li>
-            <li><b>ช่องบนกระดาน:</b> ⛩️ ร้านค้า • 📜 ช่องคำถาม • 🎁 หีบสมบัติ • 🌪️ เหตุการณ์โลก • 👹 จุดเฝ้าของศัตรูประจำช่อง</li>
-          </ul>
+          <h3 style="color:#00897b; margin-bottom:6px;">🏷️ ความหมายไอคอนในเกม (แยกตามประเภท)</h3>
+          <div style="display:grid; grid-template-columns:1fr; gap:8px; font-size:13px;">
+            <div style="background:#e3f2fd; border-radius:12px; padding:8px 10px;">
+              <div style="font-weight:bold; color:#0277bd; margin-bottom:4px;">⚡ พลัง &amp; สถานะพื้นฐาน</div>
+              <div>❤️ <b>พลังชีวิต:</b> หัวใจผู้เล่น (หมด 0 = สิ้นชีพ)</div>
+              <div>✨ <b>พลังเวทย์:</b> ค่าพลังสำหรับใช้สกิล ซื้อของ และตัดสินชัยชนะ (ถึง 10,000✨ ชนะทันที)</div>
+              <div>👑 <b>ผู้นำค่าหัว:</b> ผู้มีพลังสูงสุด ≥ 3,000✨ (แพ้ PvP โดนชิงพลังมากขึ้น 15%)</div>
+              <div>👁️ <b>ผู้ชม:</b> ผู้เล่นที่สิ้นชีพแล้ว สามารถดูเกมต่อและส่งสติ๊กเกอร์ได้</div>
+            </div>
+            <div style="background:#e8f5e9; border-radius:12px; padding:8px 10px;">
+              <div style="font-weight:bold; color:#2e7d32; margin-bottom:4px;">🛡️ บัฟป้องกัน &amp; ช่วยเหลือ</div>
+              <div>🛡️ <b>โล่ป้องกัน:</b> กันความเสียหายลดหัวใจได้ 1 ครั้ง</div>
+              <div>🪞 <b>สะท้อน:</b> สะท้อนการลดหัวใจกลับไปยังผู้โจมตี 1 ครั้ง</div>
+              <div>♾️ <b>อมตะ:</b> ป้องกันความเสียหายและการก่อกวน 1 เทิร์น</div>
+              <div>🍃 <b>หลบหลีก:</b> ซ่อนตัวข้ามการปะทะ PvP / ศัตรูประจำช่อง 1 ครั้ง</div>
+              <div>🪽 <b>พรางตัว:</b> ไม่ตกเป็นเป้าหมายของสกิลหรือการต่อสู้ 1 เทิร์น</div>
+              <div>👼 <b>คืนชีพ:</b> ฟื้นคืนชีพอัตโนมัติ 1❤️ ทันทีเมื่อพลังชีวิตหมด</div>
+              <div>🎲x2 <b>เต๋าคู่:</b> ทอยลูกเต๋า 2 ลูกในตาถัดไป</div>
+            </div>
+            <div style="background:#ffebee; border-radius:12px; padding:8px 10px;">
+              <div style="font-weight:bold; color:#c62828; margin-bottom:4px;">⚠️ สถานะผิดปกติ (ดีบัฟ)</div>
+              <div>🔇 <b>ติดใบ้:</b> ห้ามกดใช้ไอเท็มหรือสกิลชั่วคราว</div>
+              <div>🔥 <b>เผาไหม้:</b> เสียพลังชีวิต 1❤️ เมื่อเริ่มเทิร์นถัดไป</div>
+              <div>☠️ <b>ติดพิษ:</b> เสียพลังชีวิต 1❤️ เมื่อเริ่มเทิร์นถัดไป</div>
+              <div>🛑 <b>หยุดเดิน:</b> ถูกข้ามเทิร์นชั่วคราว</div>
+              <div>🐢 / 🕸️ <b>ลดระยะเดิน:</b> ระยะเดินลูกเต๋าตาถัดไปลดลง -2 ช่อง</div>
+            </div>
+            <div style="background:#fff8e1; border-radius:12px; padding:8px 10px;">
+              <div style="font-weight:bold; color:#ef6c00; margin-bottom:4px;">🗺️ สัญลักษณ์บนกระดาน &amp; เมนู</div>
+              <div>⛩️ <b>ร้านค้า:</b> จุดเริ่มต้น ซื้อไอเท็มหรือขายคืนได้ 50%</div>
+              <div>📜 <b>ช่องคำถาม:</b> ตอบคำถามวรรณคดีชิงพลังเวทย์</div>
+              <div>🎁 <b>หีบสมบัติ:</b> สุ่มรับไอเท็มเวทมนตร์ฟรี</div>
+              <div>🌪️ <b>เหตุการณ์โลก:</b> สุ่มเกิดเหตุการณ์ 26 แบบทั่วทั้งกระดาน</div>
+              <div>👹 <b>ศัตรูประจำช่อง:</b> ประลองทอยเต๋ากับตัวละครประจำช่องนั้นๆ</div>
+              <div>💬 <b>สติ๊กเกอร์:</b> ส่งสติ๊กเกอร์แสดงอารมณ์ป่วนเพื่อน (เสีย 10✨)</div>
+            </div>
+          </div>
 
         </div>
         <button class="btn" style="background:#e0e0e0; margin-top:12px; color:#333; width:100%;" onclick="closeRules()">เข้าใจแล้ว พร้อมลุย!</button>
@@ -1113,6 +1154,7 @@
           </div>
         </div>
         <div class="loading-dots"><span></span><span></span><span></span></div>
+        <div id="loading-modal-label" style="display:none; color:#fff8e1; font-size:13.5px; font-weight:bold; text-shadow:0 2px 6px rgba(0,0,0,0.75); text-align:center;"></div>
       </div>
     </div>
 
@@ -1223,15 +1265,20 @@
       }
       let loadingSwitchInterval = null;
       let loadingFailSafeTimer = null;
-      function showLoadingPopup() {
+      function showLoadingPopup(label = '') {
         loadingPopupCount++;
         updateLoadingCharacterSprite();
         if (!loadingSwitchInterval) {
           loadingSwitchInterval = setInterval(updateLoadingCharacterSprite, 2000);
         }
         clearTimeout(loadingFailSafeTimer);
-        loadingFailSafeTimer = setTimeout(() => hideLoadingPopup(true), 9000);
+        loadingFailSafeTimer = setTimeout(() => hideLoadingPopup(true), 12000);
         document.body.classList.add('loading-active');
+        const lblEl = document.getElementById('loading-modal-label');
+        if (lblEl) {
+          if (label) { lblEl.innerText = label; lblEl.style.display = 'block'; }
+          else { lblEl.innerText = ''; lblEl.style.display = 'none'; }
+        }
         const el = document.getElementById('loading-modal');
         if (el) el.style.display = 'flex';
       }
@@ -1241,6 +1288,8 @@
           clearTimeout(loadingFailSafeTimer); loadingFailSafeTimer = null;
           if (loadingSwitchInterval) { clearInterval(loadingSwitchInterval); loadingSwitchInterval = null; }
           document.body.classList.remove('loading-active');
+          const lblEl = document.getElementById('loading-modal-label');
+          if (lblEl) { lblEl.innerText = ''; lblEl.style.display = 'none'; }
           const el = document.getElementById('loading-modal');
           if (el) el.style.display = 'none';
         }
@@ -1249,9 +1298,15 @@
       let isConfigLoading = true;
       function enterInitScreen() {
           document.getElementById('splash-screen').style.display = 'none';
-          document.getElementById('init-screen').style.display = 'block';
-          if (isConfigLoading && (!loadedCharacters || loadedCharacters.length === 0)) showLoadingPopup();
           toggleBgm(true);
+          if (!authSessionDecided) {
+            const gate = document.getElementById('auth-gate-modal');
+            if (gate) gate.style.display = 'flex';
+            return;
+          }
+          document.getElementById('init-screen').style.display = 'block';
+          syncAuthUiState();
+          if (isConfigLoading && (!loadedCharacters || loadedCharacters.length === 0)) showLoadingPopup('⏳ กำลังโหลดข้อมูลเกม...');
       }
 
       const ROAMING_MONSTER_IMG = "https://i.postimg.cc/LsR1djBd/สม_นย_กษ_ฟ_า.png";
@@ -1425,6 +1480,7 @@
           if(ev.type === 'gift_item_all') return `เปิดท้องพระคลัง แจกไอเท็มสุ่มให้ทุกคนคนละ 1 ชิ้น!`;
           if(ev.type === 'power_drain_all') return `เพลิงศรเผาผลาญ ลดพลังเวทย์ทุกคน -${ev.val || 250}✨!`;
           if(ev.type === 'reduce_dice_all') return `วิชาสะกดทัพ ทุกคนเดินสั้นลง 2 ช่องในตาถัดไป!`;
+          if(ev.type === 'solar_eclipse') return `สุริยุปราคาบังดวงตะวัน! เก็บภาษีเวทย์ ${ev.val || 10}% (พลัง > 1,000✨) และลดพลัง -150✨!`;
           return "เกิดผลลัพธ์ลึกลับกับทุกคน!";
       }
 
@@ -1794,14 +1850,24 @@
       }
 
       function isSkinTonePixel(r, g, b, h, s, l) {
-        // คงสีผิว เงาผิว และโทนเนื้อ/น้ำตาลผมธรรมชาติไว้ เปลี่ยนสีเฉพาะเนื้อผ้าที่มีสีสดชัดเจน
+        // ป้องกันสีผิวมนุษย์ ผิวเข้ม เงาผิว และแก้มอมชมพูอมส้มด้วย YCbCr + ช่วงสีผิว RGB/HSL อย่างแม่นยำ (ไม่รวมผ้าทอง/เหลืองสด)
+        const y = 0.299 * r + 0.587 * g + 0.114 * b;
+        const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+        const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+        if (y >= 42 && cb >= 77 && cb <= 134 && cr >= 132 && cr <= 178 && r > g && r > b && (r - g) <= 108 && (g - b) <= 68) {
+          return true;
+        }
         const maxC = Math.max(r, g, b);
         const minC = Math.min(r, g, b);
         const hsvSat = maxC > 0 ? (maxC - minC) / maxC : 0;
-        if (r >= g && g >= b && (r - b) >= 6 && (r - g) <= 74 && hsvSat >= 0.06 && hsvSat <= 0.65) {
-          if (h >= 2 && h <= 48 && l >= 0.18 && l <= 0.94) {
+        const maxSat = l < 0.40 ? 0.72 : 0.64;
+        if (cb >= 78 && r >= g && g >= b - 6 && (r - b) >= 6 && (r - g) <= 104 && (g - b) <= 62 && hsvSat >= 0.05 && hsvSat <= maxSat) {
+          if ((h <= 38 || h >= 342) && l >= 0.16 && l <= 0.95) {
             return true;
           }
+        }
+        if (r > 175 && g > 105 && b > 100 && (r - b) <= 95 && Math.abs(g - b) <= 40 && l >= 0.52) {
+          return true;
         }
         return false;
       }
@@ -2070,7 +2136,16 @@
           root.style.setProperty('--board-scale', scale);
       }
 
+      let isWalkZoomEnabled = true;
+      function toggleWalkZoom() {
+          isWalkZoomEnabled = !isWalkZoomEnabled;
+          const btn = document.getElementById('walkZoomToggleBtn');
+          if (btn) btn.innerText = isWalkZoomEnabled ? '🎥 ซูมเดิน: เปิด' : '🚫 ซูมเดิน: ปิด';
+          if (!isWalkZoomEnabled) resetCameraFocus();
+      }
+
       function focusCameraOnCell(pos) {
+          if (!isWalkZoomEnabled) return;
           const root = document.documentElement;
           const coords = getCellCoords(pos);
           const lx = (coords.col - 4) * CELL_SIZE;
@@ -2080,11 +2155,11 @@
           const ry = lx * Math.sin(rad) + ly * Math.cos(rad);
           const baseScaleStr = getComputedStyle(root).getPropertyValue('--board-scale').trim();
           const baseScale = baseScaleStr ? parseFloat(baseScaleStr) : (window.innerWidth <= 1080 ? 0.54 : 1.24);
-          const focusScale = window.innerWidth <= 1080 ? 1.38 : 1.30;
+          const focusScale = window.innerWidth <= 1080 ? 1.88 : 1.75;
           const effScale = baseScale * focusScale;
           const tiltY = Math.cos((55 * Math.PI) / 180);
-          const panX = Math.round(-rx * effScale * 0.72);
-          const panY = Math.round(-(ry * tiltY) * effScale * 0.72);
+          const panX = Math.round(-rx * effScale * 0.86);
+          const panY = Math.round(-(ry * tiltY) * effScale * 0.86);
           root.style.setProperty('--cam-focus-scale', focusScale);
           root.style.setProperty('--cam-pan-x', panX + 'px');
           root.style.setProperty('--cam-pan-y', panY + 'px');
@@ -2182,7 +2257,7 @@
         'สุดสาคร': { basePower: 300, skillVal: 0, skill_name: 'ไม้เท้ากายสิทธิ์เจรจา', effect_type: 'cancel_combat', activeSkillVal: 0, activeCost: 300, activeCooldown: 3, bio: 'โอรสแห่งพระอภัยมณี ผู้เติบโตด้วยวิชาจากพระฤๅษี ฉลาดรู้ทันเล่ห์กลและรอดพ้นการปะทะได้' },
         'นางเงือก': { basePower: 300, skillVal: 2, skill_name: 'คลื่นสมุทรบาดาล', effect_type: 'damage_water', activeSkillVal: 1, activeCost: 650, activeCooldown: 3, bio: 'ราชินีแห่งท้องทะเลอันกว้างใหญ่ เคลื่อนไหวในกระแสน้ำได้รวดเร็วและเรียกคลื่นซัดศัตรู' },
         'พระฤๅษี': { basePower: 300, skillVal: 0, skill_name: 'น้ำทิพย์เกาะแก้วพิสดาร', effect_type: 'heal_aoe', activeSkillVal: 1, activeCost: 450, activeCooldown: 3, bio: 'มหาฤๅษีผู้ทรงศีลแห่งเกาะแก้วพิสดาร เปี่ยมด้วยเมตตาและศาสตร์แห่งการปรุงยาโอสถวิเศษ' },
-        'ผีเสื้อสมุทร': { basePower: 350, skillType: 'tax_exempt', skillVal: 150, skill_name: 'ม่านหมอกอสูรทะเล', effect_type: 'invis', activeSkillVal: 0, activeCost: 350, activeCooldown: 3, bio: 'ยักษีเจ้าแห่งท้องสมุทร ไม่ตกเป็นเป้าภาษีจันทรุปราคา ซ่อนกายาในม่านหมอกและอาศัยแรงคลื่นพลิกศึก' },
+        'ผีเสื้อสมุทร': { basePower: 350, skillType: 'tax_exempt', skillVal: 150, skill_name: 'ม่านหมอกอสูรทะเล', effect_type: 'invis', activeSkillVal: 0, activeCost: 350, activeCooldown: 3, bio: 'ยักษีเจ้าแห่งท้องสมุทร ไม่ตกเป็นเป้าภาษีสุริยุปราคา ซ่อนกายาในม่านหมอกและอาศัยแรงคลื่นพลิกศึก' },
         'ม้านิลมังกร': { basePower: 300, skillVal: 0, skill_name: 'เขี้ยวเพชรสลับมิติ', effect_type: 'swap_pos', activeSkillVal: 0, activeCost: 400, activeCooldown: 3, bio: 'สัตว์วิเศษคู่กายสุดสาคร เกล็ดนิลฟันเพชร กินแต่หินผา วิ่งทะยานข้ามมิติสลับที่ได้ดังใจนึก' },
         'พระอิศวร': { basePower: 250, skillVal: 0, skill_name: 'เนตรอัคคีบรรลัยกัลป์', effect_type: 'burn_area', activeSkillVal: 1, activeCost: 550, activeCooldown: 3, bio: 'มหาเทพผู้สร้างและทำลาย แวดล้อมด้วยเปลวเพลิงอมตะ ไม่มีมนต์ดำหรือไอเท็มใดกล้ำกรายได้' },
         'พระนารายณ์': { basePower: 300, skillVal: 0, skill_name: 'จักรนารายณ์สะท้อนเวทย์', effect_type: 'reflect', activeSkillVal: 0, activeCost: 500, activeCooldown: 3, bio: 'มหาเทพผู้พิทักษ์จักรวาล มีสังข์ จักร คทา ตรีศูล ป้องกันภัยพิบัติโลกและสะท้อนการโจมตี' },
@@ -2395,7 +2470,7 @@
               'shop_investor': `รับโบนัสพลัง +${val || 500}✨ ทุกครั้งที่เข้าร้านค้า`,
               'critical_pvp': `เข้าสู่โหมด PvP รับพลังโจมตีพุ่งพล่านเพิ่ม +${val || 250}✨ ชั่วคราว`,
               'regen_turn': `เริ่มต้นเทิร์นของตัวเอง ฟื้นฟูพลังชีวิตอัตโนมัติ +${val || 1} ดวง หากยังไม่เต็ม`,
-              'tax_exempt': `ได้รับการยกเว้นภาษีเวทย์และรับพลัง +${val || 150}✨ ในรอบจันทรุปราคาตลอดทั้งเกม`,
+              'tax_exempt': `ได้รับการยกเว้นภาษีเวทย์และรับพลัง +${val || 150}✨ เมื่อเกิดเหตุการณ์สุริยุปราคา`,
               'chest_gold': `เปิดหีบสมบัติรับโบนัสพลังเวทย์เพิ่มพิเศษ +${val || 300}✨`,
               'skill_discount': `ลดค่าร่าย Active Skill ลง ${val || 30}% ทุกครั้งที่กดใช้งาน`,
           };
@@ -2493,54 +2568,30 @@
 
       let currentAuthUser = null;
       let authSessionDecided = false;
-      let pendingEntryAction = null;
       let isAuthSubmitting = false;
       let pendingAvatarUrl = '';
       const recordedMatchIds = new Set();
 
       function syncAuthUiState() {
         const initProfBtn = document.getElementById('initProfileBtn');
-        const badge = document.getElementById('user-session-badge');
         const isRegistered = Boolean(currentAuthUser && !currentAuthUser.isGuest && currentAuthUser.id);
         if (initProfBtn) {
           initProfBtn.style.display = isRegistered ? 'block' : 'none';
-          if (isRegistered) initProfBtn.innerText = `👤 โปรไฟล์ (${currentAuthUser.name || currentAuthUser.id})`;
+          initProfBtn.innerText = '👤 โปรไฟล์';
         }
-        if (badge) {
-          if (!authSessionDecided) {
-            badge.style.display = 'none';
-          } else if (isRegistered) {
-            badge.style.display = 'block';
-            badge.innerHTML = `👤 ${currentAuthUser.name || currentAuthUser.id} (${currentAuthUser.id}) • 📚 ห้องสมุด: <span style="color:#e65100;">${currentAuthUser.libraryScore || 0}</span> คะแนน`;
-          } else {
-            badge.style.display = 'block';
-            badge.innerHTML = `👤 โหมดผู้มาเยือน <a href="javascript:void(0)" onclick="switchAuthAccount()" style="color:#0288d1; margin-left:6px;">เปลี่ยนบัญชี</a>`;
-          }
-        }
-      }
-
-      function executeEntryAction(action) {
-        if (action === 'create') goToCharSelect('create');
-        else if (action === 'join') openJoinRoomModal();
-        else if (action === 'solo') goToCharSelect('solo');
       }
 
       function clearAuthLoginInput() {
         const inp = document.getElementById('authUserIdInput');
         if (inp) inp.value = '';
-        const st = document.getElementById('auth-login-status');
-        if (st) st.style.display = 'none';
         const err = document.getElementById('auth-login-error');
         if (err) { err.style.display = 'none'; err.innerText = ''; }
       }
 
-      function requestEntryAction(action) {
-        if (authSessionDecided) {
-          executeEntryAction(action);
-          return;
-        }
-        pendingEntryAction = action;
+      function openPinLoginModal() {
         clearAuthLoginInput();
+        const gate = document.getElementById('auth-gate-modal');
+        if (gate) gate.style.display = 'none';
         const m = document.getElementById('auth-choice-modal');
         const inp = document.getElementById('authUserIdInput');
         if (m) m.style.display = 'flex';
@@ -2551,19 +2602,23 @@
         const m = document.getElementById('auth-choice-modal');
         if (m) m.style.display = 'none';
         clearAuthLoginInput();
-        pendingEntryAction = null;
+        if (!authSessionDecided) {
+          const gate = document.getElementById('auth-gate-modal');
+          if (gate) gate.style.display = 'flex';
+        }
       }
 
       function proceedAsGuest() {
         currentAuthUser = { isGuest: true };
         authSessionDecided = true;
-        syncAuthUiState();
-        const act = pendingEntryAction;
-        pendingEntryAction = null;
         clearAuthLoginInput();
+        const gate = document.getElementById('auth-gate-modal');
+        if (gate) gate.style.display = 'none';
         const m = document.getElementById('auth-choice-modal');
         if (m) m.style.display = 'none';
-        if (act) executeEntryAction(act);
+        const initSc = document.getElementById('init-screen');
+        if (initSc) initSc.style.display = 'block';
+        syncAuthUiState();
       }
 
       function onAuthIdInput(inp) {
@@ -2581,7 +2636,6 @@
         if (isAuthSubmitting) return;
         const inp = document.getElementById('authUserIdInput');
         const err = document.getElementById('auth-login-error');
-        const st = document.getElementById('auth-login-status');
         const code = inp ? String(inp.value || '').replace(/\D/g, '').slice(0, 4) : '';
         if (inp) inp.value = code;
         if (code.length !== 4) {
@@ -2589,37 +2643,38 @@
           return;
         }
         if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-          if (err) { err.style.display = 'block'; err.innerText = '📡 ไม่มีอินเทอร์เน็ต (เลือก "ผู้มาเยือน" แทนได้)'; }
+          if (err) { err.style.display = 'block'; err.innerText = '📡 ไม่มีอินเทอร์เน็ต กรุณากดยกเลิกแล้วเลือกผู้มาเยือน'; }
           return;
         }
         isAuthSubmitting = true;
         if (err) err.style.display = 'none';
-        if (st) st.style.display = 'block';
         if (inp) inp.disabled = true;
+        showLoadingPopup('🔑 กำลังตรวจสอบรหัส...');
         google.script.run.withSuccessHandler(res => {
           isAuthSubmitting = false;
-          if (st) st.style.display = 'none';
+          hideLoadingPopup();
           if (inp) inp.disabled = false;
           if (res && res.success && res.user) {
             currentAuthUser = Object.assign({ isGuest: false }, res.user);
             authSessionDecided = true;
-            syncAuthUiState();
-            const act = pendingEntryAction;
-            pendingEntryAction = null;
             clearAuthLoginInput();
             const m = document.getElementById('auth-choice-modal');
             if (m) m.style.display = 'none';
+            const gate = document.getElementById('auth-gate-modal');
+            if (gate) gate.style.display = 'none';
+            const initSc = document.getElementById('init-screen');
+            if (initSc) initSc.style.display = 'block';
+            syncAuthUiState();
             showToast(`✅ ยินดีต้อนรับ\n${currentAuthUser.name || currentAuthUser.id}`, 1600);
-            if (act) executeEntryAction(act);
           } else {
             if (err) { err.style.display = 'block'; err.innerText = '❌ ' + ((res && res.msg) || 'ไม่พบรหัสผู้ใช้'); }
             if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 50); }
           }
         }).withFailureHandler(() => {
           isAuthSubmitting = false;
-          if (st) st.style.display = 'none';
+          hideLoadingPopup();
           if (inp) inp.disabled = false;
-          if (err) { err.style.display = 'block'; err.innerText = '📡 เชื่อมต่อไม่ได้ (เลือก "ผู้มาเยือน" แทนได้)'; }
+          if (err) { err.style.display = 'block'; err.innerText = '📡 เชื่อมต่อไม่ได้ กรุณาลองใหม่หรือเลือกผู้มาเยือน'; }
           if (inp) setTimeout(() => inp.focus(), 50);
         }).loginUser(code);
       }
@@ -2638,8 +2693,6 @@
         setTxt('stat-wins', currentAuthUser.wins || 0);
         setTxt('stat-kills', currentAuthUser.kills || 0);
         setTxt('stat-lib-score', currentAuthUser.libraryScore || 0);
-        const gsEl = document.getElementById('stat-game-score');
-        if (gsEl) gsEl.innerText = `⭐ คะแนนจากเกมนี้: ${currentAuthUser.gameScore || 0} คะแนน`;
       }
 
       function openUserProfileModal() {
@@ -2648,12 +2701,16 @@
         const m = document.getElementById('profile-modal');
         if (m) m.style.display = 'flex';
         if (typeof navigator === 'undefined' || navigator.onLine !== false) {
+          showLoadingPopup('👤 กำลังโหลดโปรไฟล์...');
           google.script.run.withSuccessHandler(res => {
+            hideLoadingPopup();
             if (res && res.success && res.user) {
               currentAuthUser = Object.assign({ isGuest: false }, res.user);
               syncAuthUiState();
               renderUserProfileModal();
             }
+          }).withFailureHandler(() => {
+            hideLoadingPopup();
           }).getUserProfile(currentAuthUser.id);
         }
       }
@@ -2698,11 +2755,10 @@
       function saveSelectedAvatar() {
         if (!currentAuthUser || currentAuthUser.isGuest) return;
         if (!pendingAvatarUrl) { closeAvatarPickerModal(); return; }
-        const btn = document.getElementById('saveAvatarBtn');
-        if (btn) { btn.disabled = true; btn.innerText = '⏳ กำลังบันทึก...'; }
         const chosenUrl = pendingAvatarUrl;
+        showLoadingPopup('💾 กำลังบันทึกอวตาร์...');
         google.script.run.withSuccessHandler(res => {
-          if (btn) { btn.disabled = false; btn.innerText = '✅ บันทึก'; }
+          hideLoadingPopup();
           if (res && res.success) {
             currentAuthUser.avatar = chosenUrl;
             renderUserProfileModal();
@@ -2712,7 +2768,7 @@
             showToast('⚠️ บันทึกไม่สำเร็จ', 1400);
           }
         }).withFailureHandler(() => {
-          if (btn) { btn.disabled = false; btn.innerText = '✅ บันทึก'; }
+          hideLoadingPopup();
           currentAuthUser.avatar = chosenUrl;
           renderUserProfileModal();
           closeAvatarPickerModal();
@@ -2720,18 +2776,17 @@
         }).updateUserAvatar(currentAuthUser.id, chosenUrl);
       }
 
-      function switchAuthAccount() {
+      function logoutUserAccount() {
         closeAvatarPickerModal();
         closeUserProfileModal();
         authSessionDecided = false;
         currentAuthUser = null;
         syncAuthUiState();
-        pendingEntryAction = null;
         clearAuthLoginInput();
-        const m = document.getElementById('auth-choice-modal');
-        const inp = document.getElementById('authUserIdInput');
-        if (m) m.style.display = 'flex';
-        if (inp) setTimeout(() => inp.focus(), 80);
+        const initSc = document.getElementById('init-screen');
+        if (initSc) initSc.style.display = 'none';
+        const gate = document.getElementById('auth-gate-modal');
+        if (gate) gate.style.display = 'flex';
       }
 
       function closeCharModal() { document.getElementById('char-detail-modal').style.display = 'none'; }
@@ -2856,7 +2911,7 @@
         }
 
         isLocalSoloMode = false;
-        showLoadingPopup();
+        showLoadingPopup(lobbyMode === 'create' ? '🏰 กำลังสร้างห้อง...' : '🛡️ กำลังเข้าห้อง...');
         if (lobbyMode === 'create') {
           google.script.run.withSuccessHandler(res => {
             hideLoadingPopup();
@@ -2864,8 +2919,8 @@
             if(res && res.success) {
               document.getElementById('char-detail-modal').style.display = 'none';
               myRoomCode = res.roomCode; myPlayerId = res.myId; enterGameRoom(true);
-            } else alert((res && res.msg) || 'สร้างห้องไม่สำเร็จ');
-          }).withFailureHandler(() => { hideLoadingPopup(); resetBtn(); alert('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้'); }).createRoom(payloadChar.name, payloadChar);
+            } else showToast('❌ ' + ((res && res.msg) || 'สร้างห้องไม่สำเร็จ'));
+          }).withFailureHandler(() => { hideLoadingPopup(); resetBtn(); showToast('📡 เชื่อมต่อเซิร์ฟเวอร์ไม่ได้'); }).createRoom(payloadChar.name, payloadChar);
         } else {
           const code = document.getElementById('roomCodeInput').value.trim();
           google.script.run.withSuccessHandler(res => {
@@ -2874,8 +2929,8 @@
             if(res && res.success) {
               document.getElementById('char-detail-modal').style.display = 'none';
               myRoomCode = res.roomCode; myPlayerId = res.myId; enterGameRoom(false);
-            } else alert((res && res.msg) || 'เข้าห้องไม่สำเร็จ');
-          }).withFailureHandler(() => { hideLoadingPopup(); resetBtn(); alert('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้'); }).joinRoom(code, payloadChar.name, payloadChar);
+            } else showToast('❌ ' + ((res && res.msg) || 'เข้าห้องไม่สำเร็จ'));
+          }).withFailureHandler(() => { hideLoadingPopup(); resetBtn(); showToast('📡 เชื่อมต่อเซิร์ฟเวอร์ไม่ได้'); }).joinRoom(code, payloadChar.name, payloadChar);
         }
       }
 
@@ -3141,7 +3196,7 @@
           toggleBgm(true);
           return;
         }
-        showLoadingPopup();
+        showLoadingPopup('🚀 กำลังเริ่มเกม...');
         google.script.run.withSuccessHandler(() => {
           hideLoadingPopup();
           document.getElementById('start-overlay').style.display = 'none';
@@ -3324,34 +3379,28 @@
           let estPts = basePtsTable[myRank] || 0;
           if (isLocalSoloMode) estPts = Math.floor(estPts / 2);
           const matchKey = gameData.matchId || `${myRoomCode || 'room'}_${gameData.round || 1}_${winner ? winner.id : 'w'}`;
-          const scoreBox = document.createElement('div');
-          scoreBox.id = 'victory-user-score-box';
-          scoreBox.style.cssText = 'margin-top:10px; padding:10px 12px; border-radius:12px; background:linear-gradient(135deg,#fff8e1,#ffe082); border:1.5px solid #ffb300; color:#4e342e; font-size:13.5px; font-weight:bold; text-align:center;';
-          scoreBox.innerText = `⏳ กำลังบันทึกอันดับที่ ${myRank} (+${estPts} คะแนน) ลงระบบห้องสมุด...`;
-          container.appendChild(scoreBox);
-
           if (!recordedMatchIds.has(matchKey)) {
             recordedMatchIds.add(matchKey);
             if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-              scoreBox.innerText = `📴 เล่นแบบไม่มีเน็ต: ได้อันดับ ${myRank} (+${estPts} คะแนน) — ไม่สามารถส่งขึ้นชีตได้`;
+              showToast(`📴 ออฟไลน์ อันดับที่ ${myRank}\n(+${estPts} คะแนน ไม่ได้ส่งขึ้นชีต)`, 2400);
             } else {
+              showLoadingPopup('💾 กำลังบันทึกคะแนน...');
               google.script.run.withSuccessHandler(res => {
-                const box = document.getElementById('victory-user-score-box');
+                hideLoadingPopup();
                 if (res && res.success) {
                   if (res.user) {
                     currentAuthUser = Object.assign({ isGuest: false }, res.user);
                     syncAuthUiState();
                   }
-                  if (box) {
-                    const libTot = (res.libraryScore !== undefined) ? res.libraryScore : (currentAuthUser.libraryScore || 0);
-                    box.innerHTML = `✅ อันดับที่ ${myRank} ได้ <b>+${res.pointsEarned !== undefined ? res.pointsEarned : estPts} คะแนน</b>${isLocalSoloMode ? ' (โหมดบอท 50%)' : ''}<br>📚 คะแนนห้องสมุดรวม: <b style="color:#e65100;">${libTot} คะแนน</b>`;
-                  }
-                } else if (box) {
-                  box.innerText = `⚠️ บันทึกคะแนนไม่สำเร็จ: ${(res && res.msg) || 'เกิดข้อผิดพลาด'}`;
+                  const libTot = (res.libraryScore !== undefined) ? res.libraryScore : (currentAuthUser.libraryScore || 0);
+                  const ptsGot = res.pointsEarned !== undefined ? res.pointsEarned : estPts;
+                  showToast(`✅ อันดับที่ ${myRank} (+${ptsGot} คะแนน)\n📚 คะแนนห้องสมุดรวม: ${libTot}`, 2600);
+                } else {
+                  showToast(`⚠️ บันทึกคะแนนไม่สำเร็จ\n${(res && res.msg) || 'เกิดข้อผิดพลาด'}`, 2200);
                 }
               }).withFailureHandler(() => {
-                const box = document.getElementById('victory-user-score-box');
-                if (box) box.innerText = '⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ไม่สามารถบันทึกคะแนนรอบนี้';
+                hideLoadingPopup();
+                showToast('⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้\nไม่สามารถบันทึกคะแนนรอบนี้', 2200);
               }).recordUserMatchResult(currentAuthUser.id, matchKey, myRank, myKills, Boolean(isLocalSoloMode));
             }
           }
@@ -3692,9 +3741,8 @@
           if (evt.damage > 0) parts.push(`💔 ดาเมจ -${evt.damage}`);
           if (evt.bossPower > 0) {
             const rebirthLvl = (gameData && gameData.bossLevels && gameData.bossLevels[i]) ? gameData.bossLevels[i] : 1;
-            const bloodBonus = (gameData && gameData.bloodMoonBonus) ? gameData.bloodMoonBonus : 0;
             const nerf = (gameData && gameData.bossNerfs && gameData.bossNerfs[i]) ? gameData.bossNerfs[i] : 0;
-            const liveBossPower = Math.max(0, (evt.bossPower * rebirthLvl) + bloodBonus - nerf);
+            const liveBossPower = Math.max(0, (evt.bossPower * rebirthLvl) - nerf);
             const lvlNote = rebirthLvl > 1 ? ` <span style="color:#d84315;font-size:13px;">(ระดับ x${rebirthLvl})</span>` : '';
             parts.push(`👹 บอส: <b>${evt.bossName}</b>${lvlNote}`);
             parts.push(`⚡ พลังบอสปัจจุบัน: <b style="color:#e53935;">${liveBossPower}</b> ✨`);
@@ -3759,9 +3807,13 @@
           ? p.items.map(k => itemsConfig[k] ? `${itemsConfig[k].icon} ${itemsConfig[k].name}` : '📦').join(', ')
           : 'ไม่มี';
         const passiveTxt = getSkillDescription(p) || '-';
-        const activeTxt = (p.skill_name && p.skill_name !== '-' && p.skill_name !== 'none')
+        const hasActive = Boolean(p.skill_name && p.skill_name !== '-' && p.skill_name !== 'none');
+        const activeTxt = hasActive
           ? `${p.skill_name}${p.currentCooldown > 0 ? '' : ' (พร้อมใช้)'}`
           : 'ไม่มี';
+        const activeEffCode = p.effect_type || (p.skill_name === 'ควบม้าสีหมอก' ? 'move_boost' : '');
+        const activeDescTxt = hasActive ? getActiveSkillDesc(activeEffCode, p.activeSkillVal) : '';
+        const activeCostTxt = (hasActive && p.activeCost > 0) ? ` (ใช้ ${getEffectiveSkillCost(p)}✨)` : '';
 
         inspectEl.innerHTML =
           `<div style="font-weight:bold; color:#0288d1; font-size:14.5px; margin-bottom:4px;">${dispName}</div>` +
@@ -3769,7 +3821,8 @@
           (badges.length > 0 ? `<div style="margin-top:3px;">🏷️ ${badges.join(' • ')}</div>` : '') +
           `<div style="margin-top:3px;">🎒 <b>ไอเท็ม:</b> ${itemNames}</div>` +
           `<div style="margin-top:3px;">🌟 <b>ติดตัว:</b> ${passiveTxt}</div>` +
-          `<div style="margin-top:3px;">⚡ <b>สกิลพิเศษ:</b> ${activeTxt}</div>`;
+          `<div style="margin-top:3px;">⚡ <b>สกิลพิเศษ:</b> ${activeTxt}${activeCostTxt}</div>` +
+          (activeDescTxt ? `<div style="margin-left:14px; font-size:12px; color:#4a148c; margin-top:2px;">↳ ${activeDescTxt}</div>` : '');
         inspectEl.style.display = 'block';
       }
 
@@ -3875,13 +3928,12 @@
         if (stickIconEl && meUi) stickIconEl.innerText = meUi.lives <= 0 ? '👁️' : '💬';
         if (gameData.status === 'Playing' && turnCountdownTimer) renderTurnCountdownVisual();
 
-        const bloodBonus = gameData.bloodMoonBonus || 0;
         for(let i=1; i<=totalCells; i++) {
             if(cellEvents[i] && cellEvents[i].bossPower > 0) {
                 let tag = document.getElementById('hover-boss-power-'+i);
                 let rebirthLvl = (gameData.bossLevels && gameData.bossLevels[i]) ? gameData.bossLevels[i] : 1;
                 let nerf = (gameData.bossNerfs && gameData.bossNerfs[i]) ? gameData.bossNerfs[i] : 0;
-                let currentBP = Math.max(0, (cellEvents[i].bossPower * rebirthLvl) + bloodBonus - nerf);
+                let currentBP = Math.max(0, (cellEvents[i].bossPower * rebirthLvl) - nerf);
                 if(tag) { tag.innerText = currentBP; if(nerf > 0) tag.style.color = "#ff1744"; else tag.style.color = "white"; }
                 let bToken = document.getElementById('boss-token-'+i);
                 if(bToken) { 
@@ -4441,7 +4493,7 @@
                         let baseB = (evt && evt.bossPower) || 300;
                         let rLvl = (gameData.bossLevels && gameData.bossLevels[me.pos]) ? gameData.bossLevels[me.pos] : 1;
                         let curN = (gameData.bossNerfs && gameData.bossNerfs[me.pos]) ? gameData.bossNerfs[me.pos] : 0;
-                        let curBp = Math.max(0, (baseB * rLvl) + (gameData.bloodMoonBonus || 0) - curN);
+                        let curBp = Math.max(0, (baseB * rLvl) - curN);
                         let cut = Math.floor(curBp / 2);
                         if(!gameData.bossNerfs) gameData.bossNerfs = {}; gameData.bossNerfs[me.pos] = curN + cut;
                         showToast(`ลดพลัง ${bName}\nลงครึ่งหนึ่ง (-${cut}✨)!`); showFloatingAnim(`-${cut}✨`, '#ff1744', me.pos); playSound('hit');
@@ -4909,6 +4961,22 @@
                   else if (ev.type === 'gift_item_all') { if (grantRandomItemToPlayer(p)) showFloatingAnim('🎁', '#ffd54f', p.pos); }
                   else if (ev.type === 'power_drain_all') { const dVal = ev.val || 250; p.power = Math.max(0, p.power - dVal); showFloatingAnim(`-${dVal}✨`, '#e53935', p.pos); }
                   else if (ev.type === 'reduce_dice_all') { p.status = p.status || []; if (!p.status.includes('reduce_dice')) p.status.push('reduce_dice'); showFloatingAnim('🎲-2', '#ff7043', p.pos); }
+                  else if (ev.type === 'solar_eclipse') {
+                    if (p.skillType === 'tax_exempt') {
+                      const bonusTax = p.skillVal || 150;
+                      p.power += bonusTax;
+                      showFloatingAnim(`+${bonusTax}✨`, '#00e676', p.pos);
+                    } else if (p.power > 1000) {
+                      const pct = ev.val > 0 ? Math.min(30, ev.val) : 10;
+                      const tax = Math.floor(p.power * (pct / 100));
+                      p.power = Math.max(0, p.power - tax);
+                      showFloatingAnim(`-${tax}✨🌑`, '#e53935', p.pos);
+                    } else {
+                      const loss = Math.min(p.power, 150);
+                      p.power = Math.max(0, p.power - loss);
+                      showFloatingAnim(`-${loss}✨🌑`, '#e53935', p.pos);
+                    }
+                  }
                   spawnBoardEffect(p.pos, '#ab47bc');
               });
               updateUI(); await delay(500);
@@ -5102,9 +5170,8 @@
               }
               
               let rebirthLvl = (gameData.bossLevels && gameData.bossLevels[me.pos]) ? gameData.bossLevels[me.pos] : 1; let nerf = (gameData.bossNerfs && gameData.bossNerfs[me.pos]) ? gameData.bossNerfs[me.pos] : 0;
-              let bloodBonus = gameData.bloodMoonBonus || 0;
               let bossPowerRef = {
-                val: bossConfig.isSpecial ? (bossConfig.bossPower + bloodBonus) : Math.max(0, (bossConfig.bossPower * rebirthLvl) + bloodBonus - nerf),
+                val: bossConfig.isSpecial ? bossConfig.bossPower : Math.max(0, (bossConfig.bossPower * rebirthLvl) - nerf),
                 basePower: bossConfig.bossPower,
                 isSpecial: Boolean(bossConfig.isSpecial)
               };
@@ -5353,23 +5420,6 @@
         }
         if (wrapped) {
           gameData.round = (gameData.round || 1) + 1;
-          if (gameData.round % 5 === 0) {
-            gameData.bloodMoonBonus = (gameData.bloodMoonBonus || 0) + 200;
-            gameData.players.forEach(p => {
-              if (p.lives <= 0) return;
-              if (p.skillType === 'tax_exempt') {
-                const bonusTax = p.skillVal || 150;
-                p.power += bonusTax;
-                showFloatingAnim(`+${bonusTax}✨`, '#00e676', p.pos);
-              } else if (p.power > 1000 && p.skillType !== 'world_event_immune') {
-                const tax = Math.floor(p.power * 0.1);
-                p.power = Math.max(0, p.power - tax);
-                showFloatingAnim(`-${tax}✨`, '#e53935', p.pos);
-              }
-            });
-            addGameLog(`🌕 <b>จันทรุปราคารอบ ${gameData.round}!</b> บอสเก่งขึ้น +200✨ และเก็บภาษีเวทย์ 10%!`);
-            showToast(`🌕 จันทรุปราคารอบ ${gameData.round}! บอสคลั่งขึ้น!`);
-          }
         }
         gameData.turn = nextTurn;
         const nextP = gameData.players[nextTurn];
@@ -5825,7 +5875,7 @@
                     if (bot.skillType === 'combat_power') bot.power += (bot.skillVal || 100);
                     const rebirthLvl = (gameData.bossLevels && gameData.bossLevels[bot.pos]) ? gameData.bossLevels[bot.pos] : 1;
                     const nerf = (gameData.bossNerfs && gameData.bossNerfs[bot.pos]) ? gameData.bossNerfs[bot.pos] : 0;
-                    const bp = Math.max(0, (evt.bossPower * rebirthLvl) + (gameData.bloodMoonBonus || 0) - nerf);
+                    const bp = Math.max(0, (evt.bossPower * rebirthLvl) - nerf);
                     const bRoll = Math.floor(Math.random() * 6) + 1;
                     const mRoll = Math.floor(Math.random() * 6) + 1;
                     const diceMult = (bot.skillType === 'boss_slayer') ? 200 : 100;
