@@ -228,8 +228,7 @@
       #game-container { position: relative; width: 540px; height: 540px; transform: translate(var(--cam-pan-x), var(--cam-pan-y)) scale(calc(var(--board-scale) * var(--cam-focus-scale))) rotateX(55deg) rotateZ(var(--board-rot)); transform-style: preserve-3d; transition: transform 0.36s cubic-bezier(0.25, 0.8, 0.25, 1); transform-origin: center center;}
       #board-inner, #tokens-container, #bosses-container, #anim-layer { position: absolute; top: 5px; left: 5px; width: 530px; height: 530px; transform-style: preserve-3d; pointer-events: none; }
 
-      .center-dragon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) translateZ(30px) rotateZ(var(--inv-rot)) rotateX(-55deg); width: 300px; transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.35s ease; pointer-events: none; z-index: 50; animation: floatDragon 5s ease-in-out infinite; will-change: transform; }
-      @keyframes floatDragon { 0%, 100% { transform: translate(-50%, -50%) translateZ(30px) rotateZ(var(--inv-rot)) rotateX(-55deg); } 50% { transform: translate(-50%, -50%) translateZ(48px) rotateZ(var(--inv-rot)) rotateX(-55deg); } }
+      .center-dragon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) translateZ(30px) rotateZ(var(--inv-rot)) rotateX(-55deg); width: 300px; transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.35s ease; pointer-events: none; z-index: 50; }
       .center-dragon.naga-start { animation: nagaStartSurge 1.25s cubic-bezier(0.22, 1, 0.36, 1) !important; filter: drop-shadow(0 0 28px #ffd54f) drop-shadow(0 0 54px #ffab00) brightness(1.18); }
       .center-dragon.naga-world { animation: nagaWorldSurge 1.45s cubic-bezier(0.22, 1, 0.36, 1) !important; filter: drop-shadow(0 0 32px #e040fb) drop-shadow(0 0 60px #00e5ff) hue-rotate(14deg) brightness(1.2); }
       @keyframes nagaStartSurge { 0% { transform: translate(-50%, -50%) translateZ(30px) rotateZ(var(--inv-rot)) rotateX(-55deg) scale(1); } 35% { transform: translate(-50%, -50%) translateZ(92px) rotateZ(var(--inv-rot)) rotateX(-55deg) scale(1.22); } 100% { transform: translate(-50%, -50%) translateZ(30px) rotateZ(var(--inv-rot)) rotateX(-55deg) scale(1); } }
@@ -385,7 +384,7 @@
       .countdown-ring-svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none; z-index: 2; display: none; }
       .avatar-ring-wrap.has-countdown .countdown-ring-svg { display: block; }
       .countdown-track { fill: none; stroke: rgba(0,0,0,0.12); stroke-width: 4.5; }
-      .countdown-progress { fill: none; stroke: #00e676; stroke-width: 4.5; stroke-linecap: round; transition: stroke-dashoffset 0.35s linear, stroke 0.35s ease; }
+      .countdown-progress { fill: none; stroke: #00e676; stroke-width: 4.5; stroke-linecap: round; transition: stroke-dashoffset 0.95s linear, stroke 0.35s ease; }
       .countdown-sec-badge { display: none !important; }
       .avatar-ring-wrap.has-countdown .countdown-sec-badge { display: none !important; }
       .avatar-ring-wrap.urgent-countdown { animation: urgentRingPulse 0.65s ease-in-out infinite alternate; }
@@ -642,6 +641,8 @@
         #start-overlay h1 { font-size: 32px !important; }
         #turn-announcer { font-size: 26px; padding: 16px 24px; width: 84vw; z-index: 5500; }
         .dice-number { font-size: 100px !important; width: 100px !important; line-height: 100px !important; }
+        #loading-modal { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(14, 16, 38, 0.72); }
+        .token img, .boss-token img, .loading-mascot img { filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45)); }
       }
 
       /* ========================================================= */
@@ -1240,6 +1241,47 @@
       let remoteFxQueue = [];
       let isRemoteFxPlaying = false;
       let lastQueuedVersion = null;
+      const seenRollIds = new Set();
+      const seenBroadcastIds = new Set();
+      const seenCombatIds = new Set();
+      const seenDeathIds = new Set();
+      const seenStickerIds = new Set();
+
+      function clearSeenEventSets() {
+        seenRollIds.clear();
+        seenBroadcastIds.clear();
+        seenCombatIds.clear();
+        seenDeathIds.clear();
+        seenStickerIds.clear();
+      }
+
+      function markEventSeen(setObj, id) {
+        if (!id) return;
+        setObj.add(id);
+        if (setObj.size > 80) {
+          const first = setObj.values().next().value;
+          if (first !== undefined) setObj.delete(first);
+        }
+      }
+
+      function isEventUnseen(setObj, id) {
+        return Boolean(id && !setObj.has(id));
+      }
+
+      function recordCurrentSnapshotEvents(data) {
+        if (!data) return;
+        if (data.lastRollEvent && data.lastRollEvent.id) { lastSeenRollId = data.lastRollEvent.id; markEventSeen(seenRollIds, data.lastRollEvent.id); }
+        if (data.broadcast && data.broadcast.id) { lastBroadcastId = data.broadcast.id; markEventSeen(seenBroadcastIds, data.broadcast.id); }
+        if (data.lastCombatEvent && data.lastCombatEvent.id) { lastSeenCombatId = data.lastCombatEvent.id; markEventSeen(seenCombatIds, data.lastCombatEvent.id); }
+        if (data.lastDeath && data.lastDeath.id) { lastSeenDeathId = data.lastDeath.id; markEventSeen(seenDeathIds, data.lastDeath.id); }
+        if (data.lastStickerEvent && data.lastStickerEvent.id) { lastSeenStickerId = data.lastStickerEvent.id; markEventSeen(seenStickerIds, data.lastStickerEvent.id); }
+      }
+
+      function isLocallyControlledActor(pId) {
+        if (pId === myPlayerId) return true;
+        const actor = gameData && gameData.players ? gameData.players.find(x => x.id === pId) : null;
+        return Boolean(actor && actor.isBot && isBotController());
+      }
 
       try {
         if (window.firebase && typeof window.firebase.initializeApp === 'function') {
@@ -1248,7 +1290,10 @@
           }
           fbDb = window.firebase.database();
           try {
-            fbDb.ref('.info/connected').on('value', s => { isFbConnected = Boolean(s && s.val()); });
+            fbDb.ref('.info/connected').on('value', s => {
+              isFbConnected = Boolean(s && s.val());
+              if (isFbConnected) clearTimeout(pollingTimer);
+            });
           } catch (e) {}
         }
       } catch (e) { console.warn('Firebase init skipped:', e); }
@@ -1268,6 +1313,7 @@
       function fbPushLiveState(reason = '') {
         if (!fbDb || isLocalSoloMode || !myRoomCode || !gameData) return;
         try {
+          recordCurrentSnapshotEvents(gameData);
           gameData.v = Math.max(Number(gameData.v) || 0, Number(lastStateVersion) || 0, Number(lastQueuedVersion) || 0) + 1;
           lastStateVersion = gameData.v;
           lastQueuedVersion = gameData.v;
@@ -1307,8 +1353,9 @@
         fbRoomStickerCb = snap => {
           try {
             const st = snap && snap.val ? snap.val() : null;
-            if (!st || !st.id || st.id === lastSeenStickerId) return;
+            if (!st || !st.id || !isEventUnseen(seenStickerIds, st.id)) return;
             lastSeenStickerId = st.id;
+            markEventSeen(seenStickerIds, st.id);
             if (st.pId !== myPlayerId) {
               showStickerBubble(st);
             }
@@ -1322,7 +1369,7 @@
             const val = snap && snap.val ? snap.val() : null;
             if (!val || !val.data) return;
             const nextV = Number(val.data.v || val.v || 0);
-            if (val.updatedBy === myPlayerId && nextV <= Number(lastStateVersion || 0)) return;
+            if (val.updatedBy === myPlayerId && gameData) return;
             if (isMyTurnProcessing && val.updatedBy === myPlayerId) return;
             if (lastQueuedVersion !== null && nextV <= Number(lastQueuedVersion) && val.status === (gameData && gameData.status)) return;
             handleRemoteRoomPayload({ status: val.status, data: val.data }, true);
@@ -2027,7 +2074,7 @@
 
       function applyClothSkinToElement(imgEl, imgUrl, skinFilter) {
         if (!imgEl || !imgUrl) return;
-        imgEl.style.filter = 'none';
+        if (imgEl.style.filter !== 'none') imgEl.style.filter = 'none';
         const spec = extractSkinSpec(skinFilter);
         if (!spec) {
           imgEl.removeAttribute('data-skin-key');
@@ -2552,9 +2599,18 @@
         if (document.hidden) {
           if (audioCtx && audioCtx.state === 'running') audioCtx.suspend().catch(() => {});
           if (bgm && isBgmPlaying && !bgm.paused) { bgmPausedByHide = true; bgm.pause(); }
+          if (turnCountdownTimer) { clearInterval(turnCountdownTimer); turnCountdownTimer = null; }
         } else {
           if (bgmPausedByHide && bgm && isBgmPlaying) { bgmPausedByHide = false; bgm.play().catch(() => {}); }
-          if (myRoomCode && !isMyTurnProcessing) {
+          if (gameData && gameData.status === 'Playing' && turnCountdownTurnKey && !turnCountdownTimer) {
+            renderTurnCountdownVisual();
+            turnCountdownTimer = setInterval(() => {
+              if (!gameData || gameData.status !== 'Playing') { stopTurnCountdown(); return; }
+              if (document.hidden) return;
+              renderTurnCountdownVisual();
+            }, 1000);
+          }
+          if (myRoomCode && !isMyTurnProcessing && !(fbDb && isFbConnected)) {
             clearTimeout(pollingTimer);
             fetchGameState();
           }
@@ -3086,6 +3142,7 @@
         myRoomCode = ''; myPlayerId = -1; gameData = null; prevDataStr = '';
         isMyTurnProcessing = false; isAnnouncingTurn = false; isPollInFlight = false; pollStartedAt = 0; lastStateVersion = null; lastQueuedVersion = null; activeTurnId = -1;
         lastSeenRollId = 0; lastBroadcastId = 0; lastSeenCombatId = 0; lastSeenDeathId = 0; lastSeenStickerId = 0;
+        clearSeenEventSets();
         activeStickerBubble = null;
         lastDeathPromise = null;
         popupQueue.length = 0; isPopupShowing = false;
@@ -3123,6 +3180,24 @@
           if (addLocalBotPlayer()) {
             showToast('🤖 เพิ่มบอทเข้าร่วมห้องแล้ว!');
             fetchGameState();
+          } else {
+            showToast('ห้องนี้เต็มแล้ว (สูงสุด 4 คน)');
+          }
+          return;
+        }
+        if (fbDb && isFbConnected && gameData && gameData.status === 'Waiting') {
+          if (addLocalBotPlayer()) {
+            prevDataStr = JSON.stringify(gameData);
+            fbPushLiveState('add_bot');
+            showToast('🤖 เพิ่มบอทเข้าร่วมห้องแล้ว!');
+            if (document.getElementById('start-overlay').style.display === 'flex') {
+              let pNames = gameData.players.map(p => p.isBot ? `🤖 ${String(p.name || '').replace(/^(?:🤖\s*)+/g, '')}` : `🙋 ${p.name}`).join('<br>');
+              document.getElementById('lobby-players').innerHTML = "<b>ผู้เล่นในห้อง (" + gameData.players.length + "/4):</b><br>" + pNames;
+              const addBotBtn = document.getElementById('addBotBtn');
+              if (addBotBtn) addBotBtn.style.display = (myPlayerId === 0 && gameData.players.length < 4) ? 'inline-block' : 'none';
+            }
+            updateUI();
+            google.script.run.withSuccessHandler(() => {}).withFailureHandler(() => {}).updateGameState(myRoomCode, JSON.stringify(gameData));
           } else {
             showToast('ห้องนี้เต็มแล้ว (สูงสุด 4 คน)');
           }
@@ -3299,7 +3374,10 @@
       }
       function showStickerBubble(ev) {
         if (!ev) return;
-        if (ev.id) lastSeenStickerId = ev.id;
+        if (ev.id) {
+          lastSeenStickerId = ev.id;
+          markEventSeen(seenStickerIds, ev.id);
+        }
         activeStickerBubble = Object.assign({}, ev, { expiresAt: Date.now() + 2450 });
         spawnStickerSwarm(ev.emoji || '✨');
         renderActiveStickerBubble();
@@ -3330,9 +3408,11 @@
         updateUI();
         if (!isLocalSoloMode) {
           fbPushSticker(myRoomCode, stEvt);
-          google.script.run.withSuccessHandler(res => {
-            if (res && !res.success && res.msg) showToast(res.msg);
-          }).sendSticker(myRoomCode, myPlayerId, emoji, label);
+          if (!(fbDb && isFbConnected)) {
+            google.script.run.withSuccessHandler(res => {
+              if (res && !res.success && res.msg) showToast(res.msg);
+            }).sendSticker(myRoomCode, myPlayerId, emoji, label);
+          }
         }
       };
       
@@ -3350,6 +3430,8 @@
           } 
           lastStateVersion = null;
           lastQueuedVersion = null;
+          lastSeenRollId = 0; lastBroadcastId = 0; lastSeenCombatId = 0; lastSeenDeathId = 0; lastSeenStickerId = 0;
+          clearSeenEventSets();
           remoteFxQueue = [];
           isRemoteFxPlaying = false;
           startFirebaseRoomSync(myRoomCode);
@@ -3367,6 +3449,31 @@
           document.getElementById('start-overlay').style.display = 'none';
           prevDataStr = JSON.stringify(gameData);
           fetchGameState();
+          toggleBgm(true);
+          return;
+        }
+        if (fbDb && isFbConnected && gameData) {
+          (gameData.players || []).forEach(p => {
+            if (!p.buffsInitialized) {
+              p.buffsInitialized = true;
+              if (p.skillType === 'start_shield') p.shield = true;
+              if (p.skillType === 'start_item') {
+                const ri = getRandomItemKey();
+                if (ri) p.items.push(ri);
+              }
+            }
+          });
+          gameData.status = 'Playing';
+          addGameLog('🚀 เกมเริ่มแล้ว! ขอให้โชคดี');
+          prevDataStr = JSON.stringify(gameData);
+          fbPushLiveState('start');
+          waitMsg.style.display = "none";
+          document.getElementById('start-overlay').style.display = 'none';
+          clearTimeout(pollingTimer);
+          isPollInFlight = false;
+          updateUI();
+          dispatchCurrentTurn();
+          google.script.run.withSuccessHandler(() => {}).withFailureHandler(() => {}).startGame(myRoomCode);
           toggleBgm(true);
           return;
         }
@@ -3475,8 +3582,9 @@
         renderTurnCountdownVisual();
         turnCountdownTimer = setInterval(() => {
           if (!gameData || gameData.status !== 'Playing') { stopTurnCountdown(); return; }
+          if (document.hidden) return;
           renderTurnCountdownVisual();
-        }, 450);
+        }, 1000);
       }
 
       function showVictoryScreen(winner) {
@@ -3586,7 +3694,8 @@
 
       function scheduleNextPoll(delayMs) {
         clearTimeout(pollingTimer);
-        if (isMyTurnProcessing || document.hidden) return;
+        if (isLocalSoloMode || isMyTurnProcessing || document.hidden) return;
+        if (fbDb && isFbConnected) return;
         pollingTimer = setTimeout(() => fetchGameState(false), delayMs);
       }
 
@@ -3611,9 +3720,11 @@
           isMyTurnProcessing = false;
           updateUI();
           dispatchCurrentTurn();
-          google.script.run.withSuccessHandler(res => {
-            if (res && res.v) lastStateVersion = Math.max(Number(lastStateVersion) || 0, Number(res.v) || 0);
-          }).withFailureHandler(() => {}).updateGameState(myRoomCode, JSON.stringify(gameData));
+          if (gameData && gameData.status === 'Finished') {
+            google.script.run.withSuccessHandler(res => {
+              if (res && res.v) lastStateVersion = Math.max(Number(lastStateVersion) || 0, Number(res.v) || 0);
+            }).withFailureHandler(() => {}).updateGameState(myRoomCode, JSON.stringify(gameData));
+          }
           return;
         }
         if (showLoader) showLoadingPopup();
@@ -3741,6 +3852,9 @@
 
       async function replayRemoteSnapshot(snap) {
         if (!snap || !myRoomCode) return;
+        if (prevDataStr && gameData && gameData.v && snap.v && Number(snap.v) <= Number(gameData.v) && snap.status === gameData.status) {
+          return;
+        }
         const oldData = prevDataStr ? JSON.parse(prevDataStr) : null;
         if (gameData) {
           gameData.logs = snap.logs || [];
@@ -3748,16 +3862,18 @@
           if (remoteLogEl) remoteLogEl.innerHTML = gameData.logs.length > 0 ? gameData.logs.join('') : '-';
         }
 
-        if (snap.lastStickerEvent && snap.lastStickerEvent.id !== lastSeenStickerId) {
+        if (snap.lastStickerEvent && isEventUnseen(seenStickerIds, snap.lastStickerEvent.id)) {
           const st = snap.lastStickerEvent;
           lastSeenStickerId = st.id;
+          markEventSeen(seenStickerIds, st.id);
           if (st.pId !== myPlayerId) showStickerBubble(st);
         }
 
-        if (snap.lastRollEvent && snap.lastRollEvent.id !== lastSeenRollId) {
+        if (snap.lastRollEvent && isEventUnseen(seenRollIds, snap.lastRollEvent.id)) {
           const re = snap.lastRollEvent;
           lastSeenRollId = re.id;
-          if (re.pId !== myPlayerId) {
+          markEventSeen(seenRollIds, re.id);
+          if (!isLocallyControlledActor(re.pId)) {
             await playAnimatedDiceStage(re.r1, re.r2 || 0, re.bonus || 0, re.penalty || 0, `🎲 ${re.name}\nกำลังทอยเต๋า...`, false, null, re.r1 === 6);
             await delay(320);
           }
@@ -3766,7 +3882,7 @@
         if (oldData && snap.status === 'Playing') {
           for (const p of (snap.players || [])) {
             const op = (oldData.players || []).find(x => x.id === p.id);
-            if (op && p.lives > 0 && op.lives > 0 && p.pos !== op.pos && p.id !== myPlayerId) {
+            if (op && p.lives > 0 && op.lives > 0 && p.pos !== op.pos && !isLocallyControlledActor(p.id)) {
               const fwdDist = ((p.pos - op.pos) % totalCells + totalCells) % totalCells;
               if (fwdDist > 0 && fwdDist <= 12) {
                 let curPos = op.pos;
@@ -3783,20 +3899,22 @@
           }
         }
 
-        if (snap.broadcast && snap.broadcast.id !== lastBroadcastId) {
+        if (snap.broadcast && isEventUnseen(seenBroadcastIds, snap.broadcast.id)) {
           const bc = snap.broadcast;
           lastBroadcastId = bc.id;
-          if (bc.pId !== myPlayerId) {
+          markEventSeen(seenBroadcastIds, bc.id);
+          if (!isLocallyControlledActor(bc.pId)) {
             if (inferActionCategory(bc) === 'world') triggerCenterNagaEffect('world');
             await playBroadcastCutscene(bc);
             await delay(220);
           }
         }
 
-        if (snap.lastCombatEvent && snap.lastCombatEvent.id !== lastSeenCombatId) {
+        if (snap.lastCombatEvent && isEventUnseen(seenCombatIds, snap.lastCombatEvent.id)) {
           const ce = snap.lastCombatEvent;
           lastSeenCombatId = ce.id;
-          if (ce.pId !== myPlayerId) {
+          markEventSeen(seenCombatIds, ce.id);
+          if (!isLocallyControlledActor(ce.pId)) {
             await playPvPCutscene(ce.leftIcon, ce.rightIcon, ce.leftSkin || '', ce.rightSkin || '', '');
             if (ce.summary) await showStepPopup(ce.summary, 1550);
             await delay(320);
@@ -3826,9 +3944,10 @@
         prevDataStr = JSON.stringify(gameData);
         updateUI();
 
-        if (snap.lastDeath && snap.lastDeath.id !== lastSeenDeathId) {
+        if (snap.lastDeath && isEventUnseen(seenDeathIds, snap.lastDeath.id)) {
           const deathObj = snap.lastDeath;
           lastSeenDeathId = deathObj.id;
+          markEventSeen(seenDeathIds, deathObj.id);
           await showDeathPopup(deathObj);
           await delay(300);
         }
@@ -3845,7 +3964,7 @@
         try {
           const incoming = JSON.parse(JSON.stringify(res.data));
           const incomingV = Number(incoming.v || 0);
-          if (fromFirebase && lastQueuedVersion !== null && incomingV > 0 && incomingV <= Number(lastQueuedVersion) && incoming.status === (gameData && gameData.status)) {
+          if (lastQueuedVersion !== null && incomingV > 0 && incomingV <= Number(lastQueuedVersion) && incoming.status === (gameData && gameData.status)) {
             return;
           }
           lastQueuedVersion = Math.max(Number(lastQueuedVersion) || 0, incomingV);
@@ -3876,11 +3995,7 @@
             const remoteLogEl = document.getElementById('sys-log');
             if (remoteLogEl) remoteLogEl.innerHTML = gameData.logs.length > 0 ? gameData.logs.join('') : '-';
             if (incoming.status === 'Playing' || incoming.status === 'Finished') {
-              if (incoming.lastRollEvent) lastSeenRollId = incoming.lastRollEvent.id;
-              if (incoming.broadcast) lastBroadcastId = incoming.broadcast.id;
-              if (incoming.lastCombatEvent) lastSeenCombatId = incoming.lastCombatEvent.id;
-              if (incoming.lastDeath) lastSeenDeathId = incoming.lastDeath.id;
-              if (incoming.lastStickerEvent) lastSeenStickerId = incoming.lastStickerEvent.id;
+              recordCurrentSnapshotEvents(incoming);
             }
             let me = gameData.players ? gameData.players[myPlayerId] : null;
             if (me && !me.buffsInitialized && gameData.status === 'Playing') {
@@ -3926,6 +4041,10 @@
         }
         if (isPollInFlight && (Date.now() - pollStartedAt) > 16000) {
           isPollInFlight = false;
+        }
+        if (!syncToFb && fbDb && isFbConnected) {
+          clearTimeout(pollingTimer);
+          return;
         }
         if (!syncToFb && (isMyTurnProcessing || isPollInFlight || isAnnouncingTurn)) {
           if (!document.hidden) scheduleNextPoll((fbDb && isFbConnected) ? 6000 : 2000);
@@ -4198,7 +4317,15 @@
           const tImg = token.querySelector('img');
           if (tImg) applyClothSkinToElement(tImg, p.icon, p.skinFilter);
           token.classList.toggle('active-token-turn', gameData.turn === p.id);
-          if(!token.classList.contains('hopping')) { let coords = getCellCoords(p.pos); let offsetLeft = (p.id % 2 === 0) ? 7 : -7; let offsetTop = (p.id < 2) ? 7 : -7; token.style.top = (coords.row * CELL_SIZE) + offsetTop + 'px'; token.style.left = (coords.col * CELL_SIZE) + offsetLeft + 'px'; }
+          if(!token.classList.contains('hopping')) {
+            let coords = getCellCoords(p.pos);
+            let offsetLeft = (p.id % 2 === 0) ? 7 : -7;
+            let offsetTop = (p.id < 2) ? 7 : -7;
+            const nextTop = (coords.row * CELL_SIZE) + offsetTop + 'px';
+            const nextLeft = (coords.col * CELL_SIZE) + offsetLeft + 'px';
+            if (token.style.top !== nextTop) token.style.top = nextTop;
+            if (token.style.left !== nextLeft) token.style.left = nextLeft;
+          }
         });
       }
 
@@ -4298,9 +4425,11 @@
               prevDataStr = JSON.stringify(gameData);
               if (!isLocalSoloMode) {
                 fbPushLiveState('active_skill');
-                google.script.run.withSuccessHandler(r => {
-                  if (r && r.v) lastStateVersion = Math.max(Number(lastStateVersion) || 0, Number(r.v) || 0);
-                }).withFailureHandler(() => {}).updateGameState(myRoomCode, JSON.stringify(gameData));
+                if (!(fbDb && isFbConnected) || gameData.status === 'Finished') {
+                  google.script.run.withSuccessHandler(r => {
+                    if (r && r.v) lastStateVersion = Math.max(Number(lastStateVersion) || 0, Number(r.v) || 0);
+                  }).withFailureHandler(() => {}).updateGameState(myRoomCode, JSON.stringify(gameData));
+                }
               }
               updateUI();
               await playBroadcastCutscene(bcast);
@@ -4451,9 +4580,11 @@
         } else {
           updateUI();
           fbPushLiveState('drop_item');
-          google.script.run.withSuccessHandler(res => {
-            if (res && res.v) lastStateVersion = Math.max(Number(lastStateVersion) || 0, Number(res.v) || 0);
-          }).updateGameState(myRoomCode, JSON.stringify(gameData));
+          if (!(fbDb && isFbConnected) || gameData.status === 'Finished') {
+            google.script.run.withSuccessHandler(res => {
+              if (res && res.v) lastStateVersion = Math.max(Number(lastStateVersion) || 0, Number(res.v) || 0);
+            }).updateGameState(myRoomCode, JSON.stringify(gameData));
+          }
         }
       };
 
@@ -4968,6 +5099,7 @@
         const rollEvt = { id: Date.now(), pId: myPlayerId, name: me.name, r1: baseRoll1, r2: baseRoll2, total: totalRoll, bonus: bonus, penalty: penalty };
         gameData.lastRollEvent = rollEvt;
         lastSeenRollId = rollEvt.id;
+        markEventSeen(seenRollIds, rollEvt.id);
         syncLiveTurnStep('roll');
 
         await playAnimatedDiceStage(baseRoll1, baseRoll2, bonus, penalty, `🎲 ${me.name}\nกำลังทอยเต๋า...`, false, me);
@@ -6059,6 +6191,7 @@
               const botRollEvt = { id: Date.now(), pId: bot.id, name: botDisp, r1: r1, r2: r2, total: steps, bonus: bonus, penalty: penalty };
               gameData.lastRollEvent = botRollEvt;
               lastSeenRollId = botRollEvt.id;
+              markEventSeen(seenRollIds, botRollEvt.id);
               syncLiveTurnStep('bot_roll');
               await playAnimatedDiceStage(r1, r2, bonus, penalty, `🎲 ${botDisp}\nกำลังทอยเต๋า...`, true, bot);
               addGameLog(`🎲 <b>${botDisp}</b> ทอยได้ ${steps} แต้ม`);
@@ -6183,6 +6316,7 @@
                     const botPvpCe = { id: Date.now(), pId: bot.id, leftIcon: bot.icon, rightIcon: op.icon, leftSkin: bot.skinFilter || '', rightSkin: op.skinFilter || '', summary: botPvpOutcome };
                     gameData.lastCombatEvent = botPvpCe;
                     lastSeenCombatId = botPvpCe.id;
+                    markEventSeen(seenCombatIds, botPvpCe.id);
                     syncLiveTurnStep('combat');
                     await playPvPCutscene(bot.icon, op.icon, bot.skinFilter, op.skinFilter, '');
                     await showStepPopup(botPvpOutcome, 1550);
