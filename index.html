@@ -1277,6 +1277,27 @@
         if (data.lastStickerEvent && data.lastStickerEvent.id) { lastSeenStickerId = data.lastStickerEvent.id; markEventSeen(seenStickerIds, data.lastStickerEvent.id); }
       }
 
+      function normalizeGameData(gd) {
+        if (!gd || typeof gd !== 'object') return gd;
+        if (!Array.isArray(gd.logs)) gd.logs = [];
+        if (!gd.bossLevels || typeof gd.bossLevels !== 'object') gd.bossLevels = {};
+        if (!gd.bossNerfs || typeof gd.bossNerfs !== 'object') gd.bossNerfs = {};
+        if (!Array.isArray(gd.players)) {
+          gd.players = (gd.players && typeof gd.players === 'object') ? Object.values(gd.players) : [];
+        }
+        gd.players.forEach((p, idx) => {
+          if (!p || typeof p !== 'object') return;
+          if (p.id === undefined || p.id === null) p.id = idx;
+          if (!Array.isArray(p.items)) p.items = (p.items && typeof p.items === 'object') ? Object.values(p.items) : [];
+          if (!Array.isArray(p.status)) p.status = (p.status && typeof p.status === 'object') ? Object.values(p.status) : [];
+          if (p.lives === undefined) p.lives = 3;
+          if (p.maxLives === undefined) p.maxLives = 3;
+          if (p.pos === undefined) p.pos = 1;
+          if (p.power === undefined) p.power = 0;
+        });
+        return gd;
+      }
+
       function isLocallyControlledActor(pId) {
         if (pId === myPlayerId) return true;
         const actor = gameData && gameData.players ? gameData.players.find(x => x.id === pId) : null;
@@ -1369,6 +1390,7 @@
             const val = snap && snap.val ? snap.val() : null;
             if (!val || !val.data) return;
             const nextV = Number(val.data.v || val.v || 0);
+            if (!gameData && isPollInFlight && val.status === 'Finished') return;
             if (val.updatedBy === myPlayerId && gameData) return;
             if (isMyTurnProcessing && val.updatedBy === myPlayerId) return;
             if (lastQueuedVersion !== null && nextV <= Number(lastQueuedVersion) && val.status === (gameData && gameData.status)) return;
@@ -3197,6 +3219,7 @@
               if (addBotBtn) addBotBtn.style.display = (myPlayerId === 0 && gameData.players.length < 4) ? 'inline-block' : 'none';
             }
             updateUI();
+            dispatchCurrentTurn();
             google.script.run.withSuccessHandler(() => {}).withFailureHandler(() => {}).updateGameState(myRoomCode, JSON.stringify(gameData));
           } else {
             showToast('ห้องนี้เต็มแล้ว (สูงสุด 4 คน)');
@@ -3434,16 +3457,20 @@
           clearSeenEventSets();
           remoteFxQueue = [];
           isRemoteFxPlaying = false;
+          if (isHost && fbDb && myRoomCode) {
+            try { fbDb.ref('rooms/' + String(myRoomCode).trim()).remove().catch(() => {}); } catch (e) {}
+          }
           startFirebaseRoomSync(myRoomCode);
           fetchGameState(true); 
       }
 
-      function requestStartGame() {
+      function requestStartGame(waitTries = 0) {
         const startBtn = document.getElementById('giantStartBtn');
         const waitMsg = document.getElementById('waiting-host-msg');
         startBtn.style.display = "none";
         waitMsg.style.display = "block";
         if (isLocalSoloMode && gameData) {
+          normalizeGameData(gameData);
           gameData.status = 'Playing';
           addGameLog('🚀 เกมเริ่มแล้ว! ขอให้โชคดี');
           document.getElementById('start-overlay').style.display = 'none';
@@ -3452,8 +3479,16 @@
           toggleBgm(true);
           return;
         }
+        if (!isLocalSoloMode && !gameData && waitTries < 20) {
+          waitMsg.innerText = '⏳ กำลังเตรียมห้อง...';
+          setTimeout(() => requestStartGame(waitTries + 1), 250);
+          return;
+        }
         if (fbDb && isFbConnected && gameData) {
+          normalizeGameData(gameData);
           (gameData.players || []).forEach(p => {
+            if (!Array.isArray(p.items)) p.items = [];
+            if (!Array.isArray(p.status)) p.status = [];
             if (!p.buffsInitialized) {
               p.buffsInitialized = true;
               if (p.skillType === 'start_shield') p.shield = true;
@@ -3479,8 +3514,16 @@
         }
         const origWaitText = waitMsg.innerText;
         waitMsg.innerText = '🚀 กำลังเริ่มเกม...';
-        google.script.run.withSuccessHandler(() => {
+        google.script.run.withSuccessHandler(ok => {
+          if (ok === false) {
+            waitMsg.innerText = origWaitText;
+            startBtn.style.display = "inline-block";
+            waitMsg.style.display = "none";
+            showToast("⏳ เซิร์ฟเวอร์กำลังยุ่ง กรุณากดเริ่มเกมอีกครั้ง");
+            return;
+          }
           waitMsg.innerText = origWaitText;
+          waitMsg.style.display = "none";
           document.getElementById('start-overlay').style.display = 'none';
           lastStateVersion = null;
           lastQueuedVersion = null;
@@ -3852,6 +3895,7 @@
 
       async function replayRemoteSnapshot(snap) {
         if (!snap || !myRoomCode) return;
+        normalizeGameData(snap);
         if (prevDataStr && gameData && gameData.v && snap.v && Number(snap.v) <= Number(gameData.v) && snap.status === gameData.status) {
           return;
         }
@@ -3962,24 +4006,12 @@
         if (isMyTurnProcessing && gameData) return;
 
         try {
-          const incoming = JSON.parse(JSON.stringify(res.data));
+          const incoming = normalizeGameData(JSON.parse(JSON.stringify(res.data)));
           const incomingV = Number(incoming.v || 0);
           if (lastQueuedVersion !== null && incomingV > 0 && incomingV <= Number(lastQueuedVersion) && incoming.status === (gameData && gameData.status)) {
             return;
           }
           lastQueuedVersion = Math.max(Number(lastQueuedVersion) || 0, incomingV);
-
-          if (!fromFirebase && syncToFb && fbDb) {
-            try {
-              fbDb.ref('rooms/' + myRoomCode + '/state').set({
-                v: lastQueuedVersion || 1,
-                status: incoming.status || 'Waiting',
-                data: JSON.parse(JSON.stringify(incoming)),
-                updatedBy: myPlayerId,
-                updatedAt: Date.now()
-              }).catch(() => {});
-            } catch (e) {}
-          }
 
           if (document.getElementById('start-overlay').style.display === 'flex') {
             let pNames = (incoming.players || []).map(p => p.isBot ? `🤖 ${String(p.name || '').replace(/^(?:🤖\s*)+/g, '')}` : `🙋 ${p.name}`).join('<br>');
@@ -4001,11 +4033,39 @@
             if (me && !me.buffsInitialized && gameData.status === 'Playing') {
               me.buffsInitialized = true;
               if (me.skillType === 'start_shield') { me.shield = true; }
+              if (me.skillType === 'start_item') {
+                if (!Array.isArray(me.items)) me.items = [];
+                const ri = getRandomItemKey();
+                if (ri) me.items.push(ri);
+              }
             }
             prevDataStr = JSON.stringify(gameData);
+            if (!fromFirebase && syncToFb && fbDb) {
+              try {
+                fbDb.ref('rooms/' + myRoomCode + '/state').set({
+                  v: lastQueuedVersion || 1,
+                  status: incoming.status || 'Waiting',
+                  data: JSON.parse(JSON.stringify(incoming)),
+                  updatedBy: myPlayerId,
+                  updatedAt: Date.now()
+                }).catch(() => {});
+              } catch (e) {}
+            }
             updateUI();
             if (!isRemoteFxPlaying) dispatchCurrentTurn();
             return;
+          }
+
+          if (!fromFirebase && syncToFb && fbDb) {
+            try {
+              fbDb.ref('rooms/' + myRoomCode + '/state').set({
+                v: lastQueuedVersion || 1,
+                status: incoming.status || 'Waiting',
+                data: JSON.parse(JSON.stringify(incoming)),
+                updatedBy: myPlayerId,
+                updatedAt: Date.now()
+              }).catch(() => {});
+            } catch (e) {}
           }
 
           enqueueRemoteFx(async () => {
@@ -4233,18 +4293,21 @@
       }
 
       function updateUI() {
+        if (!gameData || !Array.isArray(gameData.players)) return;
         const ui = document.getElementById('corner-ui'); ui.innerHTML = '';
         const bountyId = getBountyLeaderId();
         gameData.players.forEach((p, idx) => {
+          const pItems = Array.isArray(p.items) ? p.items : (p.items = []);
+          if (!Array.isArray(p.status)) p.status = [];
           let isTurn = gameData.turn === p.id ? 'active-turn' : ''; let crownBadge = (p.id === bountyId) ? '👑' : ''; let shieldBadge = p.shield ? '🛡️' : ''; let evadeBadge = p.evade ? '🥷' : ''; let immuneBadge = p.immune ? '🌟' : ''; let reflectBadge = p.reflect ? '🪞' : ''; let silenceBadge = (p.silenced && p.silenced > 0) ? '🤐' : '';
           let hearts = '❤️'.repeat(Math.max(0, p.lives)) + '🖤'.repeat(Math.max(0, p.maxLives - p.lives)); 
           
           let itemsHtml = '<div class="item-container">'; let maxCap = p.skillType === 'extra_item_slot' ? 4 : 3;
           for(let i=0; i<maxCap; i++) { 
-              if(p.items[i]) { 
+              if(pItems[i]) { 
                   let canActUse = (gameData.turn === myPlayerId && p.id === myPlayerId && !isMyTurnProcessing && p.lives>0);
                   let canUseClass = canActUse ? 'usable' : 'viewable'; 
-                  itemsHtml += `<div class="item-slot ${canUseClass}" onclick="promptUseItem('${p.items[i]}', ${i}, 'board', null, ${canActUse})" title="${itemsConfig[p.items[i]]?itemsConfig[p.items[i]].name:''}">${itemsConfig[p.items[i]]?itemsConfig[p.items[i]].icon:'📦'}</div>`; 
+                  itemsHtml += `<div class="item-slot ${canUseClass}" onclick="promptUseItem('${pItems[i]}', ${i}, 'board', null, ${canActUse})" title="${itemsConfig[pItems[i]]?itemsConfig[pItems[i]].name:''}">${itemsConfig[pItems[i]]?itemsConfig[pItems[i]].icon:'📦'}</div>`; 
               } 
               else { itemsHtml += `<div class="item-slot"></div>`; } 
           }
