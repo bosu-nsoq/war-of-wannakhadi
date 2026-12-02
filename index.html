@@ -3937,7 +3937,7 @@
                 if(tag) { tag.innerText = currentBP; if(nerf > 0) tag.style.color = "#ff1744"; else tag.style.color = "white"; }
                 let bToken = document.getElementById('boss-token-'+i);
                 if(bToken) { 
-                    if(rebirthLvl > 1 || bloodBonus > 0) {
+                    if(rebirthLvl > 1) {
                         bToken.classList.add('rebirth-aura');
                         let hue = (rebirthLvl - 1) * 70;
                         bToken.style.setProperty('--aura-hue', `${hue}deg`);
