@@ -519,7 +519,7 @@ function updateGameState(roomCode, gameDataStr) {
       }
     }
     const baseV = Number(existing && existing.v ? existing.v : 0);
-    gd.v = Math.max(baseV + 1, Number(gd.v || 0));
+    gd.v = Math.max(baseV, Number(gd.v || 0));
     const status = gd.status === 'Finished' ? 'Finished' : (found.status || gd.status || 'Playing');
     const saved = saveRoomState(sheet, found.rowIndex, roomCode, status, gd);
     return { success: true, v: saved.v };

@@ -82,7 +82,7 @@
       #center-turn-display { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); font-size: 22px; font-weight: bold; padding: 10px 32px; border-bottom: 4px solid #ffca28; z-index: 300; background: rgba(255,255,255,0.96); white-space: nowrap; }
       
       /* --- ปุ่มตั้งค่าลอยและเคลื่อนย้ายได้ (ใช้ได้ทั้ง Desktop & มือถือ) --- */
-      #settings-menu { position: fixed; top: 18px; left: 266px; z-index: 6000; pointer-events: auto; display: flex; align-items: center; gap: 8px; user-select: none; -webkit-user-select: none; opacity: 0.38; transition: opacity 0.3s ease; }
+      #settings-menu { position: fixed; top: 72px; left: 266px; z-index: 1600; pointer-events: auto; display: flex; align-items: center; gap: 8px; user-select: none; -webkit-user-select: none; opacity: 0.52; transition: opacity 0.3s ease; }
       #settings-menu:hover, #settings-menu:focus-within, #settings-menu.is-active, #settings-menu:has(.dragging) { opacity: 1; }
       .gear-btn { font-size: 20px; width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, 0.96); border: 2.5px solid #0288d1; color: #0288d1; cursor: grab; box-shadow: 0 6px 18px rgba(0,0,0,0.28); transition: transform 0.2s, background 0.2s; display: flex; justify-content: center; align-items: center; padding: 0; touch-action: none; }
       .gear-btn:hover { background: #0288d1; color: white; transform: scale(1.06); }
@@ -365,12 +365,12 @@
       .corner-card.dead-card b { color: #9e9e9e; }
       .spectator-pill { display: none; margin: 0 auto 6px; padding: 5px 14px; border-radius: 16px; background: linear-gradient(135deg, rgba(26, 35, 126, 0.92), rgba(74, 20, 140, 0.92)); color: #fff8e1; font-size: 12.5px; font-weight: bold; border: 1.5px solid #ffd54f; box-shadow: 0 4px 12px rgba(0,0,0,0.3); width: fit-content; max-width: 92%; }
       .controls-main-row { display: none; align-items: center; justify-content: center; gap: 10px; width: 100%; position: relative; margin-bottom: 4px; }
-      #stickerBtn { position: relative; width: 46px; height: 46px; padding: 0; border-radius: 50%; border: 2.5px solid #fff; background: linear-gradient(135deg, #ffca28, #ff8f00); color: #3e2723; font-family: 'Mali', sans-serif; font-weight: bold; font-size: 20px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.28); transition: 0.15s; }
+      #stickerBtn { position: relative; width: 46px; height: 46px; padding: 0; border-radius: 50%; border: 2.5px solid #fff; background: linear-gradient(135deg, #ffa726, #ef6c00); color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,0.45); font-family: 'Mali', sans-serif; font-weight: bold; font-size: 21px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.32); transition: 0.15s; }
       #stickerBtn:active { transform: scale(0.92); }
       #sticker-swarm-layer { position: fixed; inset: 0; pointer-events: none; z-index: 8600; overflow: hidden; }
       .sticker-swarm-item { position: absolute; pointer-events: none; user-select: none; line-height: 1; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.36)); animation: stickerSwarmAnim 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; opacity: 0; }
       @keyframes stickerSwarmAnim { 0% { transform: scale(0.2) rotate(var(--srot, 0deg)) translateY(24px); opacity: 0; } 18% { transform: scale(1.18) rotate(calc(var(--srot, 0deg) * -0.5)) translateY(-6px); opacity: 1; } 55% { transform: scale(0.98) rotate(var(--srot, 0deg)) translateY(-16px); opacity: 1; } 100% { transform: scale(1.06) rotate(calc(var(--srot, 0deg) * 0.4)) translateY(-42px); opacity: 0; } }
-      #sticker-popover { display: none; position: absolute; bottom: 54px; left: 50%; transform: translateX(-50%); background: rgba(255, 255, 255, 0.98); border: 2.5px solid #ffd54f; border-radius: 18px; padding: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.35); z-index: 3200; width: 272px; max-width: 88vw; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+      #sticker-popover { display: none; position: absolute; bottom: 64px; left: 50%; transform: translateX(-50%); background: rgba(255, 255, 255, 0.98); border: 2.5px solid #ffd54f; border-radius: 18px; padding: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.35); z-index: 3200; width: 272px; max-width: 88vw; grid-template-columns: repeat(4, 1fr); gap: 6px; }
       #sticker-popover.open { display: grid; animation: modalPopIn 0.2s ease-out; }
       .sticker-choice { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 4px; border-radius: 12px; border: 1.5px solid #ffe082; background: #fffdf5; cursor: pointer; font-family: 'Mali', sans-serif; font-size: 10px; font-weight: bold; color: #4e342e; transition: 0.15s; }
       .sticker-choice span { font-size: 24px; line-height: 1.1; }
@@ -475,7 +475,7 @@
             background-repeat: no-repeat;
         }
 
-        #settings-menu { top: calc(env(safe-area-inset-top, 0px) + 8px); left: 10px; right: auto; justify-content: flex-start; pointer-events: auto; }
+        #settings-menu { top: calc(env(safe-area-inset-top, 0px) + 6px); left: 8px; right: auto; justify-content: flex-start; pointer-events: auto; }
         .gear-btn { width: 38px; height: 38px; font-size: 17px; flex-shrink: 0; }
         #settings-panel { max-width: 88vw; max-height: 75dvh; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
         #toast-stack { width: 88vw; }
@@ -508,7 +508,7 @@
         
         .corner-card.active-turn { 
             position: absolute !important; 
-            top: calc(env(safe-area-inset-top, 0px) + 46px) !important;
+            top: calc(env(safe-area-inset-top, 0px) + 50px) !important;
             left: 50% !important; 
             transform: translateX(-50%) !important; 
             
@@ -720,7 +720,7 @@
       /* ========================================================= */
       @media (max-width: 1080px) and (orientation: portrait) {
         :root { --board-scale: 0.45; } 
-        .scene { top: calc(env(safe-area-inset-top, 0px) + 126px); bottom: calc(env(safe-area-inset-bottom, 0px) + 106px); padding-top: 0; }
+        .scene { top: calc(env(safe-area-inset-top, 0px) + 122px); bottom: calc(env(safe-area-inset-bottom, 0px) + 116px); padding-top: 0; }
         .splash-subtitle { font-size: 20px; }
       }
 
@@ -1701,9 +1701,18 @@
           panel.style.display = willOpen ? 'flex' : 'none';
       }
 
+      function closeSettingsPanel() {
+          const panel = document.getElementById('settings-panel');
+          if (panel && panel.style.display === 'flex') {
+              panel.style.display = 'none';
+              pokeSettingsMenu(false);
+          }
+      }
+
       let lastSeenDeathId = 0;
       let deathPopupTimer = null;
       function showDeathPopup(deathInfo) {
+          closeSettingsPanel();
           return new Promise(resolve => {
               if (!deathInfo) return resolve();
               if (deathInfo.id) lastSeenDeathId = deathInfo.id;
@@ -1838,7 +1847,12 @@
           window.addEventListener('pointercancel', endDrag);
           window.addEventListener('resize', () => {
               const rect = menu.getBoundingClientRect();
-              if (menu.style.left) clampAndApply(rect.left, rect.top);
+              if (window.innerWidth <= 1080 && menu.style.left && parseFloat(menu.style.left) > window.innerWidth * 0.45) {
+                  menu.style.left = ''; menu.style.top = ''; menu.style.right = ''; menu.style.bottom = '';
+                  updateSettingsPanelDirection();
+              } else if (menu.style.left) {
+                  clampAndApply(rect.left, rect.top);
+              }
           });
       })();
 
@@ -2094,6 +2108,7 @@
       }
 
       function playPvPCutscene(imgLeft, imgRight, filterLeft = '', filterRight = '', outcomeText = '') { 
+          closeSettingsPanel();
           return new Promise(res => { 
               const cut = document.getElementById('pvp-cutscene');
               const lEl = document.getElementById('cut-l-img');
@@ -2160,6 +2175,7 @@
 
       let lastBroadcastId = 0;
       function playBroadcastCutscene(bcast) {
+          closeSettingsPanel();
           syncLiveTurnStep('broadcast');
           return new Promise(res => {
               const cut = document.getElementById('action-cutscene');
@@ -2280,7 +2296,7 @@
           const ry = lx * Math.sin(rad) + ly * Math.cos(rad);
           const baseScaleStr = getComputedStyle(root).getPropertyValue('--board-scale').trim();
           const baseScale = baseScaleStr ? parseFloat(baseScaleStr) : (window.innerWidth <= 1080 ? 0.54 : 1.24);
-          const focusScale = window.innerWidth <= 1080 ? 1.88 : 1.75;
+          const focusScale = window.innerWidth <= 1080 ? 1.65 : 1.75;
           const effScale = baseScale * focusScale;
           const tiltY = Math.cos((55 * Math.PI) / 180);
           const panX = Math.round(-rx * effScale * 0.86);
@@ -2306,7 +2322,7 @@
           watchdogTimer = setTimeout(() => { if (isMyTurnProcessing) { showToast("⚠️ ระบบพบการค้าง รีเซ็ตตัวเองอัตโนมัติ..."); emergencyUnstuck(false); } }, 120000); 
       }
 
-      function handleAfkTimeout() {
+      async function handleAfkTimeout() {
           if(gameData.turn !== myPlayerId || isMyTurnProcessing) return;
           isMyTurnProcessing = true;
           document.getElementById('rollBtn').disabled = true;
@@ -2324,13 +2340,16 @@
               me.lives = 0; me.pos = 1; me.power = 0; me.items = []; me.shield = false; me.immune = false; me.reflect = false; me.tempBuff = 0;
               me.afkCount = 0;
               gameData.lastDeath = { id: Date.now(), pId: me.id, name: me.name, icon: me.icon, skinFilter: me.skinFilter || '', reason: 'หมดเวลา AFK ครบ 2 ครั้ง!' };
-              showDeathPopup(gameData.lastDeath);
+              syncLiveTurnStep('death');
+              lastDeathPromise = showDeathPopup(gameData.lastDeath);
+              if (await waitDeathThenCheckWin()) { isMyTurnProcessing = false; clearTimeout(watchdogTimer); return; }
           } else {
               showToast("⏳ หมดเวลา 30 วินาที! ข้ามตาของคุณ (AFK 1/2)");
               addGameLog(`⏳ <b>${me.name}</b> ยืนเหม่อเกิน 30 วิ! ถูกข้ามตา`);
           }
           
-          gameData.turn = (gameData.turn + 1) % gameData.players.length;
+          advanceTurnAndRound();
+          updateUI();
           prevDataStr = JSON.stringify(gameData);
           saveStateAndContinue(false);
       }
@@ -3064,6 +3083,7 @@
         myRoomCode = ''; myPlayerId = -1; gameData = null; prevDataStr = '';
         isMyTurnProcessing = false; isAnnouncingTurn = false; isPollInFlight = false; pollStartedAt = 0; lastStateVersion = null; activeTurnId = -1;
         lastSeenRollId = 0; lastBroadcastId = 0; lastSeenCombatId = 0; lastSeenDeathId = 0; lastSeenStickerId = 0;
+        activeStickerBubble = null;
         lastDeathPromise = null;
         popupQueue.length = 0; isPopupShowing = false;
         const tStack = document.getElementById('toast-stack');
@@ -3228,6 +3248,7 @@
       }
 
       let lastSeenStickerId = 0;
+      let activeStickerBubble = null;
       window.toggleStickerTray = function() {
         const pop = document.getElementById('sticker-popover');
         if (pop) pop.classList.toggle('open');
@@ -3254,20 +3275,31 @@
           setTimeout(() => { if (el.parentNode) el.remove(); }, 2550 + delayMs);
         }
       }
+      function renderActiveStickerBubble() {
+        if (!activeStickerBubble) return;
+        const remMs = activeStickerBubble.expiresAt - Date.now();
+        if (remMs <= 80) {
+          activeStickerBubble = null;
+          return;
+        }
+        const card = document.querySelector(`.corner-card[data-pid="${activeStickerBubble.pId}"]`);
+        if (!card) return;
+        const old = card.querySelector('.sticker-bubble');
+        if (old) old.remove();
+        const bub = document.createElement('div');
+        bub.className = 'sticker-bubble';
+        const elapsedMs = Math.max(0, 2450 - remMs);
+        if (elapsedMs > 40) bub.style.animationDelay = `-${elapsedMs}ms`;
+        bub.innerHTML = `<span class="st-emo">${activeStickerBubble.emoji || '✨'}</span><span>${activeStickerBubble.label || ''}</span>`;
+        card.appendChild(bub);
+        setTimeout(() => { if (bub.parentNode) bub.remove(); }, remMs);
+      }
       function showStickerBubble(ev) {
         if (!ev) return;
         if (ev.id) lastSeenStickerId = ev.id;
+        activeStickerBubble = Object.assign({}, ev, { expiresAt: Date.now() + 2450 });
         spawnStickerSwarm(ev.emoji || '✨');
-        const card = document.querySelector(`.corner-card[data-pid="${ev.pId}"]`);
-        if (card) {
-          const old = card.querySelector('.sticker-bubble');
-          if (old) old.remove();
-          const bub = document.createElement('div');
-          bub.className = 'sticker-bubble';
-          bub.innerHTML = `<span class="st-emo">${ev.emoji || '✨'}</span><span>${ev.label || ''}</span>`;
-          card.appendChild(bub);
-          setTimeout(() => bub.remove(), 2450);
-        }
+        renderActiveStickerBubble();
         showToast(`${ev.emoji || '💬'} ${ev.name}\n${ev.label || 'ส่งสติ๊กเกอร์!'}`, 1700);
         playSound('coin');
       }
@@ -3340,6 +3372,7 @@
           waitMsg.innerText = origWaitText;
           document.getElementById('start-overlay').style.display = 'none';
           lastStateVersion = null;
+          isPollInFlight = false;
           fetchGameState(true);
         }).withFailureHandler(() => {
           waitMsg.innerText = origWaitText;
@@ -3862,7 +3895,7 @@
         if (isPollInFlight && (Date.now() - pollStartedAt) > 16000) {
           isPollInFlight = false;
         }
-        if (isMyTurnProcessing || isPollInFlight || isAnnouncingTurn) {
+        if (!syncToFb && (isMyTurnProcessing || isPollInFlight || isAnnouncingTurn)) {
           if (!document.hidden) scheduleNextPoll((fbDb && isFbConnected) ? 6000 : 2000);
           return;
         }
@@ -4094,7 +4127,8 @@
         if (stickRow) stickRow.style.display = (gameData && gameData.status === 'Playing') ? 'flex' : 'none';
         if (specBanner) specBanner.style.display = (gameData && gameData.status === 'Playing' && meUi && meUi.lives <= 0) ? 'block' : 'none';
         const stickIconEl = document.getElementById('stickerBtnIcon');
-        if (stickIconEl && meUi) stickIconEl.innerText = meUi.lives <= 0 ? '👁️' : '💬';
+        if (stickIconEl) stickIconEl.innerText = '💬';
+        renderActiveStickerBubble();
         if (gameData.status === 'Playing' && turnCountdownTimer) renderTurnCountdownVisual();
 
         for(let i=1; i<=totalCells; i++) {
@@ -4220,21 +4254,31 @@
           };
           lastBroadcastId = bcast.id;
 
-          if (isLocalSoloMode) {
+          if (isLocalSoloMode || (fbDb && isFbConnected)) {
               me.power = Math.max(0, me.power - getEffectiveSkillCost(me));
               me.currentCooldown = me.activeCooldown || 0;
               await executeClientActiveSkill(effectType, me, targetObj);
               gameData.broadcast = bcast;
               gameData.v = (gameData.v || 0) + 1;
-              lastStateVersion = gameData.v;
+              lastStateVersion = Math.max(Number(lastStateVersion) || 0, Number(gameData.v) || 0);
               addGameLog(`💥 <b>${me.name}</b> ใช้สกิล [${me.skill_name}]${targetName}!`);
               spawnBoardEffect(targetObj ? targetObj.pos : me.pos, '#d500f9', '⚡');
+              prevDataStr = JSON.stringify(gameData);
+              if (!isLocalSoloMode) {
+                fbPushLiveState('active_skill');
+                google.script.run.withSuccessHandler(r => {
+                  if (r && r.v) lastStateVersion = Math.max(Number(lastStateVersion) || 0, Number(r.v) || 0);
+                }).withFailureHandler(() => {}).updateGameState(myRoomCode, JSON.stringify(gameData));
+              }
               updateUI();
               await playBroadcastCutscene(bcast);
               clearTimeout(watchdogTimer);
               isMyTurnProcessing = false;
               updateUI();
-              if (!(await waitDeathThenCheckWin())) dispatchCurrentTurn();
+              if (!(await waitDeathThenCheckWin())) {
+                if (!isLocalSoloMode) fbPushLiveState('active_skill_after');
+                dispatchCurrentTurn();
+              }
               return;
           }
 
@@ -4754,6 +4798,7 @@
       let lastSeenCombatId = 0;
 
       function playAnimatedDiceStage(baseRoll1, baseRoll2, bonus, penalty, titleText = '🎲 กำลังเสี่ยงทายแต้ม...', quickMode = false, targetPlayer = null) {
+        closeSettingsPanel();
         return new Promise(resolve => {
           const modal = document.getElementById('dice-modal');
           const diceContainer1 = document.getElementById('diceDisplay1');
