@@ -1239,6 +1239,7 @@
       let isFbConnected = false;
       let remoteFxQueue = [];
       let isRemoteFxPlaying = false;
+      let lastQueuedVersion = null;
 
       try {
         if (window.firebase && typeof window.firebase.initializeApp === 'function') {
@@ -1267,8 +1268,9 @@
       function fbPushLiveState(reason = '') {
         if (!fbDb || isLocalSoloMode || !myRoomCode || !gameData) return;
         try {
-          gameData.v = Math.max(Number(gameData.v) || 0, Number(lastStateVersion) || 0) + 1;
+          gameData.v = Math.max(Number(gameData.v) || 0, Number(lastStateVersion) || 0, Number(lastQueuedVersion) || 0) + 1;
           lastStateVersion = gameData.v;
+          lastQueuedVersion = gameData.v;
           const payload = {
             v: gameData.v,
             status: gameData.status || 'Playing',
@@ -1319,9 +1321,10 @@
           try {
             const val = snap && snap.val ? snap.val() : null;
             if (!val || !val.data) return;
-            if (isMyTurnProcessing && val.updatedBy === myPlayerId) return;
             const nextV = Number(val.data.v || val.v || 0);
-            if (lastStateVersion !== null && nextV <= Number(lastStateVersion) && val.status === (gameData && gameData.status)) return;
+            if (val.updatedBy === myPlayerId && nextV <= Number(lastStateVersion || 0)) return;
+            if (isMyTurnProcessing && val.updatedBy === myPlayerId) return;
+            if (lastQueuedVersion !== null && nextV <= Number(lastQueuedVersion) && val.status === (gameData && gameData.status)) return;
             handleRemoteRoomPayload({ status: val.status, data: val.data }, true);
           } catch (e) {}
         };
@@ -2364,7 +2367,7 @@
               }
               return;
           }
-          showToast("🔄 รีเฟรชข้อมูล..."); isMyTurnProcessing = false; isAnnouncingTurn = false; isPollInFlight = false; pollStartedAt = 0; lastStateVersion = null;
+          showToast("🔄 รีเฟรชข้อมูล..."); isMyTurnProcessing = false; isAnnouncingTurn = false; isPollInFlight = false; pollStartedAt = 0; lastStateVersion = null; lastQueuedVersion = null; remoteFxQueue = []; isRemoteFxPlaying = false;
           document.querySelectorAll('.modal-bg').forEach(m => m.style.display = 'none');
         const vicScreen = document.getElementById('victory-screen');
         if (vicScreen) vicScreen.style.display = 'none';
@@ -3081,7 +3084,7 @@
         if (quizTimerInterval) { clearInterval(quizTimerInterval); quizTimerInterval = null; }
         isLocalSoloMode = false;
         myRoomCode = ''; myPlayerId = -1; gameData = null; prevDataStr = '';
-        isMyTurnProcessing = false; isAnnouncingTurn = false; isPollInFlight = false; pollStartedAt = 0; lastStateVersion = null; activeTurnId = -1;
+        isMyTurnProcessing = false; isAnnouncingTurn = false; isPollInFlight = false; pollStartedAt = 0; lastStateVersion = null; lastQueuedVersion = null; activeTurnId = -1;
         lastSeenRollId = 0; lastBroadcastId = 0; lastSeenCombatId = 0; lastSeenDeathId = 0; lastSeenStickerId = 0;
         activeStickerBubble = null;
         lastDeathPromise = null;
@@ -3346,6 +3349,7 @@
             document.getElementById('addBotBtn').style.display = 'none';
           } 
           lastStateVersion = null;
+          lastQueuedVersion = null;
           remoteFxQueue = [];
           isRemoteFxPlaying = false;
           startFirebaseRoomSync(myRoomCode);
@@ -3372,6 +3376,7 @@
           waitMsg.innerText = origWaitText;
           document.getElementById('start-overlay').style.display = 'none';
           lastStateVersion = null;
+          lastQueuedVersion = null;
           isPollInFlight = false;
           fetchGameState(true);
         }).withFailureHandler(() => {
@@ -3734,25 +3739,123 @@
         if (!isMyTurnProcessing) scheduleNextPoll(fbLive ? 6500 : 1600);
       }
 
+      async function replayRemoteSnapshot(snap) {
+        if (!snap || !myRoomCode) return;
+        const oldData = prevDataStr ? JSON.parse(prevDataStr) : null;
+        if (gameData) {
+          gameData.logs = snap.logs || [];
+          const remoteLogEl = document.getElementById('sys-log');
+          if (remoteLogEl) remoteLogEl.innerHTML = gameData.logs.length > 0 ? gameData.logs.join('') : '-';
+        }
+
+        if (snap.lastStickerEvent && snap.lastStickerEvent.id !== lastSeenStickerId) {
+          const st = snap.lastStickerEvent;
+          lastSeenStickerId = st.id;
+          if (st.pId !== myPlayerId) showStickerBubble(st);
+        }
+
+        if (snap.lastRollEvent && snap.lastRollEvent.id !== lastSeenRollId) {
+          const re = snap.lastRollEvent;
+          lastSeenRollId = re.id;
+          if (re.pId !== myPlayerId) {
+            await playAnimatedDiceStage(re.r1, re.r2 || 0, re.bonus || 0, re.penalty || 0, `🎲 ${re.name}\nกำลังทอยเต๋า...`, false, null, re.r1 === 6);
+            await delay(320);
+          }
+        }
+
+        if (oldData && snap.status === 'Playing') {
+          for (const p of (snap.players || [])) {
+            const op = (oldData.players || []).find(x => x.id === p.id);
+            if (op && p.lives > 0 && op.lives > 0 && p.pos !== op.pos && p.id !== myPlayerId) {
+              const fwdDist = ((p.pos - op.pos) % totalCells + totalCells) % totalCells;
+              if (fwdDist > 0 && fwdDist <= 12) {
+                let curPos = op.pos;
+                for (let step = 0; step < fwdDist; step++) {
+                  curPos = (curPos % totalCells) + 1;
+                  if (curPos === 1) triggerCenterNagaEffect('start');
+                  await animateStep(p.id, curPos, true);
+                }
+              } else {
+                if (p.pos < op.pos && (op.pos - p.pos) >= 18) triggerCenterNagaEffect('start');
+                await animateStep(p.id, p.pos, true);
+              }
+            }
+          }
+        }
+
+        if (snap.broadcast && snap.broadcast.id !== lastBroadcastId) {
+          const bc = snap.broadcast;
+          lastBroadcastId = bc.id;
+          if (bc.pId !== myPlayerId) {
+            if (inferActionCategory(bc) === 'world') triggerCenterNagaEffect('world');
+            await playBroadcastCutscene(bc);
+            await delay(220);
+          }
+        }
+
+        if (snap.lastCombatEvent && snap.lastCombatEvent.id !== lastSeenCombatId) {
+          const ce = snap.lastCombatEvent;
+          lastSeenCombatId = ce.id;
+          if (ce.pId !== myPlayerId) {
+            await playPvPCutscene(ce.leftIcon, ce.rightIcon, ce.leftSkin || '', ce.rightSkin || '', '');
+            if (ce.summary) await showStepPopup(ce.summary, 1550);
+            await delay(320);
+          }
+        }
+
+        gameData = snap;
+        lastStateVersion = Math.max(Number(lastStateVersion) || 0, Number(snap.v || 0));
+
+        if (oldData && snap.status === 'Playing') {
+          (snap.players || []).forEach(p => {
+            const op = (oldData.players || []).find(x => x.id === p.id);
+            if (op && p.lives > 0 && (p.power !== op.power || p.lives !== op.lives)) {
+              if (p.power > op.power) showFloatingAnim(`+${p.power - op.power}✨`, '#00e676', p.pos);
+              else if (p.power < op.power) showFloatingAnim(`${p.power - op.power}✨`, '#e53935', p.pos);
+              if (p.lives < op.lives) showFloatingAnim(`💔`, '#ff1744', p.pos);
+              else if (p.lives > op.lives && op.lives > 0) showFloatingAnim(`❤️`, '#00e676', p.pos);
+            }
+          });
+        }
+
+        let me = gameData.players ? gameData.players[myPlayerId] : null;
+        if (me && !me.buffsInitialized && gameData.status === 'Playing') {
+          me.buffsInitialized = true;
+          if (me.skillType === 'start_shield') { me.shield = true; }
+        }
+        prevDataStr = JSON.stringify(gameData);
+        updateUI();
+
+        if (snap.lastDeath && snap.lastDeath.id !== lastSeenDeathId) {
+          const deathObj = snap.lastDeath;
+          lastSeenDeathId = deathObj.id;
+          await showDeathPopup(deathObj);
+          await delay(300);
+        }
+
+        if (snap.status === 'Finished') {
+          showVictoryScreen(snap.winner);
+        }
+      }
+
       function handleRemoteRoomPayload(res, fromFirebase = false, syncToFb = false) {
         if (!res || !res.data) return;
         if (isMyTurnProcessing && gameData) return;
 
         try {
-          const incoming = res.data;
+          const incoming = JSON.parse(JSON.stringify(res.data));
           const incomingV = Number(incoming.v || 0);
-          if (fromFirebase && lastStateVersion !== null && incomingV > 0 && incomingV <= Number(lastStateVersion) && incoming.status === (gameData && gameData.status)) {
+          if (fromFirebase && lastQueuedVersion !== null && incomingV > 0 && incomingV <= Number(lastQueuedVersion) && incoming.status === (gameData && gameData.status)) {
             return;
           }
-          gameData = incoming;
-          lastStateVersion = Math.max(Number(lastStateVersion) || 0, incomingV);
+          lastQueuedVersion = Math.max(Number(lastQueuedVersion) || 0, incomingV);
 
           if (!fromFirebase && syncToFb && fbDb) {
             try {
               fbDb.ref('rooms/' + myRoomCode + '/state').set({
-                v: lastStateVersion || 1,
-                status: gameData.status || 'Waiting',
-                data: JSON.parse(JSON.stringify(gameData)),
+                v: lastQueuedVersion || 1,
+                status: incoming.status || 'Waiting',
+                data: JSON.parse(JSON.stringify(incoming)),
                 updatedBy: myPlayerId,
                 updatedAt: Date.now()
               }).catch(() => {});
@@ -3760,110 +3863,39 @@
           }
 
           if (document.getElementById('start-overlay').style.display === 'flex') {
-            let pNames = gameData.players.map(p => p.isBot ? `🤖 ${String(p.name || '').replace(/^(?:🤖\s*)+/g, '')}` : `🙋 ${p.name}`).join('<br>');
-            document.getElementById('lobby-players').innerHTML = "<b>ผู้เล่นในห้อง (" + gameData.players.length + "/4):</b><br>" + pNames;
+            let pNames = (incoming.players || []).map(p => p.isBot ? `🤖 ${String(p.name || '').replace(/^(?:🤖\s*)+/g, '')}` : `🙋 ${p.name}`).join('<br>');
+            document.getElementById('lobby-players').innerHTML = "<b>ผู้เล่นในห้อง (" + (incoming.players || []).length + "/4):</b><br>" + pNames;
             const addBotBtn = document.getElementById('addBotBtn');
-            if (addBotBtn) addBotBtn.style.display = (myPlayerId === 0 && gameData.players.length < 4) ? 'inline-block' : 'none';
-          }
-          if (!gameData.logs) gameData.logs = [];
-          const remoteLogEl = document.getElementById('sys-log');
-          if (remoteLogEl) remoteLogEl.innerHTML = gameData.logs.length > 0 ? gameData.logs.join('') : '-';
-
-          if (gameData.lastStickerEvent && gameData.lastStickerEvent.id !== lastSeenStickerId) {
-            const st = gameData.lastStickerEvent;
-            lastSeenStickerId = st.id;
-            if (st.pId !== myPlayerId) showStickerBubble(st);
+            if (addBotBtn) addBotBtn.style.display = (myPlayerId === 0 && (incoming.players || []).length < 4) ? 'inline-block' : 'none';
           }
 
-          if (prevDataStr && gameData.status === 'Playing') {
-            let oldData = JSON.parse(prevDataStr);
-            gameData.players.forEach((p) => {
-              let op = oldData.players.find(x => x.id === p.id);
-              if (op && p.lives > 0 && op.lives > 0 && p.pos !== op.pos && p.id !== myPlayerId) {
-                const tok = document.getElementById('token-' + p.id);
-                if (tok) {
-                  tok.classList.add('hopping');
-                  playSound('jump');
-                  setTimeout(() => tok.classList.remove('hopping'), 360);
-                }
-              }
-              if (op && p.lives > 0 && op.lives > 0 && p.pos < op.pos && (op.pos - p.pos) >= 18) {
-                triggerCenterNagaEffect('start');
-              }
-              if (op && p.lives > 0 && (p.power !== op.power || p.lives !== op.lives)) {
-                if (p.power > op.power) showFloatingAnim(`+${p.power - op.power}✨`, '#00e676', p.pos);
-                else if (p.power < op.power) showFloatingAnim(`${p.power - op.power}✨`, '#e53935', p.pos);
-                if (p.lives < op.lives) showFloatingAnim(`💔`, '#ff1744', p.pos);
-                else if (p.lives > op.lives && op.lives > 0) showFloatingAnim(`❤️`, '#00e676', p.pos);
-              }
-            });
-          }
-          prevDataStr = JSON.stringify(gameData);
-
-          let me = gameData.players[myPlayerId];
-          if (me && !me.buffsInitialized && gameData.status === 'Playing') {
-            me.buffsInitialized = true;
-            if (me.skillType === 'start_shield') { me.shield = true; }
-          }
-
-          updateUI();
-
-          if (gameData.lastRollEvent && gameData.lastRollEvent.id !== lastSeenRollId) {
-            const re = gameData.lastRollEvent;
-            lastSeenRollId = re.id;
-            if (re.pId !== myPlayerId) {
-              enqueueRemoteFx(async () => {
-                await playAnimatedDiceStage(re.r1, re.r2 || 0, re.bonus || 0, re.penalty || 0, `🎲 ${re.name}\nกำลังทอยเต๋า...`, true, null);
-                await delay(200);
-              });
+          if (!gameData || incoming.status === 'Waiting') {
+            gameData = incoming;
+            lastStateVersion = Math.max(Number(lastStateVersion) || 0, incomingV);
+            if (!gameData.logs) gameData.logs = [];
+            const remoteLogEl = document.getElementById('sys-log');
+            if (remoteLogEl) remoteLogEl.innerHTML = gameData.logs.length > 0 ? gameData.logs.join('') : '-';
+            if (incoming.status === 'Playing' || incoming.status === 'Finished') {
+              if (incoming.lastRollEvent) lastSeenRollId = incoming.lastRollEvent.id;
+              if (incoming.broadcast) lastBroadcastId = incoming.broadcast.id;
+              if (incoming.lastCombatEvent) lastSeenCombatId = incoming.lastCombatEvent.id;
+              if (incoming.lastDeath) lastSeenDeathId = incoming.lastDeath.id;
+              if (incoming.lastStickerEvent) lastSeenStickerId = incoming.lastStickerEvent.id;
             }
-          }
-
-          if (gameData.broadcast && gameData.broadcast.id !== lastBroadcastId) {
-            const bc = gameData.broadcast;
-            lastBroadcastId = bc.id;
-            if (bc.pId !== myPlayerId) {
-              enqueueRemoteFx(async () => {
-                if (inferActionCategory(bc) === 'world') triggerCenterNagaEffect('world');
-                await playBroadcastCutscene(bc);
-                await delay(180);
-              });
+            let me = gameData.players ? gameData.players[myPlayerId] : null;
+            if (me && !me.buffsInitialized && gameData.status === 'Playing') {
+              me.buffsInitialized = true;
+              if (me.skillType === 'start_shield') { me.shield = true; }
             }
-          }
-
-          if (gameData.lastCombatEvent && gameData.lastCombatEvent.id !== lastSeenCombatId) {
-            const ce = gameData.lastCombatEvent;
-            lastSeenCombatId = ce.id;
-            if (ce.pId !== myPlayerId) {
-              enqueueRemoteFx(async () => {
-                await playPvPCutscene(ce.leftIcon, ce.rightIcon, ce.leftSkin || '', ce.rightSkin || '', '');
-                if (ce.summary) await showStepPopup(ce.summary, 1500);
-                await delay(200);
-              });
-            }
-          }
-
-          if (gameData.lastDeath && gameData.lastDeath.id !== lastSeenDeathId) {
-            const deathObj = gameData.lastDeath;
-            lastSeenDeathId = deathObj.id;
-            enqueueRemoteFx(async () => {
-              await showDeathPopup(deathObj);
-              await delay(220);
-            });
-          }
-
-          if (gameData.status === 'Finished') {
-            if (isRemoteFxPlaying) {
-              enqueueRemoteFx(async () => { showVictoryScreen(gameData.winner); });
-            } else {
-              showVictoryScreen(gameData.winner);
-            }
+            prevDataStr = JSON.stringify(gameData);
+            updateUI();
+            if (!isRemoteFxPlaying) dispatchCurrentTurn();
             return;
           }
 
-          if (!isRemoteFxPlaying) {
-            dispatchCurrentTurn();
-          }
+          enqueueRemoteFx(async () => {
+            await replayRemoteSnapshot(incoming);
+          });
         } catch (err) {
           console.error('handleRemoteRoomPayload error:', err);
           isAnnouncingTurn = false;
@@ -4797,7 +4829,7 @@
       let lastSeenRollId = 0;
       let lastSeenCombatId = 0;
 
-      function playAnimatedDiceStage(baseRoll1, baseRoll2, bonus, penalty, titleText = '🎲 กำลังเสี่ยงทายแต้ม...', quickMode = false, targetPlayer = null) {
+      function playAnimatedDiceStage(baseRoll1, baseRoll2, bonus, penalty, titleText = '🎲 กำลังเสี่ยงทายแต้ม...', quickMode = false, targetPlayer = null, showCritOnly = false) {
         closeSettingsPanel();
         return new Promise(resolve => {
           const modal = document.getElementById('dice-modal');
@@ -4881,10 +4913,12 @@
                 const extraParts = [];
                 if (penalty > 0) extraParts.push(`<span style="color:#ff8a80;">🕸️ ลดระยะ -${penalty}</span>`);
                 else if (bonus > 0) extraParts.push(`<span style="color:#80d8ff;">⚡ โบนัส +${bonus}</span>`);
-                if (targetPlayer && baseRoll1 === 6) {
-                  targetPlayer.power += 100;
+                if ((targetPlayer || showCritOnly) && baseRoll1 === 6) {
+                  if (targetPlayer) {
+                    targetPlayer.power += 100;
+                    showFloatingAnim('+100✨', '#00e676', targetPlayer.pos);
+                  }
                   extraParts.push('<span style="color:#69f0ae;">🎲 คริติคอล +100✨</span>');
-                  showFloatingAnim('+100✨', '#00e676', targetPlayer.pos);
                 }
                 const subHtml = extraParts.length > 0 ? `<div style="font-size:14px; margin-top:6px;">${extraParts.join(' • ')}</div>` : '';
                 bonusDisplay.innerHTML = `<div class="dice-score-pop">🎯 ได้ ${finalTotal} แต้ม!</div>${subHtml}`;
@@ -4942,13 +4976,13 @@
       }
 
       function delay(ms) { return new Promise(res => setTimeout(res, ms)); }
-      async function animateStep(playerId, targetPos) {
+      async function animateStep(playerId, targetPos, skipCamZoom = false) {
         const pObj = (gameData && gameData.players) ? gameData.players.find(x => x.id === playerId) : null;
         if (pObj && pObj.lives <= 0) return;
         let token = document.getElementById('token-' + playerId);
         if (!token) { updateUI(); token = document.getElementById('token-' + playerId); }
         if (!token) { await delay(260); return; }
-        focusCameraOnCell(targetPos);
+        if (playerId === myPlayerId && !skipCamZoom) focusCameraOnCell(targetPos);
         syncLiveTurnStep('step');
         let coords = getCellCoords(targetPos); let offsetLeft = (playerId % 2 === 0) ? 7 : -7; let offsetTop = (playerId < 2) ? 7 : -7;
         token.style.top = (coords.row * CELL_SIZE) + offsetTop + 'px'; token.style.left = (coords.col * CELL_SIZE) + offsetLeft + 'px'; token.classList.add('hopping'); playSound('jump');
