@@ -812,6 +812,13 @@
       .chest-pick-card.picked { background: linear-gradient(145deg, #e8f5e9, #c8e6c9); border-color: #2e7d32; transform: scale(1.05); }
       .chest-pick-card.missed { opacity: 0.58; background: #f5f5f5; border-color: #bdbdbd; }
       .chest-pick-card.picked .chest-emo, .chest-pick-card.missed .chest-emo { animation: none; font-size: 34px; }
+
+      .welcome-pop-card { position: relative; width: min(350px, 88vw); border-radius: 28px; padding: 22px 20px 18px; background: linear-gradient(155deg, #fffdf7 0%, #fff4d6 55%, #ffe6f2 100%); border: 3px solid #ffd54f; box-shadow: 0 22px 50px rgba(24, 14, 52, 0.52), 0 0 32px rgba(255, 213, 79, 0.45); text-align: center; animation: modalPopIn 0.34s cubic-bezier(0.22, 1.15, 0.35, 1); overflow: hidden; }
+      .welcome-pop-ribbon { display: inline-block; background: linear-gradient(135deg, #ffb300, #fb8c00); color: #fff; font-size: 12.5px; font-weight: bold; padding: 4px 14px; border-radius: 999px; box-shadow: 0 4px 10px rgba(251, 140, 0, 0.32); margin-bottom: 10px; }
+      .welcome-pop-avatar-wrap { position: relative; width: 104px; height: 104px; margin: 2px auto 10px; display: flex; align-items: center; justify-content: center; }
+      .welcome-pop-halo { position: absolute; inset: -6px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 213, 79, 0.55) 0%, rgba(255, 128, 171, 0.18) 60%, transparent 74%); pointer-events: none; }
+      #welcome-pop-avatar { width: 92px; height: 92px; border-radius: 50%; object-fit: contain; background: #fff; border: 3.5px solid #ffb300; box-shadow: 0 8px 20px rgba(0,0,0,0.16); position: relative; z-index: 2; }
+      .welcome-pop-meta { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.85); border: 1.5px solid #ffe082; border-radius: 14px; padding: 6px 14px; font-size: 13px; color: #5d4037; font-weight: bold; margin: 6px 0 12px; }
     </style>
   </head>
   <body>
@@ -920,6 +927,22 @@
           <button type="button" id="authLoginSubmitBtn" class="btn btn-create" style="padding:10px;" onclick="submitUserLoginCode()">✅ เข้าสู่ระบบ</button>
           <button type="button" class="btn" style="background:#e0e0e0; color:#333; padding:8px;" onclick="closeAuthChoiceModal()">❌ ยกเลิก</button>
         </div>
+      </div>
+    </div>
+
+    <div id="login-welcome-modal" class="modal-bg" onclick="if(event.target===this) closeLoginWelcomeModal()">
+      <div class="welcome-pop-card">
+        <div class="welcome-pop-ribbon">✨ ยินดีต้อนรับเข้าสู่ศึกวรรณคดี ✨</div>
+        <div class="welcome-pop-avatar-wrap">
+          <div class="welcome-pop-halo"></div>
+          <img id="welcome-pop-avatar" src="" alt="โปรไฟล์ผู้เล่น">
+        </div>
+        <div id="welcome-pop-name" style="font-size:20px; font-weight:bold; color:#0277bd; line-height:1.25;">-</div>
+        <div id="welcome-pop-title" class="player-title-pill" style="display:none; font-size:12px; padding:3px 10px; margin-top:4px;"></div>
+        <div>
+          <div id="welcome-pop-meta" class="welcome-pop-meta">📚 คะแนนห้องสมุด: 0</div>
+        </div>
+        <button type="button" class="btn btn-create" style="padding:10px 18px; font-size:15px;" onclick="closeLoginWelcomeModal()">🚀 เริ่มผจญภัย</button>
       </div>
     </div>
 
@@ -3135,7 +3158,7 @@
             const initSc = document.getElementById('init-screen');
             if (initSc) initSc.style.display = 'block';
             syncAuthUiState();
-            showToast(`✅ ยินดีต้อนรับ\n${currentAuthUser.name || currentAuthUser.id}`, 1600);
+            showLoginWelcomeModal();
           } else {
             if (err) { err.style.display = 'block'; err.innerText = '❌ ' + ((res && res.msg) || 'ไม่พบรหัสผู้ใช้'); }
             if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 50); }
@@ -3149,6 +3172,44 @@
           if (err) { err.style.display = 'block'; err.innerText = '📡 เชื่อมต่อไม่ได้ กรุณาลองใหม่หรือเลือกผู้มาเยือน'; }
           if (inp) setTimeout(() => inp.focus(), 50);
         }).loginUser(code);
+      }
+
+      let loginWelcomeTimer = null;
+      function showLoginWelcomeModal() {
+        if (!currentAuthUser || currentAuthUser.isGuest) return;
+        const modal = document.getElementById('login-welcome-modal');
+        if (!modal) return;
+        const fallbackImg = (loadedCharacters && loadedCharacters[0] && loadedCharacters[0].img) || 'https://cdn-icons-png.flaticon.com/512/1004/1004313.png';
+        const avEl = document.getElementById('welcome-pop-avatar');
+        if (avEl) {
+          avEl.src = currentAuthUser.avatar || fallbackImg;
+          avEl.classList.remove('pf-frame-gold', 'pf-frame-lotus', 'pf-frame-dragon', 'pf-frame-royal');
+          const fCls = getFrameCssClass(getUserCosmetics().equippedFrame);
+          if (fCls) avEl.classList.add(fCls);
+        }
+        const nameEl = document.getElementById('welcome-pop-name');
+        if (nameEl) nameEl.innerText = currentAuthUser.name || currentAuthUser.id || '-';
+        const titleEl = document.getElementById('welcome-pop-title');
+        if (titleEl) {
+          const tb = getTitleBadgeObj(getUserBadges().activeTitle);
+          if (tb) { titleEl.style.display = 'inline-block'; titleEl.innerText = `${tb.icon} ${tb.name}`; }
+          else { titleEl.style.display = 'none'; }
+        }
+        const metaEl = document.getElementById('welcome-pop-meta');
+        if (metaEl) {
+          const clsTxt = currentAuthUser.className ? `ชั้น ${currentAuthUser.className} • ` : '';
+          metaEl.innerText = `${clsTxt}📚 ${currentAuthUser.libraryScore || 0} คะแนน`;
+        }
+        playSound('coin');
+        modal.style.display = 'flex';
+        clearTimeout(loginWelcomeTimer);
+        loginWelcomeTimer = setTimeout(closeLoginWelcomeModal, 3200);
+      }
+      function closeLoginWelcomeModal() {
+        clearTimeout(loginWelcomeTimer);
+        loginWelcomeTimer = null;
+        const modal = document.getElementById('login-welcome-modal');
+        if (modal) modal.style.display = 'none';
       }
 
       function renderUserProfileModal() {
@@ -3225,7 +3286,7 @@
             btnHtml = `<button type="button" class="cos-btn" style="background:#ffb300; color:#fff;" disabled>✅ กำลังใช้งาน</button>`;
           } else if (it.owned) {
             btnHtml = activeCosmeticTab === 'skin'
-              ? `<button type="button" class="cos-btn" style="background:#81c784; color:#fff;" disabled>✅ ปลดล็อกแล้ว (เลือกตอนเลือกตัว)</button>`
+              ? `<button type="button" class="cos-btn" style="background:#81c784; color:#fff;" disabled>✅ ปลดล็อกแล้ว</button>`
               : `<button type="button" class="cos-btn" style="background:#4caf50; color:#fff;" onclick="equipCosmeticOption('${activeCosmeticTab}','${it.id}')">✨ สวมใส่</button>`;
           } else {
             btnHtml = `<button type="button" class="cos-btn" style="background:#ec407a; color:#fff;" onclick="buyCosmeticOption('${activeCosmeticTab}','${it.id}',${it.price})">📚 แลก ${it.price} คะแนน</button>`;
@@ -3358,9 +3419,9 @@
           const ok = badges.unlocked.includes(b.id);
           const isEquipped = badges.activeTitle === b.id;
           let actionBtn = '';
-          if (!ok) actionBtn = `<span style="font-size:11px; color:#888; font-weight:bold;">🔒 ยังไม่ปลดล็อก</span>`;
-          else if (isEquipped) actionBtn = `<button type="button" class="cos-btn" style="width:auto; padding:5px 10px; background:#ffb300; color:#fff;" onclick="equipCosmeticOption('title','')">✅ ใส่อยู่ (ถอด)</button>`;
-          else actionBtn = `<button type="button" class="cos-btn" style="width:auto; padding:5px 10px; background:#5e35b1; color:#fff;" onclick="equipCosmeticOption('title','${b.id}')">✨ ติดฉายานี้</button>`;
+          if (!ok) actionBtn = `<span title="ยังไม่ปลดล็อก" style="font-size:18px; padding:4px 8px;">🔒</span>`;
+          else if (isEquipped) actionBtn = `<button type="button" class="cos-btn" title="กำลังติดฉายานี้ (กดเพื่อถอด)" style="width:auto; padding:6px 10px; font-size:16px; background:#ffb300; color:#fff;" onclick="equipCosmeticOption('title','')">✅</button>`;
+          else actionBtn = `<button type="button" class="cos-btn" title="ติดฉายานี้" style="width:auto; padding:6px 10px; font-size:16px; background:#5e35b1; color:#fff;" onclick="equipCosmeticOption('title','${b.id}')">🏷️</button>`;
           return `<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:${ok ? '#fff' : '#f5f5f5'}; border:2px solid ${isEquipped ? '#ffb300' : (ok ? '#b39ddb' : '#e0e0e0')}; border-radius:14px; padding:9px 11px; opacity:${ok ? 1 : 0.72};"><div style="display:flex; align-items:center; gap:9px;"><div style="font-size:26px;">${b.icon}</div><div><div style="font-weight:bold; font-size:13.5px; color:#333;">${b.name}</div><div style="font-size:11px; color:#666;">${b.desc}</div></div></div>${actionBtn}</div>`;
         }).join('');
       }
