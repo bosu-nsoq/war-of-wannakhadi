@@ -759,6 +759,59 @@
         .victory-card { max-height: 90dvh !important; padding: 14px 16px !important; }
         #winner-avatar-img { width: 64px !important; height: 64px !important; }
       }
+
+      /* === Cosmetic Frames, Dice Themes, Album, Badges, Quiz Streak & 3-Chest Pick === */
+      .pf-frame-gold { border: 3.5px solid #ffd54f !important; box-shadow: 0 0 0 2px #f57f17, 0 0 14px rgba(255, 213, 79, 0.75) !important; }
+      .pf-frame-lotus { border: 3.5px solid #f48fb1 !important; box-shadow: 0 0 0 2px #c2185b, 0 0 14px rgba(244, 143, 177, 0.75) !important; }
+      .pf-frame-dragon { border: 3.5px solid #00e5ff !important; box-shadow: 0 0 0 2px #5e35b1, 0 0 16px rgba(0, 229, 255, 0.8) !important; }
+      .pf-frame-royal { border: 3.5px solid #ffca28 !important; box-shadow: 0 0 0 2px #ab47bc, 0 0 16px rgba(255, 193, 7, 0.85) !important; }
+
+      .dice-theme-jade .d-face { background: linear-gradient(145deg, #e0f2f1 0%, #26a69a 100%); border-color: #00695c; box-shadow: inset 0 0 16px rgba(0, 77, 64, 0.35); }
+      .dice-theme-jade .d-pip { background: #fff8e1; }
+      .dice-theme-jade .d-face.f1 .d-pip { background: #ffd54f; }
+      .dice-theme-ruby .d-face { background: linear-gradient(145deg, #ffebee 0%, #e53935 100%); border-color: #b71c1c; box-shadow: inset 0 0 16px rgba(183, 28, 28, 0.35); }
+      .dice-theme-ruby .d-pip { background: #ffffff; }
+      .dice-theme-ruby .d-face.f1 .d-pip { background: #ffd54f; }
+      .dice-theme-galaxy .d-face { background: linear-gradient(145deg, #311b92 0%, #1a237e 100%); border-color: #00e5ff; box-shadow: inset 0 0 18px rgba(0, 229, 255, 0.4); }
+      .dice-theme-galaxy .d-pip { background: #80f5ff; }
+      .dice-theme-galaxy .d-face.f1 .d-pip { background: #ffea00; }
+      .dice-theme-gold_royal .d-face { background: linear-gradient(145deg, #fffde7 0%, #ffb300 100%); border-color: #e65100; box-shadow: inset 0 0 18px rgba(230, 81, 0, 0.32); }
+      .dice-theme-gold_royal .d-pip { background: #880e4f; }
+      .dice-theme-gold_royal .d-face.f1 .d-pip { background: #d50000; }
+
+      .player-title-pill { display: inline-block; font-size: 10px; font-weight: bold; color: #6a1b9a; background: linear-gradient(135deg, #fff8e1, #f3e5f5); border: 1px solid #ce93d8; border-radius: 999px; padding: 1px 7px; margin: 2px auto 1px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .skin-swatch { position: relative; }
+      .skin-swatch.locked::after { content: '🔒'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; background: rgba(0,0,0,0.35); border-radius: 50%; }
+
+      .prof-feature-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+      .prof-feature-btn { border: none; border-radius: 12px; padding: 8px 4px; font-family: inherit; font-weight: bold; font-size: 12px; cursor: pointer; color: #fff; box-shadow: 0 3px 8px rgba(0,0,0,0.14); transition: transform 0.15s; }
+      .prof-feature-btn:active { transform: scale(0.96); }
+
+      .cos-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+      .cos-tab-btn { flex: 1; padding: 7px 6px; border-radius: 12px; border: 1.5px solid #ffd54f; background: #fff8e1; color: #6d4c41; font-family: inherit; font-weight: bold; font-size: 12.5px; cursor: pointer; }
+      .cos-tab-btn.active { background: linear-gradient(135deg, #ffb300, #fb8c00); color: #fff; border-color: #e65100; }
+      .cos-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; text-align: left; }
+      .cos-card { background: #fff; border: 2px solid #e0e0e0; border-radius: 14px; padding: 9px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; box-shadow: 0 3px 8px rgba(0,0,0,0.06); }
+      .cos-card.owned { border-color: #81c784; background: #f9fff9; }
+      .cos-card.equipped { border-color: #fb8c00; background: #fff8e1; }
+      .cos-preview { width: 42px; height: 42px; border-radius: 50%; margin: 0 auto 2px; display: flex; align-items: center; justify-content: center; font-size: 22px; background: #f5f5f5; }
+      .cos-btn { border: none; border-radius: 10px; padding: 6px 8px; font-family: inherit; font-weight: bold; font-size: 12px; cursor: pointer; width: 100%; }
+
+      .album-card { background: #fff; border: 2px solid #ffe082; border-radius: 14px; padding: 9px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+      .album-card.locked { border-color: #e0e0e0; background: #f5f5f5; opacity: 0.72; }
+      .album-card.locked img { filter: grayscale(100%) brightness(0.65); }
+      .album-card img { width: 52px; height: 52px; object-fit: contain; border-radius: 50%; background: #fffde7; border: 1.5px solid #ffd54f; }
+
+      .quiz-streak-pill { display: none; font-size: 13px; font-weight: bold; color: #bf360c; background: linear-gradient(135deg, #fff3e0, #ffe0b2); border: 1.5px solid #ff9800; padding: 4px 12px; border-radius: 999px; margin: 0 auto 8px; animation: cuteBounce 1.1s ease-in-out infinite; }
+      .quiz-streak-pill.hot { background: linear-gradient(135deg, #ff7043, #ffca28); color: #fff; border-color: #ff5722; box-shadow: 0 0 14px rgba(255, 87, 34, 0.55); }
+
+      .chest-pick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 8px; }
+      .chest-pick-card { background: linear-gradient(145deg, #fff8e1, #ffe082); border: 2.5px solid #ffb300; border-radius: 18px; padding: 14px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: transform 0.2s, opacity 0.25s; box-shadow: 0 6px 14px rgba(255, 160, 0, 0.25); font-family: inherit; }
+      .chest-pick-card:hover:not(:disabled) { transform: translateY(-4px) scale(1.03); }
+      .chest-pick-card .chest-emo { font-size: 40px; animation: cuteBounce 1.2s ease-in-out infinite; }
+      .chest-pick-card.picked { background: linear-gradient(145deg, #e8f5e9, #c8e6c9); border-color: #2e7d32; transform: scale(1.05); }
+      .chest-pick-card.missed { opacity: 0.58; background: #f5f5f5; border-color: #bdbdbd; }
+      .chest-pick-card.picked .chest-emo, .chest-pick-card.missed .chest-emo { animation: none; font-size: 34px; }
     </style>
   </head>
   <body>
@@ -858,6 +911,7 @@
             <span style="font-size:11.5px; font-weight:bold; color:#e65100; background:#fff8e1; border:1px solid #ffcc80; border-radius:10px; padding:2px 9px;">📷 เปลี่ยนอวตาร์</span>
           </div>
           <div id="profile-user-name" style="font-size:18px; font-weight:bold; color:#0288d1;">-</div>
+          <div id="profile-active-title" class="player-title-pill" style="display:none; font-size:12px; padding:3px 10px;"></div>
           <div id="profile-user-meta" style="font-size:13px; color:#555;">รหัส: - | ชั้น: -</div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; text-align:center; margin:10px 0;">
@@ -878,10 +932,52 @@
             <div id="stat-lib-score" style="font-size:18px; font-weight:bold; color:#e65100;">0</div>
           </div>
         </div>
+        <div class="prof-feature-row">
+          <button type="button" class="prof-feature-btn" style="background:linear-gradient(135deg,#ec407a,#d81b60);" onclick="openCosmeticShopModal()">🛍️ ของตกแต่ง</button>
+          <button type="button" class="prof-feature-btn" style="background:linear-gradient(135deg,#26a69a,#00897b);" onclick="openAlbumModal()">📖 สมุดสะสม</button>
+          <button type="button" class="prof-feature-btn" style="background:linear-gradient(135deg,#7e57c2,#5e35b1);" onclick="openBadgesModal()">🏅 เหรียญตรา</button>
+        </div>
         <div style="display:flex; gap:8px; margin-top:10px;">
           <button type="button" class="btn" style="background:#ffebee; color:#c62828; flex:1; font-size:13px;" onclick="logoutUserAccount()">🚪 ล็อกเอาท์</button>
           <button type="button" class="btn btn-create" style="flex:1;" onclick="closeUserProfileModal()">✅ ปิด</button>
         </div>
+      </div>
+    </div>
+
+    <div id="cosmetic-shop-modal" class="modal-bg">
+      <div class="dice-box glass" style="width: 430px; max-height: 84vh; overflow-y: auto;">
+        <h2 style="color:#d81b60; margin-top:0; margin-bottom:4px;">🛍️ ร้านค้าแลกของตกแต่ง</h2>
+        <div style="font-size:13px; color:#555; margin-bottom:10px;">📚 คะแนนห้องสมุดของคุณ: <b id="cos-shop-score" style="color:#e65100; font-size:16px;">0</b> คะแนน</div>
+        <div class="cos-tabs">
+          <button type="button" class="cos-tab-btn active" data-tab="skin" onclick="switchCosmeticTab('skin')">🎨 สีชุด</button>
+          <button type="button" class="cos-tab-btn" data-tab="frame" onclick="switchCosmeticTab('frame')">🖼️ กรอบรูป</button>
+          <button type="button" class="cos-tab-btn" data-tab="dice" onclick="switchCosmeticTab('dice')">🎲 ลูกเต๋า</button>
+        </div>
+        <div id="cosmetic-shop-grid" class="cos-grid"></div>
+        <button type="button" class="btn" style="background:#e0e0e0; color:#333; margin-top:12px;" onclick="closeCosmeticShopModal()">⬅️ กลับโปรไฟล์</button>
+      </div>
+    </div>
+
+    <div id="album-modal" class="modal-bg">
+      <div class="dice-box glass" style="width: 450px; max-height: 84vh; overflow-y: auto;">
+        <h2 style="color:#00897b; margin-top:0; margin-bottom:4px;">📖 สมุดสะสมวรรณคดี</h2>
+        <div id="album-progress-text" style="font-size:13px; color:#555; margin-bottom:10px;">ปลดล็อกแล้ว 0/0 การ์ด</div>
+        <div class="cos-tabs">
+          <button type="button" class="cos-tab-btn active" data-atab="chars" onclick="switchAlbumTab('chars')">🎭 ตัวละคร</button>
+          <button type="button" class="cos-tab-btn" data-atab="bosses" onclick="switchAlbumTab('bosses')">👹 บอส</button>
+          <button type="button" class="cos-tab-btn" data-atab="events" onclick="switchAlbumTab('events')">🌍 เหตุการณ์</button>
+        </div>
+        <div id="album-grid" class="cos-grid"></div>
+        <button type="button" class="btn" style="background:#e0e0e0; color:#333; margin-top:12px;" onclick="closeAlbumModal()">⬅️ กลับโปรไฟล์</button>
+      </div>
+    </div>
+
+    <div id="badges-modal" class="modal-bg">
+      <div class="dice-box glass" style="width: 430px; max-height: 84vh; overflow-y: auto;">
+        <h2 style="color:#5e35b1; margin-top:0; margin-bottom:4px;">🏅 เหรียญตรา &amp; ฉายา</h2>
+        <div style="font-size:12.5px; color:#555; margin-bottom:10px;">ปลดล็อกจากการเล่นเกมและเลือกติดฉายาใต้ชื่อของคุณ</div>
+        <div id="badges-grid" style="display:flex; flex-direction:column; gap:8px; text-align:left;"></div>
+        <button type="button" class="btn" style="background:#e0e0e0; color:#333; margin-top:12px;" onclick="closeBadgesModal()">⬅️ กลับโปรไฟล์</button>
       </div>
     </div>
 
@@ -1047,7 +1143,8 @@
     <div id="sticker-swarm-layer"></div>
 
     <div id="dice-modal" class="modal-bg"><div class="dice-box dice-stage-box"><div class="dice-bg-rays"></div><h2 style="margin-top:0; position:relative; z-index:2;">🎲 กำลังเสี่ยงทายแต้ม...</h2><div class="dice-arena-wrap"><div class="dice-land-ring" id="dice-land-ring"></div><div class="dice-cube-scene" id="diceDisplay1"></div><div class="dice-cube-scene" id="diceDisplay2" style="display:none;"></div></div><div id="dice-bonus-display" style="position:relative; z-index:2; color:#ffd54f; font-weight:bold; margin-top:12px; font-size:20px; min-height:28px;"></div></div></div>
-    <div id="quiz-modal" class="modal-bg"><div class="dice-box glass" style="width: 450px;"><h2 style="color: #0288d1; margin-top:0;">📜 ตอบคำถามชิงพลัง</h2><div id="quiz-timer" style="font-size:14px; font-weight:bold; color:#e53935; background:#ffebee; display:inline-block; padding:4px 12px; border-radius:12px; margin-bottom:10px;">⏱️ เหลือเวลา 15 วินาที</div><p id="quiz-q" style="font-size: 19px; font-weight: bold; margin-bottom: 18px;">คำถามจะแสดงที่นี่?</p><div id="quiz-choices" style="display:flex; flex-direction:column; gap:10px;"></div></div></div>
+    <div id="quiz-modal" class="modal-bg"><div class="dice-box glass" style="width: 450px;"><h2 style="color: #0288d1; margin-top:0;">📜 ตอบคำถามชิงพลัง</h2><div id="quiz-streak-pill" class="quiz-streak-pill">🔥 คอมโบ x0</div><div id="quiz-timer" style="font-size:14px; font-weight:bold; color:#e53935; background:#ffebee; display:inline-block; padding:4px 12px; border-radius:12px; margin-bottom:10px;">⏱️ เหลือเวลา 15 วินาที</div><p id="quiz-q" style="font-size: 19px; font-weight: bold; margin-bottom: 18px;">คำถามจะแสดงที่นี่?</p><div id="quiz-choices" style="display:flex; flex-direction:column; gap:10px;"></div></div></div>
+    <div id="chest-pick-modal" class="modal-bg"><div class="dice-box glass" style="width: 430px;"><h2 style="color:#e65100; margin-top:0; margin-bottom:4px;">🎁 หีบสมบัติลึกลับ</h2><div id="chest-pick-subtitle" style="font-size:13.5px; font-weight:bold; color:#5d4037; margin-bottom:6px;">เลือกเปิดหีบสมบัติ 1 ใบเพื่อรับไอเท็ม!</div><div id="chest-pick-grid" class="chest-pick-grid"></div><div id="chest-pick-result" style="min-height:24px; font-size:14px; font-weight:bold; color:#2e7d32;"></div></div></div>
     <div id="shop-modal" class="modal-bg"><div class="dice-box glass" style="width: 550px; max-height: 82vh; overflow-y: auto; overflow-x: hidden;"><h2 style="color: #8e24aa; margin-top:0;">⛩️ ร้านค้าเวทมนตร์</h2><p style="margin:6px 0 10px;">พลังของคุณ: <span id="shop-power-display" style="color:#0288d1; font-weight:bold; font-size:20px;">0</span> ✨</p><div id="shop-bag-container" class="shop-bag-box"></div><div id="shop-items-container"></div><button class="btn btn-join" style="background: #e0e0e0; color:#333; margin-top:15px; width:100%;" onclick="closeShop()">❌ ออกจากร้านค้า</button></div></div>
     
     <div id="item-confirm-modal" class="modal-bg"><div class="dice-box glass"><h2 style="color:#4caf50; margin-top:0;">🪄 ข้อมูลไอเท็ม</h2><div style="font-size: 50px; margin: 10px 0;" id="item-confirm-icon">📦</div><h3 id="item-confirm-name" style="margin:0; color:#333; font-size: 22px;">ชื่อ</h3><div id="item-confirm-desc" style="color:#1a237e; font-size:14px; margin: 15px 0; padding: 10px; background: #e8eaf6; border-radius: 8px; font-weight: bold; line-height:1.5;">คำอธิบาย</div><div style="display:flex; gap:8px; margin-top:20px; flex-wrap:wrap; align-items:center;"><button id="btn-confirm-use" class="btn btn-create" style="background: #4caf50; color:white; flex:1;" onclick="confirmUseItem()">ใช้งาน</button><button id="btn-drop-item" class="btn" title="ทิ้งไอเท็ม" style="background: #ff7043; color:white; flex:0 0 54px; padding:12px 0; font-size:20px; display:none;" onclick="dropBagItem()">🗑️</button><button id="btn-cancel-use" class="btn btn-join" style="background: #e0e0e0; color:#333; flex:1;" onclick="cancelUseItem()">ยกเลิก</button></div></div></div>
@@ -2640,18 +2737,103 @@
       });
 
       const CHARACTER_SKINS = [
-        { id: 'default', name: 'ดั้งเดิม', color: 'linear-gradient(135deg, #b0bec5, #78909c)', filter: '' },
-        { id: 'crimson', name: 'เพลิงชาด', color: 'linear-gradient(135deg, #ff5252, #b71c1c)', filter: 'skin:h352,s1.12,l2' },
-        { id: 'azure', name: 'วารีคราม', color: 'linear-gradient(135deg, #29b6f6, #01579b)', filter: 'skin:h208,s1.10,l2' },
-        { id: 'emerald', name: 'มรกต', color: 'linear-gradient(135deg, #66bb6a, #1b5e20)', filter: 'skin:h146,s1.05,l1' },
-        { id: 'gold', name: 'สุวรรณ', color: 'linear-gradient(135deg, #ffd54f, #f57f17)', filter: 'skin:h43,s1.16,l5' },
-        { id: 'sakura', name: 'ซากุระ', color: 'linear-gradient(135deg, #f48fb1, #c2185b)', filter: 'skin:h334,s1.02,l6' },
-        { id: 'shadow', name: 'รัตติกาล', color: 'linear-gradient(135deg, #ab47bc, #4a148c)', filter: 'skin:h278,s1.10,l2' }
+        { id: 'default', name: 'ดั้งเดิม', color: 'linear-gradient(135deg, #b0bec5, #78909c)', filter: '', price: 0 },
+        { id: 'crimson', name: 'เพลิงชาด', color: 'linear-gradient(135deg, #ff5252, #b71c1c)', filter: 'skin:h352,s1.12,l2', price: 0 },
+        { id: 'azure', name: 'วารีคราม', color: 'linear-gradient(135deg, #29b6f6, #01579b)', filter: 'skin:h208,s1.10,l2', price: 0 },
+        { id: 'emerald', name: 'มรกต', color: 'linear-gradient(135deg, #66bb6a, #1b5e20)', filter: 'skin:h146,s1.05,l1', price: 0 },
+        { id: 'gold', name: 'สุวรรณ', color: 'linear-gradient(135deg, #ffd54f, #f57f17)', filter: 'skin:h43,s1.16,l5', price: 0 },
+        { id: 'sakura', name: 'ซากุระ', color: 'linear-gradient(135deg, #f48fb1, #c2185b)', filter: 'skin:h334,s1.02,l6', price: 0 },
+        { id: 'shadow', name: 'รัตติกาล', color: 'linear-gradient(135deg, #ab47bc, #4a148c)', filter: 'skin:h278,s1.10,l2', price: 0 },
+        { id: 'rainbow', name: 'สายรุ้งสวรรค์ (หายาก)', color: 'linear-gradient(135deg, #ff6ec7, #ffd54f, #4fc3f7)', filter: 'skin:h300,s1.35,l8', price: 40 },
+        { id: 'neon_cyan', name: 'ครามอสูรเรืองแสง (หายาก)', color: 'linear-gradient(135deg, #00e5ff, #00bfa5)', filter: 'skin:h178,s1.35,l6', price: 50 },
+        { id: 'rose_gold', name: 'กุหลาบทองคำ (หายาก)', color: 'linear-gradient(135deg, #ffab91, #d84315)', filter: 'skin:h18,s1.25,l9', price: 60 },
+        { id: 'obsidian', name: 'นิลกาฬ (หายาก)', color: 'linear-gradient(135deg, #546e7a, #212121)', filter: 'skin:h245,s0.55,l-10', price: 80 }
       ];
+      const COSMETIC_FRAMES = [
+        { id: 'default', name: 'กรอบมาตรฐาน', icon: '⚪', cls: '', price: 0, desc: 'กรอบเรียบง่ายดั้งเดิม' },
+        { id: 'frame_gold', name: 'กรอบทองคำมหาราช', icon: '👑', cls: 'pf-frame-gold', price: 30, desc: 'ขอบทองคำเปล่งประกาย' },
+        { id: 'frame_lotus', name: 'กรอบกลีบบัวชมพู', icon: '🪷', cls: 'pf-frame-lotus', price: 40, desc: 'ขอบสีชมพูกลีบบัวอ่อนหวาน' },
+        { id: 'frame_dragon', name: 'กรอบพญานาคอัคคี', icon: '🐉', cls: 'pf-frame-dragon', price: 60, desc: 'ขอบฟ้า-ม่วงสายฟ้าอสูร' },
+        { id: 'frame_royal', name: 'กรอบรัตนโกสินทร์', icon: '🌈', cls: 'pf-frame-royal', price: 100, desc: 'ขอบทองสายรุ้งระดับตำนาน' }
+      ];
+      const COSMETIC_DICE = [
+        { id: 'classic', name: 'ลูกเต๋างาช้าง', icon: '🎲', price: 0, color: 'linear-gradient(145deg,#fff,#ffefc2)', desc: 'ลูกเต๋ามาตรฐานขอบทอง' },
+        { id: 'jade', name: 'ลูกเต๋ามรกต', icon: '🟢', price: 35, color: 'linear-gradient(145deg,#e0f2f1,#26a69a)', desc: 'ลายหยกมรกตเขียวเย็นตา' },
+        { id: 'ruby', name: 'ลูกเต๋าทับทิมเพลิง', icon: '🔴', price: 50, color: 'linear-gradient(145deg,#ffebee,#e53935)', desc: 'ลายทับทิมแดงแรงฤทธิ์' },
+        { id: 'galaxy', name: 'ลูกเต๋าจักรวาล', icon: '🌌', price: 75, color: 'linear-gradient(145deg,#311b92,#1a237e)', desc: 'ลายอวกาศจุดแสงนีออน' },
+        { id: 'gold_royal', name: 'ลูกเต๋าทองคำแท้', icon: '✨', price: 100, color: 'linear-gradient(145deg,#fffde7,#ffb300)', desc: 'ลายทองอร่ามหรูหรา' }
+      ];
+      const BADGE_CATALOG = [
+        { id: 'first_step', name: 'ผู้เริ่มต้นวรรณคดี', icon: '🌟', desc: 'เล่นจบเกมแรกอย่างน้อย 1 ครั้ง' },
+        { id: 'champion', name: 'จอมราชันย์วรรณคดี', icon: '🏆', desc: 'ชนะอันดับ 1 อย่างน้อย 1 ครั้ง' },
+        { id: 'boss_slayer', name: 'นักปราบยักษ์', icon: '⚔️', desc: 'ปราบบอสสะสมครบ 3 ตัว' },
+        { id: 'wise_scholar', name: 'จอมปราชญ์วรรณคดี', icon: '🦉', desc: 'ตอบคำถามถูกสะสม 10 ข้อ หรือคอมโบ x3' },
+        { id: 'lucky_god', name: 'ดวงมหาเทพ', icon: '🎲', desc: 'ทอยลูกเต๋าได้แต้ม 6 ครบ 2 ครั้งในหนึ่งเกม' },
+        { id: 'pvp_warrior', name: 'ขุนศึกไร้พ่าย', icon: '💥', desc: 'สังหารคู่แข่ง PvP สะสมครบ 5 ครั้ง' },
+        { id: 'collector', name: 'นักสะสมตัวยง', icon: '📖', desc: 'ปลดล็อกการ์ดในสมุดสะสมครบ 10 ใบ' }
+      ];
+      const BOSS_LORE_MAP = {
+        'ยักษ์ตะบอง': 'อสูรร่างยักษ์ถือกระบองเหล็ก เฝ้าด่านป่าหิมพานต์ดุร้ายแต่แพ้ทางปัญญาและโชคชะตา',
+        'ครุฑ': 'พญานกเทวะเจ้าแห่งเวหา พลังปีกโหมกระหน่ำ สัญลักษณ์แห่งความกล้าหาญ',
+        'ทศกัณฐ์': 'พญายักษ์สิบพักตร์เจ้ากรุงลงกา ผู้ทรงฤทธิ์และกลศึกอันล้ำลึกแห่งเรื่องรามเกียรติ์',
+        'ผีเสื้อสมุทร': 'นางยักษ์ผู้ครองท้องทะเล ผู้มีมนตร์แปลงกายและพละกำลังมหาศาล',
+        'ยักษ์ดักทำร้าย': 'สมุนยักษ์จอมซุ่มโจมตีตามรายทาง ผู้กล้าที่ประมาทมักโดนดักปล้นพลัง'
+      };
       let selectedSkinFilter = '';
+      let activeCosmeticTab = 'skin';
+      let activeAlbumTab = 'chars';
+      let sessionMatchStats = { chars: new Set(), bosses: new Set(), events: new Set(), bossKills: 0, quizCorrect: 0, maxStreak: 0, sixRolls: 0 };
+
+      function resetSessionMatchStats() {
+        sessionMatchStats = { chars: new Set(), bosses: new Set(), events: new Set(), bossKills: 0, quizCorrect: 0, maxStreak: 0, sixRolls: 0 };
+      }
+
+      function getUserCosmetics() {
+        const c = (currentAuthUser && !currentAuthUser.isGuest && currentAuthUser.cosmetics) ? currentAuthUser.cosmetics : {};
+        return {
+          unlockedSkins: Array.isArray(c.unlockedSkins) ? c.unlockedSkins : [],
+          unlockedFrames: Array.isArray(c.unlockedFrames) ? c.unlockedFrames : [],
+          unlockedDice: Array.isArray(c.unlockedDice) ? c.unlockedDice : [],
+          equippedFrame: c.equippedFrame || 'default',
+          equippedDice: c.equippedDice || 'classic'
+        };
+      }
+      function getUserAlbum() {
+        const a = (currentAuthUser && !currentAuthUser.isGuest && currentAuthUser.album) ? currentAuthUser.album : {};
+        return {
+          chars: Array.isArray(a.chars) ? a.chars : [],
+          bosses: Array.isArray(a.bosses) ? a.bosses : [],
+          events: Array.isArray(a.events) ? a.events : []
+        };
+      }
+      function getUserBadges() {
+        const b = (currentAuthUser && !currentAuthUser.isGuest && currentAuthUser.badges) ? currentAuthUser.badges : {};
+        return {
+          unlocked: Array.isArray(b.unlocked) ? b.unlocked : [],
+          activeTitle: b.activeTitle || '',
+          bossKills: Number(b.bossKills) || 0,
+          quizCorrect: Number(b.quizCorrect) || 0,
+          maxStreak: Number(b.maxStreak) || 0
+        };
+      }
+      function isSkinUnlocked(skin) {
+        if (!skin || !skin.price || skin.price <= 0) return true;
+        return getUserCosmetics().unlockedSkins.includes(skin.id);
+      }
+      function getFrameCssClass(frameId) {
+        const f = COSMETIC_FRAMES.find(x => x.id === frameId);
+        return f ? f.cls : '';
+      }
+      function getTitleBadgeObj(titleId) {
+        return BADGE_CATALOG.find(b => b.id === titleId) || null;
+      }
 
       function selectSkin(skinId) {
         const skin = CHARACTER_SKINS.find(s => s.id === skinId) || CHARACTER_SKINS[0];
+        if (!isSkinUnlocked(skin)) {
+          showToast(`🔒 ปลดล็อกสกิน "${skin.name}" ได้ที่ โปรไฟล์ > 🛍️ ของตกแต่ง`);
+          return;
+        }
         selectedSkinFilter = skin.filter;
         const imgEl = document.getElementById('modal-char-img');
         if (imgEl && selectedCharObj) applyClothSkinToElement(imgEl, selectedCharObj.img, skin.filter);
@@ -2763,9 +2945,10 @@
 
           const picker = document.getElementById('skin-picker');
           if (picker) {
-            picker.innerHTML = CHARACTER_SKINS.map(s =>
-              `<button type="button" class="skin-swatch" data-skin-id="${s.id}" style="background:${s.color};" title="สกิน: ${s.name}" onclick="selectSkin('${s.id}')"></button>`
-            ).join('');
+            picker.innerHTML = CHARACTER_SKINS.map(s => {
+              const unlocked = isSkinUnlocked(s);
+              return `<button type="button" class="skin-swatch${unlocked ? '' : ' locked'}" data-skin-id="${s.id}" style="background:${s.color};" title="สกิน: ${s.name}${unlocked ? '' : ` (🔒 ${s.price} คะแนน)`}" onclick="selectSkin('${s.id}')"></button>`;
+            }).join('');
             selectSkin('default');
           }
 
@@ -2908,16 +3091,214 @@
         if (!currentAuthUser || currentAuthUser.isGuest) return;
         const avatarImg = document.getElementById('profile-avatar-img');
         const fallbackImg = (loadedCharacters && loadedCharacters[0] && loadedCharacters[0].img) || 'https://cdn-icons-png.flaticon.com/512/1004/1004313.png';
-        if (avatarImg) avatarImg.src = currentAuthUser.avatar || fallbackImg;
+        if (avatarImg) {
+          avatarImg.src = currentAuthUser.avatar || fallbackImg;
+          avatarImg.classList.remove('pf-frame-gold', 'pf-frame-lotus', 'pf-frame-dragon', 'pf-frame-royal');
+          const fCls = getFrameCssClass(getUserCosmetics().equippedFrame);
+          if (fCls) avatarImg.classList.add(fCls);
+        }
         const nameEl = document.getElementById('profile-user-name');
         const metaEl = document.getElementById('profile-user-meta');
+        const titleEl = document.getElementById('profile-active-title');
         if (nameEl) nameEl.innerText = currentAuthUser.name || currentAuthUser.id || '-';
+        if (titleEl) {
+          const tb = getTitleBadgeObj(getUserBadges().activeTitle);
+          if (tb) { titleEl.style.display = 'inline-block'; titleEl.innerText = `${tb.icon} ${tb.name}`; }
+          else { titleEl.style.display = 'none'; }
+        }
         if (metaEl) metaEl.innerText = `รหัส: ${currentAuthUser.id || '-'} | ชั้น: ${currentAuthUser.className || '-'}`;
         const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = String(v !== undefined ? v : 0); };
         setTxt('stat-played', currentAuthUser.gamesPlayed || 0);
         setTxt('stat-wins', currentAuthUser.wins || 0);
         setTxt('stat-kills', currentAuthUser.kills || 0);
         setTxt('stat-lib-score', currentAuthUser.libraryScore || 0);
+      }
+
+      function openCosmeticShopModal() {
+        if (!currentAuthUser || currentAuthUser.isGuest) return;
+        renderCosmeticShop();
+        const m = document.getElementById('cosmetic-shop-modal');
+        if (m) m.style.display = 'flex';
+      }
+      function closeCosmeticShopModal() {
+        const m = document.getElementById('cosmetic-shop-modal');
+        if (m) m.style.display = 'none';
+      }
+      function switchCosmeticTab(tab) {
+        activeCosmeticTab = tab || 'skin';
+        document.querySelectorAll('#cosmetic-shop-modal .cos-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === activeCosmeticTab));
+        renderCosmeticShop();
+      }
+      function renderCosmeticShop() {
+        const scoreEl = document.getElementById('cos-shop-score');
+        if (scoreEl) scoreEl.innerText = String((currentAuthUser && currentAuthUser.libraryScore) || 0);
+        const grid = document.getElementById('cosmetic-shop-grid');
+        if (!grid) return;
+        const cos = getUserCosmetics();
+        let items = [];
+        if (activeCosmeticTab === 'skin') {
+          items = CHARACTER_SKINS.filter(s => s.price > 0).map(s => ({
+            id: s.id, name: s.name, desc: 'สกินสีชุดตัวละครหายาก', price: s.price,
+            owned: cos.unlockedSkins.includes(s.id), equipped: false,
+            previewHtml: `<div class="cos-preview" style="background:${s.color}; border:2px solid #fff;"></div>`
+          }));
+        } else if (activeCosmeticTab === 'frame') {
+          items = COSMETIC_FRAMES.map(f => ({
+            id: f.id, name: f.name, desc: f.desc, price: f.price,
+            owned: f.price === 0 || cos.unlockedFrames.includes(f.id), equipped: cos.equippedFrame === f.id,
+            previewHtml: `<div class="cos-preview ${f.cls}">${f.icon}</div>`
+          }));
+        } else {
+          items = COSMETIC_DICE.map(d => ({
+            id: d.id, name: d.name, desc: d.desc, price: d.price,
+            owned: d.price === 0 || cos.unlockedDice.includes(d.id), equipped: cos.equippedDice === d.id,
+            previewHtml: `<div class="cos-preview" style="background:${d.color}; border:2px solid #ffb300;">${d.icon}</div>`
+          }));
+        }
+        grid.innerHTML = items.map(it => {
+          let btnHtml = '';
+          if (it.equipped) {
+            btnHtml = `<button type="button" class="cos-btn" style="background:#ffb300; color:#fff;" disabled>✅ กำลังใช้งาน</button>`;
+          } else if (it.owned) {
+            btnHtml = activeCosmeticTab === 'skin'
+              ? `<button type="button" class="cos-btn" style="background:#81c784; color:#fff;" disabled>✅ ปลดล็อกแล้ว (เลือกตอนเลือกตัว)</button>`
+              : `<button type="button" class="cos-btn" style="background:#4caf50; color:#fff;" onclick="equipCosmeticOption('${activeCosmeticTab}','${it.id}')">✨ สวมใส่</button>`;
+          } else {
+            btnHtml = `<button type="button" class="cos-btn" style="background:#ec407a; color:#fff;" onclick="buyCosmeticOption('${activeCosmeticTab}','${it.id}',${it.price})">📚 แลก ${it.price} คะแนน</button>`;
+          }
+          return `<div class="cos-card ${it.equipped ? 'equipped' : (it.owned ? 'owned' : '')}"><div>${it.previewHtml}<div style="font-weight:bold; font-size:13px; color:#333; text-align:center;">${it.name}</div><div style="font-size:11px; color:#666; text-align:center;">${it.desc}</div></div>${btnHtml}</div>`;
+        }).join('');
+      }
+      function buyCosmeticOption(cat, id, price) {
+        if (!currentAuthUser || currentAuthUser.isGuest) return;
+        if ((Number(currentAuthUser.libraryScore) || 0) < price) {
+          showToast(`⚠️ คะแนนห้องสมุดไม่พอ (ต้องการ ${price} คะแนน)`);
+          return;
+        }
+        showLoadingPopup('🛍️ กำลังแลกของตกแต่ง...');
+        google.script.run.withSuccessHandler(res => {
+          hideLoadingPopup();
+          if (res && res.success && res.user) {
+            currentAuthUser = Object.assign({ isGuest: false }, res.user);
+            syncAuthUiState();
+            renderUserProfileModal();
+            renderCosmeticShop();
+            playSound('coin');
+            showToast(res.alreadyOwned ? '✅ คุณมีไอเท็มนี้แล้ว!' : `🎉 แลกสำเร็จ! ใช้ไป ${res.spent || price} คะแนน`);
+          } else {
+            showToast('❌ ' + ((res && res.msg) || 'แลกของตกแต่งไม่สำเร็จ'));
+          }
+        }).withFailureHandler(() => {
+          hideLoadingPopup();
+          showToast('📡 เชื่อมต่อเซิร์ฟเวอร์ไม่ได้');
+        }).purchaseCosmeticItem(currentAuthUser.id, cat, id);
+      }
+      function equipCosmeticOption(cat, id) {
+        if (!currentAuthUser || currentAuthUser.isGuest) return;
+        const payload = cat === 'frame' ? { frame: id } : (cat === 'dice' ? { dice: id } : { activeTitle: id });
+        showLoadingPopup('✨ กำลังบันทึกการสวมใส่...');
+        google.script.run.withSuccessHandler(res => {
+          hideLoadingPopup();
+          if (res && res.success && res.user) {
+            currentAuthUser = Object.assign({ isGuest: false }, res.user);
+            renderUserProfileModal();
+            renderCosmeticShop();
+            renderBadgesModal();
+            playSound('coin');
+            showToast('✅ สวมใส่เรียบร้อย!');
+          } else {
+            showToast('❌ ' + ((res && res.msg) || 'บันทึกไม่สำเร็จ'));
+          }
+        }).withFailureHandler(() => {
+          hideLoadingPopup();
+          showToast('📡 เชื่อมต่อเซิร์ฟเวอร์ไม่ได้');
+        }).equipUserCustomization(currentAuthUser.id, payload);
+      }
+
+      function openAlbumModal() {
+        if (!currentAuthUser || currentAuthUser.isGuest) return;
+        renderAlbumModal();
+        const m = document.getElementById('album-modal');
+        if (m) m.style.display = 'flex';
+      }
+      function closeAlbumModal() {
+        const m = document.getElementById('album-modal');
+        if (m) m.style.display = 'none';
+      }
+      function switchAlbumTab(tab) {
+        activeAlbumTab = tab || 'chars';
+        document.querySelectorAll('#album-modal .cos-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.atab === activeAlbumTab));
+        renderAlbumModal();
+      }
+      function getAlbumCatalog() {
+        const charsPool = (loadedCharacters && loadedCharacters.length > 0) ? loadedCharacters : ((window.OFFLINE_GAME_CONFIG && window.OFFLINE_GAME_CONFIG.characters) || []);
+        const bossesMap = {};
+        Object.keys(cellEvents || {}).forEach(k => {
+          const ce = cellEvents[k];
+          if (ce && ce.bossPower > 0 && ce.bossName && !bossesMap[ce.bossName]) {
+            bossesMap[ce.bossName] = { name: ce.bossName, img: ce.bossImg, lore: BOSS_LORE_MAP[ce.bossName] || `อสูรวรรณคดีพลัง ${ce.bossPower}✨ ผู้พิทักษ์ช่องกระดาน` };
+          }
+        });
+        bossesMap['ยักษ์ดักทำร้าย'] = { name: 'ยักษ์ดักทำร้าย', img: ROAMING_MONSTER_IMG, lore: BOSS_LORE_MAP['ยักษ์ดักทำร้าย'] };
+        const eventsPool = Object.keys(eventsConfig || {}).map(k => ({
+          name: eventsConfig[k].name,
+          lore: typeof getEventDesc === 'function' ? getEventDesc(eventsConfig[k]) : 'เหตุการณ์ลี้ลับบนโลกวรรณคดี'
+        }));
+        return { chars: charsPool, bosses: Object.values(bossesMap), events: eventsPool };
+      }
+      function renderAlbumModal() {
+        const cat = getAlbumCatalog();
+        const album = getUserAlbum();
+        const total = cat.chars.length + cat.bosses.length + cat.events.length;
+        const unlockedTotal = album.chars.length + album.bosses.length + album.events.length;
+        const progEl = document.getElementById('album-progress-text');
+        if (progEl) progEl.innerText = `ปลดล็อกแล้ว ${unlockedTotal}/${total} การ์ด (เล่น/ปราบบอส/เจอเหตุการณ์เพื่อสะสม)`;
+        const grid = document.getElementById('album-grid');
+        if (!grid) return;
+        if (activeAlbumTab === 'chars') {
+          grid.innerHTML = cat.chars.map(c => {
+            const ok = album.chars.includes(c.name);
+            const lore = ok ? (c.bio || (CLIENT_CHAR_BALANCE[c.name] && CLIENT_CHAR_BALANCE[c.name].bio) || `วีรบุรุษวรรณคดีไทย (${c.name})`) : 'เลือกเล่นตัวละครนี้จนจบเกมเพื่อปลดล็อกเกร็ดความรู้';
+            return `<div class="album-card ${ok ? '' : 'locked'}"><img src="${c.img}" alt="${c.name}"><div style="font-weight:bold; font-size:12.5px; color:#0288d1;">${ok ? c.name : '🔒 ??? (' + c.name + ')'}</div><div style="font-size:11px; color:#555; line-height:1.35;">${lore}</div></div>`;
+          }).join('');
+        } else if (activeAlbumTab === 'bosses') {
+          grid.innerHTML = cat.bosses.map(b => {
+            const ok = album.bosses.includes(b.name);
+            const lore = ok ? b.lore : 'เอาชนะบอสตัวนี้ในการต่อสู้เพื่อปลดล็อกการ์ด';
+            return `<div class="album-card ${ok ? '' : 'locked'}"><img src="${b.img}" alt="${b.name}"><div style="font-weight:bold; font-size:12.5px; color:#c62828;">${ok ? b.name : '🔒 ??? (' + b.name + ')'}</div><div style="font-size:11px; color:#555; line-height:1.35;">${lore}</div></div>`;
+          }).join('');
+        } else {
+          grid.innerHTML = cat.events.map(ev => {
+            const ok = album.events.includes(ev.name);
+            const lore = ok ? ev.lore : 'พบเหตุการณ์โลกนี้ระหว่างการเล่นเพื่อปลดล็อก';
+            return `<div class="album-card ${ok ? '' : 'locked'}"><div style="font-size:28px;">${ok ? '🌍' : '🔒'}</div><div style="font-weight:bold; font-size:12.5px; color:#6a1b9a;">${ev.name}</div><div style="font-size:11px; color:#555; line-height:1.35;">${lore}</div></div>`;
+          }).join('');
+        }
+      }
+
+      function openBadgesModal() {
+        if (!currentAuthUser || currentAuthUser.isGuest) return;
+        renderBadgesModal();
+        const m = document.getElementById('badges-modal');
+        if (m) m.style.display = 'flex';
+      }
+      function closeBadgesModal() {
+        const m = document.getElementById('badges-modal');
+        if (m) m.style.display = 'none';
+      }
+      function renderBadgesModal() {
+        const grid = document.getElementById('badges-grid');
+        if (!grid) return;
+        const badges = getUserBadges();
+        grid.innerHTML = BADGE_CATALOG.map(b => {
+          const ok = badges.unlocked.includes(b.id);
+          const isEquipped = badges.activeTitle === b.id;
+          let actionBtn = '';
+          if (!ok) actionBtn = `<span style="font-size:11px; color:#888; font-weight:bold;">🔒 ยังไม่ปลดล็อก</span>`;
+          else if (isEquipped) actionBtn = `<button type="button" class="cos-btn" style="width:auto; padding:5px 10px; background:#ffb300; color:#fff;" onclick="equipCosmeticOption('title','')">✅ ใส่อยู่ (ถอด)</button>`;
+          else actionBtn = `<button type="button" class="cos-btn" style="width:auto; padding:5px 10px; background:#5e35b1; color:#fff;" onclick="equipCosmeticOption('title','${b.id}')">✨ ติดฉายานี้</button>`;
+          return `<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:${ok ? '#fff' : '#f5f5f5'}; border:2px solid ${isEquipped ? '#ffb300' : (ok ? '#b39ddb' : '#e0e0e0')}; border-radius:14px; padding:9px 11px; opacity:${ok ? 1 : 0.72};"><div style="display:flex; align-items:center; gap:9px;"><div style="font-size:26px;">${b.icon}</div><div><div style="font-weight:bold; font-size:13.5px; color:#333;">${b.name}</div><div style="font-size:11px; color:#666;">${b.desc}</div></div></div>${actionBtn}</div>`;
+        }).join('');
       }
 
       function openUserProfileModal() {
@@ -3068,6 +3449,9 @@
           activeCost: characterObj.activeCost || 0,
           activeCooldown: characterObj.activeCooldown || 0,
           currentCooldown: 0,
+          profileFrame: characterObj.profileFrame || 'default',
+          diceSkin: characterObj.diceSkin || 'classic',
+          activeTitle: characterObj.activeTitle || '',
           status: []
         };
       }
@@ -3103,7 +3487,14 @@
             confirmBtn.innerText = '✅ เลือก';
           }
         };
-        const payloadChar = Object.assign({}, selectedCharObj, { skinFilter: selectedSkinFilter || '' });
+        const cos = getUserCosmetics();
+        const tb = getTitleBadgeObj(getUserBadges().activeTitle);
+        const payloadChar = Object.assign({}, selectedCharObj, {
+          skinFilter: selectedSkinFilter || '',
+          profileFrame: cos.equippedFrame || 'default',
+          diceSkin: cos.equippedDice || 'classic',
+          activeTitle: tb ? `${tb.icon} ${tb.name}` : ''
+        });
 
         if (lobbyMode === 'solo') {
           isLocalSoloMode = true;
@@ -3165,6 +3556,7 @@
         isMyTurnProcessing = false; isAnnouncingTurn = false; isPollInFlight = false; pollStartedAt = 0; lastStateVersion = null; lastQueuedVersion = null; activeTurnId = -1;
         lastSeenRollId = 0; lastBroadcastId = 0; lastSeenCombatId = 0; lastSeenDeathId = 0; lastSeenStickerId = 0;
         clearSeenEventSets();
+        resetSessionMatchStats();
         activeStickerBubble = null;
         lastDeathPromise = null;
         popupQueue.length = 0; isPopupShowing = false;
@@ -3455,6 +3847,7 @@
           lastQueuedVersion = null;
           lastSeenRollId = 0; lastBroadcastId = 0; lastSeenCombatId = 0; lastSeenDeathId = 0; lastSeenStickerId = 0;
           clearSeenEventSets();
+          resetSessionMatchStats();
           remoteFxQueue = [];
           isRemoteFxPlaying = false;
           if (isHost && fbDb && myRoomCode) {
@@ -3706,6 +4099,16 @@
           const myRank = myRankIdx >= 0 ? myRankIdx + 1 : 4;
           const myP = gameData.players.find(p => p.id === myPlayerId);
           const myKills = myP ? (myP.pvpKills || 0) : 0;
+          if (myP && myP.name) sessionMatchStats.chars.add(myP.name);
+          const extraStats = {
+            addChars: Array.from(sessionMatchStats.chars),
+            addBosses: Array.from(sessionMatchStats.bosses),
+            addEvents: Array.from(sessionMatchStats.events),
+            addBossKills: sessionMatchStats.bossKills || 0,
+            addQuizCorrect: sessionMatchStats.quizCorrect || 0,
+            maxQuizStreak: sessionMatchStats.maxStreak || 0,
+            unlockBadges: sessionMatchStats.sixRolls >= 2 ? ['lucky_god'] : []
+          };
           const basePtsTable = { 1: 50, 2: 30, 3: 10, 4: 0 };
           let estPts = basePtsTable[myRank] || 0;
           if (isLocalSoloMode) estPts = Math.floor(estPts / 2);
@@ -3729,7 +4132,7 @@
                 }
               }).withFailureHandler(() => {
                 showToast('⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้\nไม่สามารถบันทึกคะแนนรอบนี้', 2200);
-              }).recordUserMatchResult(currentAuthUser.id, matchKey, myRank, myKills, Boolean(isLocalSoloMode));
+              }).recordUserMatchResult(currentAuthUser.id, matchKey, myRank, myKills, Boolean(isLocalSoloMode), extraStats);
             }
           }
         }
@@ -3918,7 +4321,7 @@
           lastSeenRollId = re.id;
           markEventSeen(seenRollIds, re.id);
           if (!isLocallyControlledActor(re.pId)) {
-            await playAnimatedDiceStage(re.r1, re.r2 || 0, re.bonus || 0, re.penalty || 0, `🎲 ${re.name}\nกำลังทอยเต๋า...`, false, null, re.r1 === 6);
+            await playAnimatedDiceStage(re.r1, re.r2 || 0, re.bonus || 0, re.penalty || 0, `🎲 ${re.name}\nกำลังทอยเต๋า...`, false, null, re.r1 === 6, re.diceSkin || 'classic');
             await delay(320);
           }
         }
@@ -3947,6 +4350,10 @@
           const bc = snap.broadcast;
           lastBroadcastId = bc.id;
           markEventSeen(seenBroadcastIds, bc.id);
+          if (bc.title && bc.title.includes('เหตุการณ์โลก:')) {
+            const evN = bc.title.split('เหตุการณ์โลก:').slice(1).join('').trim();
+            if (evN) sessionMatchStats.events.add(evN);
+          }
           if (!isLocallyControlledActor(bc.pId)) {
             if (inferActionCategory(bc) === 'world') triggerCenterNagaEffect('world');
             await playBroadcastCutscene(bc);
@@ -4330,8 +4737,11 @@
           card.dataset.pid = p.id;
           const cardPlayerName = p.isBot ? formatBotDisplayName(p.name) : p.name;
           const deadNote = p.lives <= 0 ? `<div style="font-size:11px; color:#c62828; font-weight:bold; margin-bottom:2px;">💀 ตกรอบ • 👁️ ผู้ชม</div>` : '';
+          const titlePillHtml = p.activeTitle ? `<div class="player-title-pill">${p.activeTitle}</div>` : '';
+          const streakHtml = (p.quizStreak && p.quizStreak >= 2 && p.lives > 0) ? ` <span style="font-size:10.5px; color:#e65100; font-weight:bold;">🔥x${p.quizStreak}</span>` : '';
           const ringClass = (gameData.status === 'Playing' && gameData.turn === p.id && p.lives > 0) ? 'has-countdown' : '';
-          card.innerHTML = `<div class="avatar-ring-wrap ${ringClass}" id="avatar-ring-${p.id}"><svg class="countdown-ring-svg" viewBox="0 0 68 68"><circle class="countdown-track" cx="34" cy="34" r="30" /><circle class="countdown-progress" id="countdown-arc-${p.id}" cx="34" cy="34" r="30" /></svg><img id="card-avatar-${p.id}" src=""><span class="countdown-sec-badge" id="countdown-sec-${p.id}">30s</span></div><br><b>${crownBadge}${shieldBadge}${evadeBadge}${immuneBadge}${reflectBadge}${silenceBadge} ${cardPlayerName}</b>${deadNote}<br>${hearts}<br><span style="color:#0288d1; font-weight:bold;">✨ ${p.power}</span>${p.lives > 0 ? itemsHtml + actSkillHtml : ''}`;
+          const pFrameCls = getFrameCssClass(p.profileFrame);
+          card.innerHTML = `<div class="avatar-ring-wrap ${ringClass}" id="avatar-ring-${p.id}"><svg class="countdown-ring-svg" viewBox="0 0 68 68"><circle class="countdown-track" cx="34" cy="34" r="30" /><circle class="countdown-progress" id="countdown-arc-${p.id}" cx="34" cy="34" r="30" /></svg><img id="card-avatar-${p.id}" class="${pFrameCls}" src=""><span class="countdown-sec-badge" id="countdown-sec-${p.id}">30s</span></div><br><b>${crownBadge}${shieldBadge}${evadeBadge}${immuneBadge}${reflectBadge}${silenceBadge} ${cardPlayerName}</b>${titlePillHtml}${deadNote}<br>${hearts}<br><span style="color:#0288d1; font-weight:bold;">✨ ${p.power}</span>${streakHtml}${p.lives > 0 ? itemsHtml + actSkillHtml : ''}`;
           ui.appendChild(card);
           applyClothSkinToElement(document.getElementById(`card-avatar-${p.id}`), p.icon, p.skinFilter);
         });
@@ -5023,12 +5433,18 @@
       let lastSeenRollId = 0;
       let lastSeenCombatId = 0;
 
-      function playAnimatedDiceStage(baseRoll1, baseRoll2, bonus, penalty, titleText = '🎲 กำลังเสี่ยงทายแต้ม...', quickMode = false, targetPlayer = null, showCritOnly = false) {
+      function playAnimatedDiceStage(baseRoll1, baseRoll2, bonus, penalty, titleText = '🎲 กำลังเสี่ยงทายแต้ม...', quickMode = false, targetPlayer = null, showCritOnly = false, diceThemeOverride = '') {
         closeSettingsPanel();
         return new Promise(resolve => {
           const modal = document.getElementById('dice-modal');
           const diceContainer1 = document.getElementById('diceDisplay1');
           const diceContainer2 = document.getElementById('diceDisplay2');
+          const themeId = diceThemeOverride || (targetPlayer && targetPlayer.diceSkin) || 'classic';
+          [diceContainer1, diceContainer2].forEach(dc => {
+            if (!dc) return;
+            dc.classList.remove('dice-theme-jade', 'dice-theme-ruby', 'dice-theme-galaxy', 'dice-theme-gold_royal');
+            if (themeId && themeId !== 'classic') dc.classList.add('dice-theme-' + themeId);
+          });
           const bonusDisplay = document.getElementById('dice-bonus-display');
           const landRing = document.getElementById('dice-land-ring');
           const headerEl = modal ? modal.querySelector('h2') : null;
@@ -5159,13 +5575,14 @@
         }
 
         let totalRoll = Math.max(1, baseRoll1 + baseRoll2 + bonus - penalty);
-        const rollEvt = { id: Date.now(), pId: myPlayerId, name: me.name, r1: baseRoll1, r2: baseRoll2, total: totalRoll, bonus: bonus, penalty: penalty };
+        if (baseRoll1 === 6) sessionMatchStats.sixRolls++;
+        const rollEvt = { id: Date.now(), pId: myPlayerId, name: me.name, r1: baseRoll1, r2: baseRoll2, total: totalRoll, bonus: bonus, penalty: penalty, diceSkin: me.diceSkin || 'classic' };
         gameData.lastRollEvent = rollEvt;
         lastSeenRollId = rollEvt.id;
         markEventSeen(seenRollIds, rollEvt.id);
         syncLiveTurnStep('roll');
 
-        await playAnimatedDiceStage(baseRoll1, baseRoll2, bonus, penalty, `🎲 ${me.name}\nกำลังทอยเต๋า...`, false, me);
+        await playAnimatedDiceStage(baseRoll1, baseRoll2, bonus, penalty, `🎲 ${me.name}\nกำลังทอยเต๋า...`, false, me, false, me.diceSkin || 'classic');
         await delay(320);
         processMyMove(totalRoll);
       }
@@ -5206,6 +5623,17 @@
                 qObj.choices.forEach((choice, idx) => { container.innerHTML += `<button class="btn btn-create" style="background: #e1f5fe; color:#0288d1; border:2px solid #0288d1; margin-bottom:10px;" onclick="answerQuiz(${idx}, ${qObj.ans}, ${rewardScore})">${choice}</button>`; });
 
                 let timeLeft = 15;
+                const streakEl = document.getElementById('quiz-streak-pill');
+                const curStreak = me.quizStreak || 0;
+                if (streakEl) {
+                  if (curStreak >= 1) {
+                    streakEl.style.display = 'inline-block';
+                    streakEl.classList.toggle('hot', curStreak >= 2);
+                    streakEl.innerText = curStreak >= 2 ? `🔥🔥 คอมโบ x${curStreak} (ตอบถูกมีโบนัสไฟลุก!)` : `🔥 คอมโบ x1 (ตอบถูกอีกข้อรับ +100✨!)`;
+                  } else {
+                    streakEl.style.display = 'none';
+                  }
+                }
                 const timerEl = document.getElementById('quiz-timer');
                 if (timerEl) timerEl.innerText = `⏱️ เหลือเวลา ${timeLeft} วินาที`;
                 if (quizTimerInterval) clearInterval(quizTimerInterval);
@@ -5219,12 +5647,32 @@
                     if (quizTimerInterval) { clearInterval(quizTimerInterval); quizTimerInterval = null; }
                     modal.style.display = 'none';
                     if(selected === correct) { 
-                        showToast(`🎉 ตอบถูก! รับพลัง +${score}`); showFloatingAnim(`+${score}✨`, '#00e676', me.pos); playSound('coin'); me.power += score; 
+                        me.quizStreak = (me.quizStreak || 0) + 1;
+                        sessionMatchStats.quizCorrect++;
+                        sessionMatchStats.maxStreak = Math.max(sessionMatchStats.maxStreak, me.quizStreak);
+                        let streakBonus = 0;
+                        if (me.quizStreak === 2) streakBonus = 100;
+                        else if (me.quizStreak >= 3) streakBonus = 200;
+                        const totalGain = score + streakBonus;
+                        me.power += totalGain;
+                        if (streakBonus > 0) {
+                          const hotTag = me.quizStreak >= 3 ? `🔥🔥 คอมโบ x${me.quizStreak} ไฟลุก!` : `🔥 คอมโบ x${me.quizStreak}!`;
+                          showToast(`${hotTag}\nตอบถูก! รับ +${score}✨ + โบนัส +${streakBonus}✨`);
+                          showFloatingAnim(`+${totalGain}✨ 🔥x${me.quizStreak}`, '#ff6d00', me.pos);
+                          spawnBoardEffect(me.pos, '#ff6d00', '🔥');
+                          playSound('levelup');
+                        } else {
+                          showToast(`🎉 ตอบถูก! รับพลัง +${score}`);
+                          showFloatingAnim(`+${score}✨`, '#00e676', me.pos);
+                          playSound('coin');
+                        }
                         if(isBonusSpawn || me.skillType === 'quiz_master') { 
                             grantRandomItemToPlayer(me);
                         }
                     } else {
-                        const timeoutText = selected === -1 ? '⏰ หมดเวลา! หักพลัง -200' : '❌ ผิด! หักพลัง -200';
+                        const hadStreak = (me.quizStreak || 0) >= 2;
+                        me.quizStreak = 0;
+                        const timeoutText = (selected === -1 ? '⏰ หมดเวลา! หักพลัง -200' : '❌ ผิด! หักพลัง -200') + (hadStreak ? '\n💔 คอมโบหลุด!' : '');
                         showToast(timeoutText); showFloatingAnim(`-200✨`, '#e53935', me.pos); playSound('hurt'); triggerShake(); me.power = Math.max(0, me.power - 200);
                     }
                     syncLiveTurnStep('quiz');
@@ -5369,6 +5817,7 @@
       async function triggerWorldEvent() {
           try {
               let keys = Object.keys(eventsConfig); if(keys.length === 0) return; let ev = eventsConfig[getRandomEventKey()];
+              if (ev && ev.name) sessionMatchStats.events.add(ev.name);
               document.getElementById('flash-overlay').style.background = '#ce93d8'; document.getElementById('flash-overlay').classList.add('flash-anim'); setTimeout(() => { document.getElementById('flash-overlay').classList.remove('flash-anim'); document.getElementById('flash-overlay').style.background = '#fff59d'; }, 600);
               let bcast = { id: Date.now(), pId: myPlayerId, title: `🌍 เหตุการณ์โลก: ${ev.name}`, desc: `${getEventDesc(ev)}`, img: '🌀' }; gameData.broadcast = bcast; lastBroadcastId = bcast.id;
               triggerCenterNagaEffect('world');
@@ -5654,6 +6103,8 @@
                           if(bossResolved) return; bossResolved = true;
                           modal.style.display = 'none'; triggerShake(); playSound('hit'); showToast(`⚡ ${me.name}\nปลิดชีพ ${bossConfig.bossName} สำเร็จ!`); await delay(550); 
                           me.power += 100; showFloatingAnim('+100✨', '#00e676', me.pos);
+                          if (bossConfig.bossName) sessionMatchStats.bosses.add(bossConfig.bossName);
+                          sessionMatchStats.bossKills++;
                           if(!bossConfig.isSpecial) { me.bossKills = (me.bossKills || 0) + 1; if (!gameData.bossLevels) gameData.bossLevels = {}; gameData.bossLevels[me.pos] = (gameData.bossLevels[me.pos] || 1) * 2; if (!gameData.bossNerfs) gameData.bossNerfs = {}; gameData.bossNerfs[me.pos] = 0; }
                           grantRandomItemToPlayer(me);
                           return resolve(); 
@@ -5697,6 +6148,8 @@
                     if(myTotal >= bossTotal) { 
                         playSound('coin'); 
                         me.power += 100; showFloatingAnim('+100✨', '#00e676', me.pos);
+                        if (bossConfig.bossName) sessionMatchStats.bosses.add(bossConfig.bossName);
+                        sessionMatchStats.bossKills++;
                         if(bossConfig.isSpecial) { me.power += 200; showFloatingAnim('+200✨', '#00e676', me.pos); } 
                         else { me.bossKills = (me.bossKills || 0) + 1; if (!gameData.bossLevels) gameData.bossLevels = {}; gameData.bossLevels[me.pos] = (gameData.bossLevels[me.pos] || 1) * 2; if (!gameData.bossNerfs) gameData.bossNerfs = {}; gameData.bossNerfs[me.pos] = 0; }
                         grantRandomItemToPlayer(me);
@@ -5751,6 +6204,92 @@
           return checkWinCondition();
       }
 
+      function openChestPickModal(me) {
+        return new Promise(resolve => {
+          try {
+            const modal = document.getElementById('chest-pick-modal');
+            const grid = document.getElementById('chest-pick-grid');
+            const resultEl = document.getElementById('chest-pick-result');
+            const subEl = document.getElementById('chest-pick-subtitle');
+            const allKeys = Object.keys(itemsConfig || {});
+            if (!modal || !grid || allKeys.length === 0) {
+              grantRandomItemToPlayer(me);
+              return resolve();
+            }
+            const pool = [...allKeys];
+            for (let i = pool.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            const choices = [];
+            for (let i = 0; i < 3; i++) {
+              choices.push(pool[i % pool.length]);
+            }
+            if (subEl) subEl.innerText = 'เลือกเปิดหีบสมบัติ 1 ใบเพื่อรับไอเท็ม!';
+            if (resultEl) resultEl.innerText = '';
+            grid.innerHTML = choices.map((_, idx) =>
+              `<button type="button" class="chest-pick-card" data-cidx="${idx}"><span class="chest-emo">🎁</span><span style="font-size:12px; font-weight:bold; color:#6d4c41;">หีบที่ ${idx + 1}</span></button>`
+            ).join('');
+
+            let pickedDone = false;
+            modal.style.display = 'flex';
+            const btns = Array.from(grid.querySelectorAll('.chest-pick-card'));
+            btns.forEach((btn, idx) => {
+              btn.onclick = async () => {
+                if (pickedDone) return;
+                pickedDone = true;
+                const chosenKey = choices[idx];
+                const chosenItm = itemsConfig[chosenKey] || { icon: '📦', name: 'ไอเท็มปริศนา' };
+                btns.forEach((b, bIdx) => {
+                  b.disabled = true;
+                  const k = choices[bIdx];
+                  const itm = itemsConfig[k] || { icon: '📦', name: 'ไอเท็ม' };
+                  b.classList.add(bIdx === idx ? 'picked' : 'missed');
+                  b.innerHTML = `<span class="chest-emo">${itm.icon}</span><span style="font-size:11.5px; font-weight:bold; color:${bIdx === idx ? '#1b5e20' : '#666'};">${itm.name}</span>`;
+                });
+
+                if (!Array.isArray(me.items)) me.items = [];
+                const maxCap = me.skillType === 'extra_item_slot' ? 4 : 3;
+                let gotText = '';
+                if (me.items.length < maxCap) {
+                  me.items.push(chosenKey);
+                  playSound('levelup');
+                  if (me.skillType === 'bonus_chest' && me.items.length < maxCap) {
+                    const bonusKey = getRandomItemKey();
+                    if (bonusKey) me.items.push(bonusKey);
+                  }
+                  gotText = `🎉 ได้รับ ${chosenItm.icon} ${chosenItm.name}!`;
+                  showToast(`🎁 เปิดหีบเจอ ${chosenItm.icon} ${chosenItm.name}!`);
+                  showFloatingAnim(chosenItm.icon, '#ffd54f', me.pos);
+                } else {
+                  playSound('hurt');
+                  gotText = `🎒 กระเป๋าเต็มแล้ว! (${me.items.length}/${maxCap})`;
+                  showToast(`🎒 กระเป๋าเต็มแล้ว! อดรับ ${chosenItm.name}`);
+                }
+                if (resultEl) resultEl.innerText = gotText;
+                if (subEl) subEl.innerText = 'เปิดเผยไอเท็มในหีบทั้ง 3 ใบแล้ว!';
+
+                const bcast = { id: Date.now(), pId: myPlayerId, title: `🎁 ${me.name}`, desc: `เปิดหีบสมบัติ ได้รับ ${chosenItm.icon} ${chosenItm.name}!`, img: chosenItm.icon || '🎁', fxType: 'chest' };
+                if (gameData) {
+                  gameData.broadcast = bcast;
+                  lastBroadcastId = bcast.id;
+                  markEventSeen(seenBroadcastIds, bcast.id);
+                }
+                syncLiveTurnStep('chest');
+                updateUI();
+                await delay(1450);
+                modal.style.display = 'none';
+                resolve();
+              };
+            });
+          } catch (e) {
+            const modal = document.getElementById('chest-pick-modal');
+            if (modal) modal.style.display = 'none';
+            resolve();
+          }
+        });
+      }
+
       async function triggerCellEffect(me) {
           if(me.lives <= 0) return; 
           addGameLog(`🎯 <b>${me.name}</b> ตกช่อง ${me.pos}`);
@@ -5786,14 +6325,13 @@
               if(evt.warpTo > 0) { me.pos = evt.warpTo; await delay(500); await animateStep(me.id, me.pos); }
               if(evt.skip > 0) { me.skipTurns = evt.skip; }
               if(evt.isChest) { 
-                  let bcast = { id: Date.now(), pId: myPlayerId, title: `🎁 ${me.name}`, desc: `เปิดหีบสมบัติ! ได้รับไอเท็มเวทมนตร์ลึกลับ`, img: '🎁' }; gameData.broadcast = bcast; lastBroadcastId = bcast.id; await playBroadcastCutscene(bcast);
-                  if (grantRandomItemToPlayer(me)) playSound('coin');
+                  await openChestPickModal(me);
                   if (me.skillType === 'chest_gold') {
                     const cgVal = me.skillVal || 300;
                     me.power += cgVal;
                     showFloatingAnim(`+${cgVal}✨`, '#ffd54f', me.pos);
                   }
-                  await delay(450); 
+                  await delay(350); 
               }
               if(evt.isEvent) { await triggerWorldEvent(); }
               if(evt.isShop && me.lives > 0) { 

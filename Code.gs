@@ -19,6 +19,9 @@ const ALLOWED_API_ACTIONS = {
   getUserProfile: true,
   updateUserAvatar: true,
   recordUserMatchResult: true,
+  purchaseCosmeticItem: true,
+  equipUserCustomization: true,
+  syncUserProgress: true,
   syncAllUpdatesToSheet: true
 };
 
@@ -314,6 +317,10 @@ function buildPlayerObject(id, playerName, characterObj, isBot) {
     currentCooldown: 0,
     status: []
   };
+  if (characterObj && characterObj.profileFrame) player.profileFrame = String(characterObj.profileFrame);
+  if (characterObj && characterObj.diceSkin) player.diceSkin = String(characterObj.diceSkin);
+  if (characterObj && characterObj.activeTitle) player.activeTitle = String(characterObj.activeTitle);
+  return player;
 }
 
 function cleanupExpiredRooms(sheet) {
@@ -1276,13 +1283,73 @@ function syncAllUpdatesToSheet() {
   return { success: true, msg: 'อัปเดตสมดุล สกิล/ไอเท็มไม่ซ้ำ คอลัมน์ Bio และชีต Users/SkillLibrary เรียบร้อย!' };
 }
 
+const COSMETIC_CATALOG_SERVER = {
+  skin: { rainbow: 40, neon_cyan: 50, rose_gold: 60, obsidian: 80 },
+  frame: { frame_gold: 30, frame_lotus: 40, frame_dragon: 60, frame_royal: 100 },
+  dice: { jade: 35, ruby: 50, galaxy: 75, gold_royal: 100 }
+};
+
+function safeJsonParse(raw, fallback) {
+  if (!raw || typeof raw !== 'string') return fallback;
+  try {
+    const parsed = JSON.parse(raw);
+    return (parsed && typeof parsed === 'object') ? parsed : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function normalizeUserCosmetics(raw) {
+  const c = safeJsonParse(raw, {});
+  return {
+    unlockedSkins: Array.isArray(c.unlockedSkins) ? c.unlockedSkins : [],
+    unlockedFrames: Array.isArray(c.unlockedFrames) ? c.unlockedFrames : [],
+    unlockedDice: Array.isArray(c.unlockedDice) ? c.unlockedDice : [],
+    equippedFrame: typeof c.equippedFrame === 'string' && c.equippedFrame ? c.equippedFrame : 'default',
+    equippedDice: typeof c.equippedDice === 'string' && c.equippedDice ? c.equippedDice : 'classic'
+  };
+}
+
+function normalizeUserAlbum(raw) {
+  const a = safeJsonParse(raw, {});
+  return {
+    chars: Array.isArray(a.chars) ? a.chars : [],
+    bosses: Array.isArray(a.bosses) ? a.bosses : [],
+    events: Array.isArray(a.events) ? a.events : []
+  };
+}
+
+function normalizeUserBadges(raw) {
+  const b = safeJsonParse(raw, {});
+  return {
+    unlocked: Array.isArray(b.unlocked) ? b.unlocked : [],
+    activeTitle: typeof b.activeTitle === 'string' ? b.activeTitle : '',
+    bossKills: Number(b.bossKills) || 0,
+    quizCorrect: Number(b.quizCorrect) || 0,
+    maxStreak: Number(b.maxStreak) || 0
+  };
+}
+
+function mergeUniqueStrList(baseArr, addArr) {
+  const set = {};
+  (Array.isArray(baseArr) ? baseArr : []).forEach(v => { const s = String(v || '').trim(); if (s) set[s] = true; });
+  (Array.isArray(addArr) ? addArr : []).forEach(v => { const s = String(v || '').trim(); if (s) set[s] = true; });
+  return Object.keys(set);
+}
+
 function getOrCreateUsersSheet(ss) {
   let sheet = ss.getSheetByName(USERS_SHEET_NAME);
+  const fullHeaders = ['UserID', 'Name', 'Class', 'GamesPlayed', 'Wins', 'PvPKills', 'GameScore', 'Avatar', 'LastUpdated', 'LastMatchId', 'CosmeticsJson', 'AlbumJson', 'BadgesJson'];
   if (!sheet) {
     sheet = ss.insertSheet(USERS_SHEET_NAME);
-    sheet.appendRow(['UserID', 'Name', 'Class', 'GamesPlayed', 'Wins', 'PvPKills', 'GameScore', 'Avatar', 'LastUpdated', 'LastMatchId']);
+    sheet.appendRow(fullHeaders);
   } else if (sheet.getLastRow() === 0) {
-    sheet.appendRow(['UserID', 'Name', 'Class', 'GamesPlayed', 'Wins', 'PvPKills', 'GameScore', 'Avatar', 'LastUpdated', 'LastMatchId']);
+    sheet.appendRow(fullHeaders);
+  } else if (sheet.getLastColumn() < 13) {
+    const existingHdr = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+    for (let c = existingHdr.length; c < fullHeaders.length; c++) {
+      sheet.getRange(1, c + 1).setValue(fullHeaders[c]);
+    }
   }
   return sheet;
 }
@@ -1342,7 +1409,10 @@ function findOrCreateGameUserRow(usersSheet, studentInfo) {
         kills: Number(data[i][5]) || 0,
         gameScore: Number(data[i][6]) || 0,
         avatar: String(data[i][7] || '').trim(),
-        lastMatchId: String(data[i][9] || '').trim()
+        lastMatchId: String(data[i][9] || '').trim(),
+        cosmetics: normalizeUserCosmetics(String(data[i][10] || '')),
+        album: normalizeUserAlbum(String(data[i][11] || '')),
+        badges: normalizeUserBadges(String(data[i][12] || ''))
       };
     }
   }
@@ -1357,6 +1427,9 @@ function findOrCreateGameUserRow(usersSheet, studentInfo) {
     0,
     '',
     new Date(),
+    '',
+    '',
+    '',
     ''
   ]);
   const newRowIdx = usersSheet.getLastRow();
@@ -1370,7 +1443,27 @@ function findOrCreateGameUserRow(usersSheet, studentInfo) {
     kills: 0,
     gameScore: 0,
     avatar: '',
-    lastMatchId: ''
+    lastMatchId: '',
+    cosmetics: normalizeUserCosmetics(''),
+    album: normalizeUserAlbum(''),
+    badges: normalizeUserBadges('')
+  };
+}
+
+function buildUserResponseObj(uRow, libScore) {
+  return {
+    id: uRow.id,
+    name: uRow.name,
+    className: uRow.className,
+    libraryScore: Number(libScore) || 0,
+    gamesPlayed: uRow.gamesPlayed,
+    wins: uRow.wins,
+    kills: uRow.kills,
+    gameScore: uRow.gameScore,
+    avatar: uRow.avatar,
+    cosmetics: uRow.cosmetics || normalizeUserCosmetics(''),
+    album: uRow.album || normalizeUserAlbum(''),
+    badges: uRow.badges || normalizeUserBadges('')
   };
 }
 
@@ -1384,20 +1477,7 @@ function loginUser(userId) {
     if (!ss) return { success: false, msg: 'เชื่อมต่อฐานข้อมูลเกมไม่ได้' };
     const usersSheet = getOrCreateUsersSheet(ss);
     const uRow = findOrCreateGameUserRow(usersSheet, stu);
-    return {
-      success: true,
-      user: {
-        id: uRow.id,
-        name: uRow.name,
-        className: uRow.className,
-        libraryScore: stu.score,
-        gamesPlayed: uRow.gamesPlayed,
-        wins: uRow.wins,
-        kills: uRow.kills,
-        gameScore: uRow.gameScore,
-        avatar: uRow.avatar
-      }
-    };
+    return { success: true, user: buildUserResponseObj(uRow, stu.score) };
   } finally {
     lock.releaseLock();
   }
@@ -1410,20 +1490,7 @@ function getUserProfile(userId) {
   if (!ss) return { success: false, msg: 'เชื่อมต่อฐานข้อมูลเกมไม่ได้' };
   const usersSheet = getOrCreateUsersSheet(ss);
   const uRow = findOrCreateGameUserRow(usersSheet, stu);
-  return {
-    success: true,
-    user: {
-      id: uRow.id,
-      name: uRow.name,
-      className: uRow.className,
-      libraryScore: stu.score,
-      gamesPlayed: uRow.gamesPlayed,
-      wins: uRow.wins,
-      kills: uRow.kills,
-      gameScore: uRow.gameScore,
-      avatar: uRow.avatar
-    }
-  };
+  return { success: true, user: buildUserResponseObj(uRow, stu.score) };
 }
 
 function updateUserAvatar(userId, avatarUrl) {
@@ -1444,7 +1511,138 @@ function updateUserAvatar(userId, avatarUrl) {
   }
 }
 
-function recordUserMatchResult(userId, matchId, rank, pvpKills, isOfflineMode) {
+function computeEarnedBadges(uRow) {
+  const badges = uRow.badges || normalizeUserBadges('');
+  const album = uRow.album || normalizeUserAlbum('');
+  const set = {};
+  (badges.unlocked || []).forEach(id => { set[id] = true; });
+  if ((uRow.gamesPlayed || 0) >= 1) set['first_step'] = true;
+  if ((uRow.wins || 0) >= 1) set['champion'] = true;
+  if ((badges.bossKills || 0) >= 3) set['boss_slayer'] = true;
+  if ((badges.quizCorrect || 0) >= 10 || (badges.maxStreak || 0) >= 3) set['wise_scholar'] = true;
+  if ((uRow.kills || 0) >= 5) set['pvp_warrior'] = true;
+  const albumCount = (album.chars ? album.chars.length : 0) + (album.bosses ? album.bosses.length : 0) + (album.events ? album.events.length : 0);
+  if (albumCount >= 10) set['collector'] = true;
+  badges.unlocked = Object.keys(set);
+  return badges;
+}
+
+function applyProgressPatchToRow(uRow, patch) {
+  const p = (patch && typeof patch === 'object') ? patch : {};
+  const album = uRow.album || normalizeUserAlbum('');
+  album.chars = mergeUniqueStrList(album.chars, p.addChars);
+  album.bosses = mergeUniqueStrList(album.bosses, p.addBosses);
+  album.events = mergeUniqueStrList(album.events, p.addEvents);
+
+  const badges = uRow.badges || normalizeUserBadges('');
+  badges.bossKills = (badges.bossKills || 0) + Math.max(0, parseInt(p.addBossKills, 10) || 0);
+  badges.quizCorrect = (badges.quizCorrect || 0) + Math.max(0, parseInt(p.addQuizCorrect, 10) || 0);
+  badges.maxStreak = Math.max(badges.maxStreak || 0, parseInt(p.maxQuizStreak, 10) || 0);
+  if (Array.isArray(p.unlockBadges)) {
+    badges.unlocked = mergeUniqueStrList(badges.unlocked, p.unlockBadges);
+  }
+  uRow.album = album;
+  uRow.badges = computeEarnedBadges(uRow);
+}
+
+function purchaseCosmeticItem(userId, category, itemId) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return { success: false, msg: 'เซิร์ฟเวอร์กำลังยุ่ง กรุณาลองใหม่' };
+  try {
+    const cat = String(category || '').trim();
+    const id = String(itemId || '').trim();
+    if (!COSMETIC_CATALOG_SERVER[cat] || COSMETIC_CATALOG_SERVER[cat][id] === undefined) {
+      return { success: false, msg: 'ไม่พบรายการของตกแต่งนี้' };
+    }
+    const price = COSMETIC_CATALOG_SERVER[cat][id];
+    const stu = findStudentInLibrarySheet(userId);
+    if (!stu.ok) return { success: false, msg: stu.error };
+    const ss = getSS();
+    if (!ss) return { success: false, msg: 'เชื่อมต่อฐานข้อมูลเกมไม่ได้' };
+    const usersSheet = getOrCreateUsersSheet(ss);
+    const uRow = findOrCreateGameUserRow(usersSheet, stu);
+    const cos = uRow.cosmetics;
+    const listKey = cat === 'skin' ? 'unlockedSkins' : (cat === 'frame' ? 'unlockedFrames' : 'unlockedDice');
+    if (cos[listKey].indexOf(id) !== -1) {
+      return { success: true, alreadyOwned: true, user: buildUserResponseObj(uRow, stu.score) };
+    }
+    const curScore = Number(stu.score) || 0;
+    if (curScore < price) {
+      return { success: false, msg: 'คะแนนห้องสมุดไม่พอ (ต้องการ ' + price + ' คะแนน)' };
+    }
+    const nextScore = curScore - price;
+    cos[listKey].push(id);
+    if (cat === 'frame') cos.equippedFrame = id;
+    if (cat === 'dice') cos.equippedDice = id;
+
+    stu.sheet.getRange(stu.rowIndex, 4).setValue(nextScore);
+    usersSheet.getRange(uRow.rowIndex, 9).setValue(new Date());
+    usersSheet.getRange(uRow.rowIndex, 11).setValue(JSON.stringify(cos));
+    uRow.cosmetics = cos;
+    return { success: true, alreadyOwned: false, spent: price, libraryScore: nextScore, user: buildUserResponseObj(uRow, nextScore) };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function equipUserCustomization(userId, payload) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(8000)) return { success: false, msg: 'เซิร์ฟเวอร์กำลังยุ่ง กรุณาลองใหม่' };
+  try {
+    const stu = findStudentInLibrarySheet(userId);
+    if (!stu.ok) return { success: false, msg: stu.error };
+    const ss = getSS();
+    if (!ss) return { success: false, msg: 'เชื่อมต่อฐานข้อมูลเกมไม่ได้' };
+    const usersSheet = getOrCreateUsersSheet(ss);
+    const uRow = findOrCreateGameUserRow(usersSheet, stu);
+    const req = (payload && typeof payload === 'object') ? payload : {};
+    const cos = uRow.cosmetics;
+    const badges = uRow.badges;
+
+    if (req.frame !== undefined) {
+      const f = String(req.frame || 'default').trim();
+      if (f === 'default' || cos.unlockedFrames.indexOf(f) !== -1) cos.equippedFrame = f;
+    }
+    if (req.dice !== undefined) {
+      const d = String(req.dice || 'classic').trim();
+      if (d === 'classic' || cos.unlockedDice.indexOf(d) !== -1) cos.equippedDice = d;
+    }
+    if (req.activeTitle !== undefined) {
+      const t = String(req.activeTitle || '').trim();
+      if (!t || badges.unlocked.indexOf(t) !== -1) badges.activeTitle = t;
+    }
+
+    usersSheet.getRange(uRow.rowIndex, 9).setValue(new Date());
+    usersSheet.getRange(uRow.rowIndex, 11).setValue(JSON.stringify(cos));
+    usersSheet.getRange(uRow.rowIndex, 13).setValue(JSON.stringify(badges));
+    uRow.cosmetics = cos;
+    uRow.badges = badges;
+    return { success: true, user: buildUserResponseObj(uRow, stu.score) };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function syncUserProgress(userId, progressPatch) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(8000)) return { success: false, msg: 'เซิร์ฟเวอร์กำลังยุ่ง กรุณาลองใหม่' };
+  try {
+    const stu = findStudentInLibrarySheet(userId);
+    if (!stu.ok) return { success: false, msg: stu.error };
+    const ss = getSS();
+    if (!ss) return { success: false, msg: 'เชื่อมต่อฐานข้อมูลเกมไม่ได้' };
+    const usersSheet = getOrCreateUsersSheet(ss);
+    const uRow = findOrCreateGameUserRow(usersSheet, stu);
+    applyProgressPatchToRow(uRow, progressPatch);
+    usersSheet.getRange(uRow.rowIndex, 9).setValue(new Date());
+    usersSheet.getRange(uRow.rowIndex, 12, 1, 2).setValues([[JSON.stringify(uRow.album), JSON.stringify(uRow.badges)]]);
+    return { success: true, user: buildUserResponseObj(uRow, stu.score) };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function recordUserMatchResult(userId, matchId, rank, pvpKills, isOfflineMode, extraStats) {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) return { success: false, msg: 'เซิร์ฟเวอร์กำลังยุ่ง กรุณาลองใหม่' };
   try {
@@ -1482,14 +1680,23 @@ function recordUserMatchResult(userId, matchId, rank, pvpKills, isOfflineMode) {
     const nextGameScore = uRow.gameScore + pts;
     const nextLibScore = (Number(stu.score) || 0) + pts;
 
-    usersSheet.getRange(uRow.rowIndex, 4, 1, 7).setValues([[
+    uRow.gamesPlayed = nextPlayed;
+    uRow.wins = nextWins;
+    uRow.kills = nextKills;
+    uRow.gameScore = nextGameScore;
+    applyProgressPatchToRow(uRow, extraStats);
+
+    usersSheet.getRange(uRow.rowIndex, 4, 1, 10).setValues([[
       nextPlayed,
       nextWins,
       nextKills,
       nextGameScore,
       uRow.avatar,
       new Date(),
-      mId
+      mId,
+      JSON.stringify(uRow.cosmetics),
+      JSON.stringify(uRow.album),
+      JSON.stringify(uRow.badges)
     ]]);
 
     if (pts > 0) {
@@ -1502,17 +1709,7 @@ function recordUserMatchResult(userId, matchId, rank, pvpKills, isOfflineMode) {
       alreadyRecorded: false,
       pointsEarned: pts,
       libraryScore: nextLibScore,
-      user: {
-        id: uRow.id,
-        name: uRow.name,
-        className: uRow.className,
-        libraryScore: nextLibScore,
-        gamesPlayed: nextPlayed,
-        wins: nextWins,
-        kills: nextKills,
-        gameScore: nextGameScore,
-        avatar: uRow.avatar
-      }
+      user: buildUserResponseObj(uRow, nextLibScore)
     };
   } finally {
     lock.releaseLock();
