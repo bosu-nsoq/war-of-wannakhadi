@@ -872,10 +872,30 @@
       
       <div id="status-board" style="display:none;"></div>
       <button id="initProfileBtn" class="btn" style="background: linear-gradient(135deg, #ffb74d, #fb8c00); color: white; display: none;" onclick="openUserProfileModal()">👤 โปรไฟล์</button>
-      <button class="btn btn-create" onclick="goToCharSelect('create')">⚔️ เริ่มเกม</button>
-      <button class="btn btn-join" onclick="openJoinRoomModal()">🛡️ เข้าร่วมห้อง</button>
-      <button class="btn" style="background: linear-gradient(135deg, #ce93d8, #ab47bc); color: white;" onclick="goToCharSelect('solo')">🤖 โหมดออฟไลน์</button>
+      <button class="btn btn-create" onclick="openPlayModeModal()">⚔️ เริ่มเกม</button>
       <button class="btn btn-join" style="background:#81c784; color:white; margin-top:4px;" onclick="openRules()">📜 อ่านกติกาการเล่น</button>
+    </div>
+
+    <div id="play-mode-modal" class="modal-bg">
+      <div class="dice-box glass" style="width: 340px;">
+        <h2 style="color:#0288d1; margin-top:0; margin-bottom:12px;">⚔️ เลือกโหมดการเล่น</h2>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button type="button" class="btn" style="background: linear-gradient(135deg, #ce93d8, #ab47bc); color: white;" onclick="selectSoloPlayMode()">🤖 เล่นคนเดียว</button>
+          <button type="button" class="btn btn-create" onclick="openMultiplayerModeModal()">🌐 เล่นหลายคน</button>
+          <button type="button" class="btn" style="background:#e0e0e0; color:#333; margin-top:2px;" onclick="closePlayModeModal()">❌ ยกเลิก</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="multiplayer-mode-modal" class="modal-bg">
+      <div class="dice-box glass" style="width: 340px;">
+        <h2 style="color:#0288d1; margin-top:0; margin-bottom:12px;">🌐 เล่นหลายคน</h2>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button type="button" class="btn btn-create" onclick="selectCreateRoomMode()">🏰 สร้างห้อง</button>
+          <button type="button" class="btn btn-join" onclick="selectJoinRoomMode()">🛡️ เข้าร่วมห้อง</button>
+          <button type="button" class="btn" style="background:#e0e0e0; color:#333; margin-top:2px;" onclick="backToPlayModeModal()">⬅️ ย้อนกลับ</button>
+        </div>
+      </div>
     </div>
 
     <div id="auth-gate-modal" class="modal-bg">
@@ -897,6 +917,7 @@
         <input type="text" id="authUserIdInput" placeholder="••••" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off" oninput="onAuthIdInput(this)" onkeydown="if(event.key==='Enter') submitUserLoginCode()" style="text-align:center; font-size:26px; letter-spacing:8px; font-weight:bold;">
         <div id="auth-login-error" style="display:none; color:#c62828; background:#ffebee; border:1px solid #ef9a9a; border-radius:10px; padding:6px 10px; font-size:12.5px; font-weight:bold; margin:6px 0;"></div>
         <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+          <button type="button" id="authLoginSubmitBtn" class="btn btn-create" style="padding:10px;" onclick="submitUserLoginCode()">✅ เข้าสู่ระบบ</button>
           <button type="button" class="btn" style="background:#e0e0e0; color:#333; padding:8px;" onclick="closeAuthChoiceModal()">❌ ยกเลิก</button>
         </div>
       </div>
@@ -1264,7 +1285,7 @@
       // GAS Web App API Bridge (สำหรับการรันบน GitHub Pages เชื่อมต่อ Google Sheets)
       // =========================================================================
       const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzW6hdN_rI0ddB1NflrdZ-JqNckyyo-FDbQ2Y60j85BFEXKtr9qQtZ9s2ho4kxktaET-w/exec';
-      const GAS_READ_ACTIONS = { getGameConfig: true, getGameState: true };
+      const GAS_READ_ACTIONS = { getGameConfig: true, getGameState: true, loginUser: true, getUserProfile: true };
 
       function getGasUrl() {
         const params = new URLSearchParams(window.location.search);
@@ -2687,7 +2708,6 @@
         if (!loadedCharacters || loadedCharacters.length === 0) isConfigLoading = true;
         google.script.run.withSuccessHandler(res => { 
           isConfigLoading = false;
-          hideLoadingPopup(true);
           if(res && res.error) {
             if (statusBoard) { statusBoard.style.display = 'block'; statusBoard.innerHTML = "❌ โหลดข้อมูลพัง: " + res.error; statusBoard.style.color = "#c62828"; }
           } else if(res) {
@@ -2697,7 +2717,6 @@
           }
         }).withFailureHandler(() => {
           isConfigLoading = false;
-          hideLoadingPopup(true);
           let cached = null;
           try { cached = JSON.parse(localStorage.getItem('wow_cached_config') || 'null'); } catch(e) {}
           const offlineSrc = (cached && cached.characters && cached.characters.length > 0) ? cached : window.OFFLINE_GAME_CONFIG;
@@ -2996,7 +3015,27 @@
         if (err) { err.style.display = 'none'; err.innerText = ''; }
       }
 
+      let authReqGen = 0;
+      let authWatchdogTimer = null;
+
+      function normalizePinDigits(rawVal) {
+        const thaiDigits = '๐๑๒๓๔๕๖๗๘๙';
+        const ascii = String(rawVal || '').replace(/[๐-๙]/g, ch => String(thaiDigits.indexOf(ch)));
+        return ascii.replace(/\D/g, '').slice(0, 4);
+      }
+
+      function setAuthControlsLocked(locked) {
+        const inp = document.getElementById('authUserIdInput');
+        const subBtn = document.getElementById('authLoginSubmitBtn');
+        if (inp) inp.disabled = Boolean(locked);
+        if (subBtn) subBtn.disabled = Boolean(locked);
+      }
+
       function openPinLoginModal() {
+        authReqGen++;
+        clearTimeout(authWatchdogTimer);
+        isAuthSubmitting = false;
+        setAuthControlsLocked(false);
         clearAuthLoginInput();
         const gate = document.getElementById('auth-gate-modal');
         if (gate) gate.style.display = 'none';
@@ -3007,6 +3046,11 @@
       }
 
       function closeAuthChoiceModal() {
+        authReqGen++;
+        clearTimeout(authWatchdogTimer);
+        isAuthSubmitting = false;
+        setAuthControlsLocked(false);
+        hideLoadingPopup(true);
         const m = document.getElementById('auth-choice-modal');
         if (m) m.style.display = 'none';
         clearAuthLoginInput();
@@ -3017,6 +3061,10 @@
       }
 
       function proceedAsGuest() {
+        authReqGen++;
+        clearTimeout(authWatchdogTimer);
+        isAuthSubmitting = false;
+        setAuthControlsLocked(false);
         currentAuthUser = { isGuest: true };
         authSessionDecided = true;
         clearAuthLoginInput();
@@ -3031,7 +3079,7 @@
 
       function onAuthIdInput(inp) {
         if (!inp) return;
-        const cleaned = String(inp.value || '').replace(/\D/g, '').slice(0, 4);
+        const cleaned = normalizePinDigits(inp.value);
         if (inp.value !== cleaned) inp.value = cleaned;
         const err = document.getElementById('auth-login-error');
         if (err) { err.style.display = 'none'; err.innerText = ''; }
@@ -3044,7 +3092,7 @@
         if (isAuthSubmitting) return;
         const inp = document.getElementById('authUserIdInput');
         const err = document.getElementById('auth-login-error');
-        const code = inp ? String(inp.value || '').replace(/\D/g, '').slice(0, 4) : '';
+        const code = inp ? normalizePinDigits(inp.value) : '';
         if (inp) inp.value = code;
         if (code.length !== 4) {
           if (err) { err.style.display = 'block'; err.innerText = '⚠️ กรุณากรอกตัวเลข 4 หลัก'; }
@@ -3054,14 +3102,28 @@
           if (err) { err.style.display = 'block'; err.innerText = '📡 ไม่มีอินเทอร์เน็ต กรุณากดยกเลิกแล้วเลือกผู้มาเยือน'; }
           return;
         }
+        const myGen = ++authReqGen;
         isAuthSubmitting = true;
         if (err) err.style.display = 'none';
-        if (inp) inp.disabled = true;
+        if (inp && typeof inp.blur === 'function') inp.blur();
+        setAuthControlsLocked(true);
         showLoadingPopup('🔑 กำลังตรวจสอบรหัส...');
+        clearTimeout(authWatchdogTimer);
+        authWatchdogTimer = setTimeout(() => {
+          if (myGen !== authReqGen) return;
+          isAuthSubmitting = false;
+          hideLoadingPopup(true);
+          setAuthControlsLocked(false);
+          if (err) { err.style.display = 'block'; err.innerText = '⏳ การตรวจสอบรหัสใช้เวลานานเกินไป กรุณากด "✅ เข้าสู่ระบบ" หรือกรอกใหม่อีกครั้ง'; }
+          if (inp) setTimeout(() => inp.focus(), 50);
+        }, 15000);
+
         google.script.run.withSuccessHandler(res => {
+          if (myGen !== authReqGen) return;
+          clearTimeout(authWatchdogTimer);
           isAuthSubmitting = false;
           hideLoadingPopup();
-          if (inp) inp.disabled = false;
+          setAuthControlsLocked(false);
           if (res && res.success && res.user) {
             currentAuthUser = Object.assign({ isGuest: false }, res.user);
             authSessionDecided = true;
@@ -3079,9 +3141,11 @@
             if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 50); }
           }
         }).withFailureHandler(() => {
+          if (myGen !== authReqGen) return;
+          clearTimeout(authWatchdogTimer);
           isAuthSubmitting = false;
           hideLoadingPopup();
-          if (inp) inp.disabled = false;
+          setAuthControlsLocked(false);
           if (err) { err.style.display = 'block'; err.innerText = '📡 เชื่อมต่อไม่ได้ กรุณาลองใหม่หรือเลือกผู้มาเยือน'; }
           if (inp) setTimeout(() => inp.focus(), 50);
         }).loginUser(code);
@@ -3387,6 +3451,40 @@
         if (initSc) initSc.style.display = 'none';
         const gate = document.getElementById('auth-gate-modal');
         if (gate) gate.style.display = 'flex';
+      }
+
+      function openPlayModeModal() {
+          const m = document.getElementById('play-mode-modal');
+          if (m) m.style.display = 'flex';
+      }
+      function closePlayModeModal() {
+          const m = document.getElementById('play-mode-modal');
+          if (m) m.style.display = 'none';
+      }
+      function selectSoloPlayMode() {
+          closePlayModeModal();
+          goToCharSelect('solo');
+      }
+      function openMultiplayerModeModal() {
+          closePlayModeModal();
+          const m = document.getElementById('multiplayer-mode-modal');
+          if (m) m.style.display = 'flex';
+      }
+      function closeMultiplayerModeModal() {
+          const m = document.getElementById('multiplayer-mode-modal');
+          if (m) m.style.display = 'none';
+      }
+      function backToPlayModeModal() {
+          closeMultiplayerModeModal();
+          openPlayModeModal();
+      }
+      function selectCreateRoomMode() {
+          closeMultiplayerModeModal();
+          goToCharSelect('create');
+      }
+      function selectJoinRoomMode() {
+          closeMultiplayerModeModal();
+          openJoinRoomModal();
       }
 
       function closeCharModal() { document.getElementById('char-detail-modal').style.display = 'none'; }

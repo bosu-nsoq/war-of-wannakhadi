@@ -1467,14 +1467,50 @@ function buildUserResponseObj(uRow, libScore) {
   };
 }
 
+function parseGameUserRowAt(dataRow, rowNum, studentInfo) {
+  return {
+    rowIndex: rowNum,
+    id: String(dataRow[0] || '').trim(),
+    name: (studentInfo && studentInfo.name) || String(dataRow[1] || '').trim(),
+    className: (studentInfo && studentInfo.className) || String(dataRow[2] || '').trim(),
+    gamesPlayed: Number(dataRow[3]) || 0,
+    wins: Number(dataRow[4]) || 0,
+    kills: Number(dataRow[5]) || 0,
+    gameScore: Number(dataRow[6]) || 0,
+    avatar: String(dataRow[7] || '').trim(),
+    lastMatchId: String(dataRow[9] || '').trim(),
+    cosmetics: normalizeUserCosmetics(String(dataRow[10] || '')),
+    album: normalizeUserAlbum(String(dataRow[11] || '')),
+    badges: normalizeUserBadges(String(dataRow[12] || ''))
+  };
+}
+
 function loginUser(userId) {
+  const stu = findStudentInLibrarySheet(userId);
+  if (!stu.ok) return { success: false, msg: stu.error };
+  const ss = getSS();
+  if (!ss) return { success: false, msg: 'เชื่อมต่อฐานข้อมูลเกมไม่ได้' };
+
+  const existingSheet = ss.getSheetByName(USERS_SHEET_NAME);
+  if (existingSheet && existingSheet.getLastColumn() >= 13) {
+    const data = existingSheet.getDataRange().getValues();
+    const norm = String(stu.id).trim().toLowerCase();
+    for (let i = 1; i < data.length; i++) {
+      const rowId = String(data[i][0] !== undefined ? data[i][0] : '').trim();
+      if (rowId && rowId.toLowerCase() === norm) {
+        const sameName = !stu.name || String(data[i][1] || '').trim() === stu.name;
+        const sameClass = !stu.className || String(data[i][2] || '').trim() === stu.className;
+        if (sameName && sameClass) {
+          return { success: true, user: buildUserResponseObj(parseGameUserRowAt(data[i], i + 1, stu), stu.score) };
+        }
+        break;
+      }
+    }
+  }
+
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(8000)) return { success: false, msg: 'เซิร์ฟเวอร์กำลังยุ่ง กรุณาลองใหม่' };
   try {
-    const stu = findStudentInLibrarySheet(userId);
-    if (!stu.ok) return { success: false, msg: stu.error };
-    const ss = getSS();
-    if (!ss) return { success: false, msg: 'เชื่อมต่อฐานข้อมูลเกมไม่ได้' };
     const usersSheet = getOrCreateUsersSheet(ss);
     const uRow = findOrCreateGameUserRow(usersSheet, stu);
     return { success: true, user: buildUserResponseObj(uRow, stu.score) };
