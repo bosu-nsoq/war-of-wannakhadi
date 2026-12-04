@@ -29,21 +29,25 @@
         background-size: cover; background-position: center; 
         margin: 0; color: #333; display: flex; flex-direction: column; align-items: center; min-height: 100vh; min-height: 100dvh; overflow-x: hidden; touch-action: manipulation;
       }
-      body.paused-anim *, body.paused-anim *::before, body.paused-anim *::after, body.loading-active .center-dragon { animation-play-state: paused !important; }
-      body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 20, 45, 0.22); z-index: -1; pointer-events: none; }
-      .glass { background: rgba(255, 255, 255, 0.96); border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 22px; box-shadow: 0 12px 32px rgba(0,0,0,0.24); color: #2c2c3a; }
+      body.paused-anim *, body.paused-anim *::before, body.paused-anim *::after, body.loading-active .center-dragon, body.loading-active .bg-star { animation-play-state: paused !important; }
+      body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(circle at 50% 44%, rgba(255, 213, 79, 0.14) 0%, rgba(16, 18, 48, 0.34) 55%, rgba(8, 10, 26, 0.72) 100%); z-index: -1; pointer-events: none; }
+      #bg-atmosphere { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+      .bg-gold-halo { position: absolute; top: 46%; left: 50%; width: min(760px, 96vw); height: min(760px, 96vw); transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255, 213, 79, 0.20) 0%, rgba(124, 77, 255, 0.10) 42%, transparent 72%); pointer-events: none; }
+      .bg-star { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle, #fffde7 0%, #ffd54f 65%, transparent 100%); opacity: 0.25; animation: bgStarTwinkle var(--dur, 6s) ease-in-out var(--del, 0s) infinite alternate; pointer-events: none; }
+      @keyframes bgStarTwinkle { 0% { opacity: 0.15; transform: scale(0.85); } 100% { opacity: 0.85; transform: scale(1.25); } }
+      .glass { background: rgba(255, 255, 255, 0.96); border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 22px; box-shadow: 0 12px 32px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.85); color: #2c2c3a; }
       
       #init-screen, #char-select-screen { margin-top: 6vh; padding: 28px 26px; text-align: center; width: 90%; max-width: 450px; z-index: 1000; position: relative; box-sizing: border-box; }
       input { width: 88%; padding: 12px 14px; font-size: 16px; margin-bottom: 15px; border-radius: 14px; border: 2px solid #ce93d8; text-align: center; font-family: 'Mali', sans-serif; outline: none; transition: 0.25s; background: #fff; box-sizing: border-box; }
       input:focus { border-color: #9c27b0; box-shadow: 0 0 12px rgba(186, 104, 200, 0.45); }
-      .btn { padding: 14px 20px; font-size: 17px; border-radius: 14px; border: none; cursor: pointer; font-weight: bold; width: 100%; margin-bottom: 10px; font-family: 'Mali', sans-serif; box-shadow: 0 5px 0px rgba(0,0,0,0.16); transition: transform 0.12s, box-shadow 0.12s, filter 0.15s; box-sizing: border-box; }
-      .btn:hover:not(:disabled) { filter: brightness(1.04); }
-      .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0px rgba(0,0,0,0.16); } 
+      .btn { padding: 14px 20px; font-size: 17px; border-radius: 14px; border: none; cursor: pointer; font-weight: bold; width: 100%; margin-bottom: 10px; font-family: 'Mali', sans-serif; box-shadow: 0 5px 0px rgba(0,0,0,0.18), inset 0 1.5px 0 rgba(255,255,255,0.52); transition: transform 0.12s, box-shadow 0.12s, filter 0.15s; box-sizing: border-box; }
+      .btn:hover:not(:disabled) { filter: brightness(1.05); }
+      .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.4); } 
       .btn:disabled { opacity: 0.7; cursor: not-allowed; }
       .btn-create { background: linear-gradient(135deg, #ffd54f, #ffb300); color: #4e342e; } 
       .btn-join { background: linear-gradient(135deg, #69f0ae, #00e676); color: #1b5e20; }
 
-      #game-screen { display: none; width: 100%; height: 100vh; height: 100dvh; position: relative; overflow: hidden; }
+      #game-screen { display: none; width: 100%; height: 100vh; height: 100dvh; position: relative; overflow: hidden; z-index: 10; }
       #corner-ui { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 200; }
       .corner-card { position: absolute; width: 230px; text-align: center; padding: 14px 12px; border-radius: 18px; transition: 0.3s; pointer-events: auto; }
       .pos-0 { top: 20px; right: 20px; } .pos-1 { bottom: 20px; right: 20px; } .pos-2 { bottom: 20px; left: 20px; } .pos-3 { top: 20px; left: 20px; }
@@ -237,19 +241,36 @@
       .naga-shock-ring.world { border-color: #00e5ff; box-shadow: 0 0 34px rgba(224, 64, 251, 0.9), inset 0 0 22px rgba(0, 229, 255, 0.65); }
       @keyframes nagaRingBurst { 0% { transform: translate(-50%, -50%) translateZ(34px) scale(0.35); opacity: 0.98; } 100% { transform: translate(-50%, -50%) translateZ(34px) scale(2.85); opacity: 0; } }
 
-      .cell { position: absolute; width: 50px; height: 50px; transform-style: preserve-3d; transform: translateZ(20px); cursor: pointer; pointer-events: auto; background-color: #4db682; background-image: linear-gradient(145deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.04) 55%, rgba(0,0,0,0.16) 100%); border: 1.5px solid rgba(255,255,255,0.52); border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
-      .cell:hover { z-index: 3000; }
-      .cell-face { position: absolute; box-sizing: border-box; background-color: inherit; border: 1px solid rgba(0,0,0,0.22); }
-      .face-front { width: 50px; height: 20px; bottom: -20px; left: -1.5px; transform-origin: top; transform: rotateX(-90deg); box-shadow: inset 0 0 0 999px rgba(0,0,0,0.28); } .face-back { width: 50px; height: 20px; top: -20px; left: -1.5px; transform-origin: bottom; transform: rotateX(90deg); box-shadow: inset 0 0 0 999px rgba(0,0,0,0.48); } .face-left { width: 20px; height: 50px; top: -1.5px; left: -20px; transform-origin: right; transform: rotateY(-90deg); box-shadow: inset 0 0 0 999px rgba(0,0,0,0.18); } .face-right { width: 20px; height: 50px; top: -1.5px; right: -20px; transform-origin: left; transform: rotateY(90deg); box-shadow: inset 0 0 0 999px rgba(0,0,0,0.38); }
+      .board-sanctum {
+        position: absolute; inset: 58px; border-radius: 26px; transform: translateZ(2px); pointer-events: none; z-index: 5;
+        background:
+          radial-gradient(circle at center, rgba(255, 213, 79, 0.34) 0%, rgba(255, 179, 0, 0.12) 22%, rgba(74, 20, 140, 0.36) 44%, rgba(22, 16, 52, 0.90) 76%, rgba(14, 10, 36, 0.96) 100%),
+          repeating-conic-gradient(from 0deg, rgba(255, 213, 79, 0.08) 0deg 10deg, transparent 10deg 22.5deg);
+        border: 3px solid rgba(255, 213, 79, 0.68);
+        box-shadow: inset 0 0 0 6px rgba(255, 213, 79, 0.16), inset 0 0 42px rgba(124, 77, 255, 0.45), 0 18px 46px rgba(0, 0, 0, 0.55);
+        transition: box-shadow 0.4s ease, border-color 0.4s ease;
+      }
+      .board-sanctum::before { content: ''; position: absolute; inset: 14px; border-radius: 18px; border: 1.5px dashed rgba(255, 235, 150, 0.42); pointer-events: none; }
+      .board-sanctum::after { content: ''; position: absolute; top: 50%; left: 50%; width: 220px; height: 220px; transform: translate(-50%, -50%) rotate(45deg); border-radius: 50%; border: 2px solid rgba(255, 213, 79, 0.42); box-shadow: inset 0 0 24px rgba(255, 213, 79, 0.25); pointer-events: none; }
+      .board-sanctum.sanctum-surge { border-color: #ffe57f; box-shadow: inset 0 0 0 6px rgba(255, 235, 150, 0.42), inset 0 0 60px rgba(255, 213, 79, 0.65), 0 0 36px rgba(255, 213, 79, 0.65); }
+      .board-sanctum.sanctum-world { border-color: #00e5ff; box-shadow: inset 0 0 0 6px rgba(0, 229, 255, 0.35), inset 0 0 60px rgba(224, 64, 251, 0.65), 0 0 38px rgba(0, 229, 255, 0.68); }
+
+      .cell { position: absolute; width: 50px; height: 50px; transform-style: preserve-3d; transform: translateZ(20px); cursor: pointer; pointer-events: auto; background-color: #2e8b60; background-image: linear-gradient(145deg, rgba(255,255,255,0.36) 0%, rgba(255,255,255,0.06) 52%, rgba(0,0,0,0.24) 100%); border: 2px solid rgba(255, 235, 165, 0.72); border-radius: 7px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), inset 0 0 0 1px rgba(62, 39, 35, 0.22); box-sizing: border-box; display: flex; align-items: center; justify-content: center; transition: border-color 0.22s ease, box-shadow 0.22s ease; }
+      .cell:hover { z-index: 3000; border-color: #fffde7; box-shadow: 0 0 14px rgba(255, 235, 120, 0.85), inset 0 0 10px rgba(255,255,255,0.45); }
+      .cell-face { position: absolute; box-sizing: border-box; background-color: inherit; border: 1px solid rgba(255, 213, 79, 0.26); }
+      .face-front { width: 50px; height: 20px; bottom: -20px; left: -2px; transform-origin: top; transform: rotateX(-90deg); box-shadow: inset 0 0 0 999px rgba(0,0,0,0.28); } .face-back { width: 50px; height: 20px; top: -20px; left: -2px; transform-origin: bottom; transform: rotateX(90deg); box-shadow: inset 0 0 0 999px rgba(0,0,0,0.48); } .face-left { width: 20px; height: 50px; top: -2px; left: -20px; transform-origin: right; transform: rotateY(-90deg); box-shadow: inset 0 0 0 999px rgba(0,0,0,0.18); } .face-right { width: 20px; height: 50px; top: -2px; right: -20px; transform-origin: left; transform: rotateY(90deg); box-shadow: inset 0 0 0 999px rgba(0,0,0,0.38); }
       
-      .cell > span { position: absolute; display: inline-block; transform: translateZ(15px) rotateZ(var(--inv-rot)) rotateX(-55deg); transition: transform 0.6s; pointer-events:none; z-index:5; font-weight: bold; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.7); font-size: 22px; } 
+      .cell > span { position: absolute; display: inline-block; transform: translateZ(15px) rotateZ(var(--inv-rot)) rotateX(-55deg); transition: transform 0.6s; pointer-events:none; z-index:5; font-weight: bold; color: #fffdf5; text-shadow: 0 2px 4px rgba(0,0,0,0.9), 0 0 3px rgba(0,0,0,0.75); font-size: 21px; }
+      .cell-glyph { position: absolute; top: 2px; right: 3px; font-style: normal; font-size: 11px; line-height: 1; pointer-events: none; z-index: 4; opacity: 0.94; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.7)); transform: translateZ(3px); }
       
-      .cell-start { background-color: #f6b917; border-color: rgba(255, 248, 225, 0.85); }
-      .cell-shop { background-color: #0097a7; border-color: rgba(224, 247, 250, 0.72); }
-      .cell-special { background-color: #29a8df; border-color: rgba(225, 245, 254, 0.72); }
-      .cell-event { background-color: #f26b4f; border-color: rgba(255, 235, 230, 0.72); }
-      .cell-world-event { background-color: #8e38b8; border-color: rgba(243, 229, 245, 0.72); }
-      .cell-chest { background-color: #f59227; border-color: rgba(255, 243, 224, 0.78); }
+      .cell-start { background-color: #d99307; background-image: linear-gradient(145deg, #ffe57f 0%, #f5b301 55%, #b86e00 100%); border-color: #fff8e1; box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.52), 0 0 10px rgba(255, 213, 79, 0.58); }
+      .cell-shop { background-color: #007f8f; background-image: linear-gradient(145deg, #4dd0e1 0%, #0097a7 55%, #005b66 100%); border-color: #b2ebf2; box-shadow: inset 0 0 8px rgba(178, 235, 242, 0.42), 0 0 8px rgba(0, 188, 212, 0.38); }
+      .cell-special { background-color: #1584bd; background-image: linear-gradient(145deg, #81d4fa 0%, #29a8df 55%, #026aa7 100%); border-color: #e1f5fe; box-shadow: inset 0 0 8px rgba(225, 245, 254, 0.36); }
+      .cell-event { background-color: #d84b2e; background-image: linear-gradient(145deg, #ffab91 0%, #f26b4f 55%, #b73218 100%); border-color: #ffe0b2; box-shadow: inset 0 0 8px rgba(255, 235, 230, 0.38), 0 0 7px rgba(255, 112, 67, 0.38); }
+      .cell-world-event { background-color: #702699; background-image: linear-gradient(145deg, #e040fb 0%, #8e38b8 55%, #4a148c 100%); border-color: #e1bee7; box-shadow: inset 0 0 12px rgba(0, 229, 255, 0.42), 0 0 11px rgba(224, 64, 251, 0.52); }
+      .cell-chest { background-color: #d97714; background-image: linear-gradient(145deg, #ffd54f 0%, #f59227 55%, #b85600 100%); border-color: #fff3e0; box-shadow: inset 0 0 10px rgba(255, 243, 224, 0.48), 0 0 9px rgba(255, 167, 38, 0.48); }
+      .cell-boss { background-color: #9e1b32; background-image: linear-gradient(145deg, #ff5252 0%, #b71c1c 56%, #5c0a18 100%); border-color: #ff8a80; box-shadow: inset 0 0 12px rgba(255, 23, 68, 0.65), 0 0 10px rgba(255, 23, 68, 0.45); }
+      .cell.cell-step-lit { border-color: #fffde7 !important; box-shadow: 0 0 18px rgba(255, 235, 59, 0.96), inset 0 0 14px rgba(255, 255, 255, 0.72) !important; }
       
       .token { position: absolute; width: 62px; height: 80px; margin-left: -5px; margin-top: -12px; z-index: 100; transform: translateZ(48px) rotateZ(var(--inv-rot)) rotateX(-55deg); display: flex; align-items: center; justify-content: center; transition: top 0.44s cubic-bezier(0.32, 0.72, 0.24, 1), left 0.44s cubic-bezier(0.32, 0.72, 0.24, 1), transform 0.5s; }
       .token img { width: 100%; height: 100%; border-radius: 10px; object-fit: contain; background: transparent; filter: contrast(1.06) drop-shadow(0 0 1.5px rgba(255,255,255,0.92)) drop-shadow(0 5px 6px rgba(0,0,0,0.58)); image-rendering: auto; z-index: 2; }
@@ -265,8 +286,8 @@
         100% { transform: translateZ(48px) rotateZ(var(--inv-rot)) rotateX(-55deg) scale(1, 1); }
       }
 
-      .step-ripple { position: absolute; width: 42px; height: 42px; border-radius: 50%; border: 3px solid rgba(255, 245, 157, 0.92); transform: translate(-50%, -50%) translateZ(23px) scale(0.35); pointer-events: none; animation: stepRippleAnim 0.38s ease-out forwards; z-index: 80; }
-      .board-fx-ring { position: absolute; width: 64px; height: 64px; border-radius: 50%; border: 4px solid #ffd54f; transform: translate(-50%, -50%) translateZ(25px) scale(0.3); pointer-events: none; animation: boardFxRingAnim 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; z-index: 120; }
+      .step-ripple { position: absolute; width: 44px; height: 44px; border-radius: 50%; border: 3.5px solid rgba(255, 235, 90, 0.96); box-shadow: 0 0 12px rgba(255, 213, 79, 0.75); transform: translate(-50%, -50%) translateZ(23px) scale(0.35); pointer-events: none; animation: stepRippleAnim 0.42s ease-out forwards; z-index: 80; }
+      .board-fx-ring { position: absolute; width: 68px; height: 68px; border-radius: 50%; border: 4px solid #ffd54f; box-shadow: 0 0 16px rgba(255, 213, 79, 0.75); transform: translate(-50%, -50%) translateZ(25px) scale(0.3); pointer-events: none; animation: boardFxRingAnim 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; z-index: 120; }
       @keyframes stepRippleAnim { 0% { transform: translate(-50%, -50%) translateZ(23px) scale(0.35); opacity: 0.95; } 100% { transform: translate(-50%, -50%) translateZ(23px) scale(1.15); opacity: 0; } }
       @keyframes boardFxRingAnim { 0% { transform: translate(-50%, -50%) translateZ(25px) scale(0.3); opacity: 1; } 100% { transform: translate(-50%, -50%) translateZ(25px) scale(1.75); opacity: 0; } }
 
@@ -287,11 +308,13 @@
       #drop-confirm-modal { z-index: 2800 !important; }
       
       @keyframes modalPopIn {
-        0% { transform: scale(0.9) translateY(10px); opacity: 0; }
+        0% { transform: scale(0.88) translateY(12px); opacity: 0; }
+        72% { transform: scale(1.02) translateY(-1px); opacity: 1; }
         100% { transform: scale(1) translateY(0); opacity: 1; }
       }
-      .dice-box { padding: 26px 24px; text-align: center; width: 380px; background: linear-gradient(180deg, #ffffff 0%, #f5f7ff 100%); position: relative; box-sizing: border-box; max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; border-radius: 26px; border: 3px solid rgba(255, 202, 40, 0.88); box-shadow: 0 22px 54px rgba(10, 12, 32, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.9); animation: modalPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1); color: #2b2d42; }
-      .dice-box h2 { margin-top: 0; margin-bottom: 14px; padding: 8px 14px 10px; border-bottom: 2px dashed rgba(2, 136, 209, 0.22); background: rgba(255, 248, 225, 0.65); border-radius: 14px; font-size: 21px; line-height: 1.35; }
+      .dice-box { padding: 26px 24px; text-align: center; width: 380px; background: linear-gradient(180deg, #fffefb 0%, #f5f7ff 100%); position: relative; box-sizing: border-box; max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; border-radius: 26px; border: 3px solid rgba(255, 202, 40, 0.92); box-shadow: 0 24px 60px rgba(8, 10, 32, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 26px rgba(255, 202, 40, 0.24); animation: modalPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1); color: #2b2d42; }
+      .dice-box h2 { margin-top: 0; margin-bottom: 14px; padding: 8px 14px 10px; border-bottom: 2px solid rgba(255, 193, 7, 0.45); background: linear-gradient(135deg, rgba(255, 248, 225, 0.9), rgba(255, 236, 179, 0.45)); border-radius: 14px; font-size: 21px; line-height: 1.35; }
+      #rollBtn:not(:disabled) { box-shadow: 0 8px 24px rgba(255, 193, 7, 0.58), 0 0 18px rgba(255, 235, 59, 0.45), inset 0 2px 0 rgba(255,255,255,0.68) !important; }
       .dice-box .btn { border-radius: 16px; }
       .dice-box #quiz-choices .btn { text-align: left; padding: 12px 16px; line-height: 1.4; background: linear-gradient(180deg, #f3fbff 0%, #e1f5fe 100%) !important; border: 2px solid #29b6f6 !important; color: #01579b !important; box-shadow: 0 3px 0 rgba(2, 136, 209, 0.2); }
       .dice-box #item-confirm-desc, .dice-box #skill-confirm-desc { background: #f3f6ff !important; border: 1.5px solid #c5cae9; border-radius: 14px !important; padding: 12px 14px !important; line-height: 1.55 !important; }
@@ -822,6 +845,15 @@
     </style>
   </head>
   <body>
+    <div id="bg-atmosphere" aria-hidden="true">
+      <div class="bg-gold-halo"></div>
+      <span class="bg-star" style="top:14%; left:18%; --dur:5.5s; --del:0s;"></span>
+      <span class="bg-star" style="top:22%; right:16%; --dur:6.8s; --del:1.1s;"></span>
+      <span class="bg-star" style="top:42%; left:8%; --dur:7.2s; --del:2.2s;"></span>
+      <span class="bg-star" style="top:38%; right:9%; --dur:6.1s; --del:0.6s;"></span>
+      <span class="bg-star" style="bottom:20%; left:14%; --dur:7.5s; --del:1.7s;"></span>
+      <span class="bg-star" style="bottom:18%; right:15%; --dur:5.9s; --del:2.8s;"></span>
+    </div>
 
     <div id="splash-screen" onclick="enterInitScreen()">
       <div class="splash-rays"></div>
@@ -1161,6 +1193,7 @@
       
       <div class="scene">
         <div id="game-container">
+          <div id="board-sanctum" class="board-sanctum"></div>
           <img src="https://i.postimg.cc/Ghn7W1fF/อน_นตนาคราช.png" class="center-dragon" alt="พญานาค">
           <div id="board-inner"></div><div id="tokens-container"></div><div id="bosses-container"></div><div id="anim-layer"></div>
         </div>
@@ -2445,6 +2478,12 @@
       }
 
       function triggerCenterNagaEffect(mode = 'start') {
+        const sanctum = document.getElementById('board-sanctum');
+        if (sanctum) {
+          sanctum.classList.remove('sanctum-surge', 'sanctum-world');
+          sanctum.classList.add(mode === 'world' ? 'sanctum-world' : 'sanctum-surge');
+          setTimeout(() => { sanctum.classList.remove('sanctum-surge', 'sanctum-world'); }, mode === 'world' ? 1450 : 1250);
+        }
         const naga = document.querySelector('.center-dragon');
         if (naga) {
           naga.classList.remove('naga-start', 'naga-world');
@@ -4733,23 +4772,27 @@
       function buildBoard() {
         const board = document.getElementById('board-inner'); board.innerHTML = ''; const bossesContainer = document.getElementById('bosses-container'); bossesContainer.innerHTML = '';
         for(let i = 1; i <= totalCells; i++) {
-          let cell = document.createElement('div'); cell.className = 'cell';
+          let cell = document.createElement('div'); cell.className = 'cell'; cell.id = 'cell-box-' + i;
           let isQuizForced = (i === 9 || i === 17 || i === 25);
-          if(i === 1) cell.classList.add('cell-start');
-          else if(isQuizForced) cell.classList.add('cell-event');
+          let glyph = '';
+          if(i === 1) { cell.classList.add('cell-start'); glyph = '🏁'; }
+          else if(isQuizForced) { cell.classList.add('cell-event'); glyph = '📜'; }
           else if(cellEvents[i]) { 
-            if(cellEvents[i].isChest) cell.classList.add('cell-chest');
-            else if(cellEvents[i].isShop) cell.classList.add('cell-shop');
-            else if(cellEvents[i].isEvent) cell.classList.add('cell-world-event');
-            else if(cellEvents[i].power !== 0 || cellEvents[i].damage !== 0 || cellEvents[i].warpTo > 0 || cellEvents[i].skip > 0) cell.classList.add('cell-special');
+            if(cellEvents[i].isChest) { cell.classList.add('cell-chest'); glyph = '🎁'; }
+            else if(cellEvents[i].isShop) { cell.classList.add('cell-shop'); glyph = '⛩️'; }
+            else if(cellEvents[i].isEvent) { cell.classList.add('cell-world-event'); glyph = '🌍'; }
+            else if(cellEvents[i].power !== 0 || cellEvents[i].damage !== 0 || cellEvents[i].warpTo > 0 || cellEvents[i].skip > 0) { cell.classList.add('cell-special'); glyph = '✨'; }
             if(cellEvents[i].bossPower > 0) { 
+                cell.classList.add('cell-boss');
+                if (!glyph) glyph = '⚔️';
                 let bToken = document.createElement('div'); bToken.className = 'boss-token'; bToken.id = 'boss-token-' + i; 
                 bToken.innerHTML = `<img src="${cellEvents[i].bossImg}" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3204/3204642.png'">`; 
                 let bCoords = getCellCoords(i); bToken.style.top = (bCoords.row * CELL_SIZE) + 'px'; bToken.style.left = (bCoords.col * CELL_SIZE) + 'px'; 
                 bossesContainer.appendChild(bToken); 
             }
           }
-          cell.innerHTML = `<div class="cell-face face-front"></div><div class="cell-face face-back"></div><div class="cell-face face-left"></div><div class="cell-face face-right"></div><span>${i}</span>`; 
+          const glyphHtml = glyph ? `<em class="cell-glyph">${glyph}</em>` : '';
+          cell.innerHTML = `<div class="cell-face face-front"></div><div class="cell-face face-back"></div><div class="cell-face face-left"></div><div class="cell-face face-right"></div>${glyphHtml}<span>${i}</span>`; 
           cell.addEventListener('click', () => openCellDetailModal(i));
           let coords = getCellCoords(i); cell.style.top = (coords.row * CELL_SIZE) + 'px'; cell.style.left = (coords.col * CELL_SIZE) + 'px'; board.appendChild(cell);
         }
@@ -5757,6 +5800,11 @@
         syncLiveTurnStep('step');
         let coords = getCellCoords(targetPos); let offsetLeft = (playerId % 2 === 0) ? 7 : -7; let offsetTop = (playerId < 2) ? 7 : -7;
         token.style.top = (coords.row * CELL_SIZE) + offsetTop + 'px'; token.style.left = (coords.col * CELL_SIZE) + offsetLeft + 'px'; token.classList.add('hopping'); playSound('jump');
+        const stepCellEl = document.getElementById('cell-box-' + targetPos);
+        if (stepCellEl) {
+          stepCellEl.classList.add('cell-step-lit');
+          setTimeout(() => stepCellEl.classList.remove('cell-step-lit'), 460);
+        }
         const layer = document.getElementById('anim-layer');
         if (layer) {
           const rip = document.createElement('div');
